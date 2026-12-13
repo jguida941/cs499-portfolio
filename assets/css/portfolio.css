@@ -222,6 +222,10 @@ a.graph-node:focus-visible rect { stroke: var(--accent); stroke-width: 3; stroke
   .change-table th,.change-table td,.result-table th,.result-table td { display: block; width: auto; padding: 4px 12px; border: 0; }
   .change-table td::before,.result-table td::before { content: attr(data-label); display: block; color: var(--ink-dim); font-size: var(--type-label); }
 }
+@media (max-width: 1000px) {
+  .case-layout { grid-template-columns: 1fr; gap: 24px; }
+  .case-aside { position: static; display: none; }
+}
 @media (max-width: 800px) {
   .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
   .primary-nav { width: 100%; }
