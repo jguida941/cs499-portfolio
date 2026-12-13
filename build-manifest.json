@@ -160,53 +160,53 @@
     },
     {
       "path": "index.html",
-      "bytes": 8449,
-      "sha256": "dcc3c645650a3eef6f85837ea211297c6e1069153c2037b5906a82989f0e91f8"
+      "bytes": 8494,
+      "sha256": "aa0f201942e14a14971d6ec9fb888382deb50b5f89193aeefc8cde664ed822c8"
     },
     {
       "path": "pages/aboutme.html",
-      "bytes": 6425,
-      "sha256": "84f4cd8e543676e896cb7875ced84b804372a7a4fb66d94af06aded19d4f408d"
+      "bytes": 6485,
+      "sha256": "fa5b431b70712296e9ed62c41c488fd45eea4b37471e25121552e5b1639a32e3"
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 4304,
-      "sha256": "93051310de49d164c88e883de24137c2f6d584ae32ae47739e832d39fe373243"
+      "bytes": 4349,
+      "sha256": "5ab3761a8d8c7f43bee333d0b84e572e726b97b695d497d0106a7d6158295452"
     },
     {
       "path": "pages/contact-service.html",
-      "bytes": 56282,
-      "sha256": "6b55dc045b7651a5b31427082e7b1f6d91ad9237154d7ebec1c7d937a2d86b47"
+      "bytes": 56327,
+      "sha256": "51dda07be8b5eddfd0aa039a6182b22233a90b2e1a001c94bbd2a660a28ee3d9"
     },
     {
       "path": "pages/contact.html",
-      "bytes": 5057,
-      "sha256": "3afc47ebf9150dda4cfdd4e0724680ef2eae5de0d4765cb7557264bc53dd2a06"
+      "bytes": 5117,
+      "sha256": "5171a0ae9da93b63250ccaba11e0ef3365adfd672799949ea2b996e6e1c66d67"
     },
     {
       "path": "pages/course-advisor.html",
-      "bytes": 62219,
-      "sha256": "fdcee13daf8772e5eaf87fb6e5d319254f76b1a4a68a3108fe124eff64c0129b"
+      "bytes": 62264,
+      "sha256": "b89ae4ef3078d4030214b2e4eddefb0a8791cfbc8b83cdd7a9a2d287e7110634"
     },
     {
       "path": "pages/downloads.html",
-      "bytes": 5141,
-      "sha256": "5ea537182648de3fd7d0331f4a26ac8dc8bf466666a032fc560c6ae9e76b57a7"
+      "bytes": 5186,
+      "sha256": "b4926058c85c2507d6bdd52f802b7f5500574f7fae9ee757c0c6da7977862c3e"
     },
     {
       "path": "pages/mongodb-dashboard.html",
-      "bytes": 47084,
-      "sha256": "eb0a0a8ec13acf5ec06776de7a649b477d84c5a464af490bf238a71d3ad2fb8c"
+      "bytes": 47129,
+      "sha256": "39dbf0cfaade6d5f97633b6f39fa92c418445cd92f250fd6e34f8f3ae80d89ea"
     },
     {
       "path": "pages/outcomes.html",
-      "bytes": 4897,
-      "sha256": "da11352da6f15dec76fcc753eb8071a2f6b0de66898a1d0386c4520611993bec"
+      "bytes": 4942,
+      "sha256": "d0f8ce3de8d8bce534dfc3c2e4a7eba3ceee94395abfc48c112bd7c2503bebd4"
     },
     {
       "path": "pages/projects.html",
-      "bytes": 21310,
-      "sha256": "dcdab979d46291d7c39c556b76c8a586b9a2f02a236e6bcbf73e2f3191a2a859"
+      "bytes": 21400,
+      "sha256": "54d3c12849eca0d104177cf413364adca470b648e18dcd34182d27d2c7f2cd87"
     }
   ]
 }
