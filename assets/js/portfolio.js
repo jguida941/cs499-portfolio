@@ -113,7 +113,12 @@
       select(tabs[next], true);
     });
   });
-  select(tabs[0]);
+  const defaultTab = tabs.find(tab => tab.dataset.perspectiveTab === root.dataset.perspectiveDefault) || tabs[0];
+  select(defaultTab);
+  document.querySelectorAll('[data-perspective-target]').forEach(link => {
+    const target = tabs.find(tab => tab.dataset.perspectiveTab === link.dataset.perspectiveTarget);
+    if (target) link.addEventListener('click', () => select(target));
+  });
   root.classList.add('perspective-enhanced');
   root.querySelector('.perspective-tabs').hidden = false;
 })();
