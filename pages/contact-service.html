@@ -7,15 +7,20 @@
 <script src="../assets/js/portfolio.js" defer></script></head>
 <body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
 <header class="topbar"><a class="wordmark" href="../index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="../index.html">Portfolio</a><a href="code-review.html">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><div class="breadcrumb"><a href="../index.html#artifacts">Portfolio</a> / Contact Service</div>
-<header class="case-hero"><p class="section-kicker">Software design and engineering / CS 320</p><h1>Contact Service</h1><p class="lede">Defensive copies protect stored contacts from changes through shared references. The update implementation was already correct; its regression test now detects an incorrect partial update that earlier inputs could hide.</p><div class="tag-row"><span class="tag">Java 17</span><span class="tag">Maven</span><span class="tag">JUnit 5</span><span class="tag">JaCoCo</span><span class="tag">PIT</span></div><div class="actions"><a class="button primary" href="#narrative">Read the full narrative</a><a class="button" href="../downloads/source/contact-service-source.zip" download>Download source</a></div></header>
-<div class="case-layout"><div class="case-main">
+<header class="case-hero"><p class="eyebrow"><strong>Contact Service</strong> &middot; Software design and engineering &middot; CS 320</p>
+<h1>Protecting stored contacts from outside changes.</h1><p class="lede">Defensive copies protect stored contacts from changes through shared references. The update implementation was already correct; its regression test now detects an incorrect partial update that earlier inputs could hide.</p><p class="meta-line">Java 17 · Maven · JUnit 5 · JaCoCo · PIT</p>
+<div class="actions"><a class="button primary" href="#example">Compare versions</a><a class="button" href="#narrative">Read narrative</a></div></header>
+<nav class="section-nav" aria-label="Sections of this case study"><a href="#overview">Problem</a><a href="#example">Comparison</a><a href="#changes">Changes</a><a href="#evidence">Evidence</a><a href="#source">Source</a><a href="#learning">Learning</a><a href="#narrative">Narrative</a><a href="#resources">Resources</a></nav>
 <section class="case-section" id="overview"><h2>The problem</h2><p>An in-memory Java service that creates, updates, and deletes contacts by ID, with field validation and automated quality checks.</p><p>The service stored the caller’s Contact object and returned the same mutable values inside an unmodifiable map. Code holding either reference could change stored data without using the service’s update method. The existing update implementation already validated all fields before assigning them, but its test inputs could allow an incorrect partial update to pass.</p>
-<p><strong>The intended guarantee:</strong> Changing a contact supplied to or returned by the service must not change the service’s stored record.</p></section>
-<section class="case-section" id="changes"><h2>What changed</h2><div class="comparison"><div><h3>Original</h3><ul><li><strong>Insertion</strong><br>Stored the caller’s mutable Contact reference.</li><li><strong>Retrieval</strong><br>An unmodifiable map still contained shared mutable contacts.</li><li><strong>Update verification</strong><br>The update implementation validated all fields first, but the existing tests could miss an incorrect partial update.</li><li><strong>API and documentation</strong><br>Public reset helper and comments that overstated atomicity.</li></ul></div><div><h3>Enhanced</h3><ul><li><strong>Insertion</strong><br>Stores a validated defensive copy.</li><li><strong>Retrieval</strong><br>Returns an unmodifiable map of separate contact copies.</li><li><strong>Update verification</strong><br>Different valid earlier values followed by an invalid later value expose an incorrect partial update.</li><li><strong>API and documentation</strong><br>Package-private reset helper and comments limited to validation preserving the record.</li></ul></div></div><h3>Design decisions</h3><ul><li>Keep the existing update and delete API, including the Contact setters, while isolating stored objects with defensive copies.</li><li>Copy contacts on insertion and return because each direction needs its own protection.</li><li>Check every stored field after changing caller-held and returned objects, so the tests measure the ownership guarantee.</li><li>Strengthen the update regression with different valid values before an invalid later value; keep the implementation that already validates all fields before assigning any of them.</li></ul><h3>Alternatives I considered</h3><ul class="alternatives"><li><strong>Make Contact immutable</strong> <span class="minor">Not chosen</span><br>It would have avoided the copies, but removing the setters would have changed the public update API.</li><li><strong>Return an unmodifiable view of the map</strong> <span class="minor">Not chosen</span><br>The map would be protected while the Contact objects inside it stayed shared.</li><li><strong>Copy on insertion and on return</strong> <span class="minor">Chosen</span><br>Each direction gets its own protection. The cost is time and memory proportional to the number of contacts whenever all contacts are returned, and it is documented in the method comment.</li></ul></section>
-<section class="case-section" id="evidence"><h2>Evidence and its limits</h2><div class="evidence"><div class="evidence-row"><strong>Recorded Maven suite</strong><div>152 tests, zero failures<p>supplied historical execution log</p><p>The complete service suite in the submission; not 152 Contact-only tests.</p></div></div><div class="evidence-row"><strong>Recorded PIT result</strong><div>101 of 101 mutations killed<p>supplied historical execution log</p></div></div><div class="evidence-row"><strong>Recorded static and coverage checks</strong><div>Zero Checkstyle violations; JaCoCo checks met<p>supplied historical execution log</p></div></div></div><ul><li>Defensive copies do not make the service thread-safe or establish a coherent snapshot during concurrent mutation.</li><li>Returning all contacts requires time and memory proportional to the number of contacts.</li><li>Task and Appointment services remain outside this ownership enhancement.</li><li>No fresh Java run was performed during this portfolio audit; the recorded Maven output is historical evidence.</li><li>The submission README says no dependency scan ran because its NVD API key was not configured; do not call the artifact fully security-scanned.</li></ul></section>
-<section class="case-section" id="source"><h2>Inspect the source</h2><p>Open selected original and enhanced files below. The source download includes both versions, the submitted change record, and export notes.</p>
-<p class="minor">Original: <code>25f2b2d3bc75a7196e8352929f9898896d9e4f65</code><br>Enhanced: <code>20f5392</code></p>
-<details class="source-details"><summary>Original / src/main/java/contactapp/ContactService.java</summary><pre tabindex="0" aria-label="original src/main/java/contactapp/ContactService.java"><code>package contactapp;
+<div class="guarantee"><p class="section-kicker">The intended guarantee</p><p>Changing a contact supplied to or returned by the service must not change the service’s stored record.</p></div></section><section class="case-section" id="example"><h2>A passing test that could not tell two versions apart</h2><p>The update code in this project was already correct: it validates all four new values before it assigns any of them. The open question was whether its test would notice if that stopped being true. This comparison runs the submitted update and a deliberately incorrect one, which assigns one field at a time, against the inputs of the earlier test and of the strengthened test.</p>
+<div class="compare"><p class="minor">The stored contact before every case:</p><dl class="record"><div><dt>firstName</dt><dd>firstName</dd></div><div><dt>lastName</dt><dd>lastName</dd></div><div><dt>phone</dt><dd>1234567890</dd></div><div><dt>address</dt><dd>7622 Main Street</dd></div></dl>
+<fieldset class="compare-switch"><legend>Choose the test inputs</legend><label><input type="radio" name="compare-inputs" value="earlier" checked> Earlier test inputs</label><label><input type="radio" name="compare-inputs" value="strengthened"> Strengthened test inputs</label></fieldset>
+<div class="compare-panel" data-inputs="earlier"><h3>Earlier test inputs</h3><p>Every valid value proposed here is the value already stored. Assigning it early changes nothing, so a rejected update looks the same whether the fields were assigned one at a time or not at all.</p><table class="result-table compare-table"><caption>Inputs of <code>testUpdateRejectsInvalidValuesAtomically</code> in the submitted test file.</caption><thead><tr><th scope="col">Case</th><th scope="col">Proposed update</th><th scope="col">Submitted update leaves<span>Validates every value first, then assigns.</span></th><th scope="col">Incorrect update leaves<span>Assigns one field at a time. Made for this comparison; never part of the submission.</span></th></tr></thead><tbody><tr><th scope="row">Case 1</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd><span class="minor">(blank)</span> <span class="flag danger">rejected</span></dd></div><div><dt>lastName</dt><dd>lastName <span class="flag">same as stored</span></dd></div><div><dt>phone</dt><dd>1234567890 <span class="flag">same as stored</span></dd></div><div><dt>address</dt><dd>7622 Main Street <span class="flag">same as stored</span></dd></div></dl><p class="minor">Rejected with: firstName must not be null or blank</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td></tr><tr><th scope="row">Case 2</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>firstName <span class="flag">same as stored</span></dd></div><div><dt>lastName</dt><dd><span class="minor">(blank)</span> <span class="flag danger">rejected</span></dd></div><div><dt>phone</dt><dd>1234567890 <span class="flag">same as stored</span></dd></div><div><dt>address</dt><dd>7622 Main Street <span class="flag">same as stored</span></dd></div></dl><p class="minor">Rejected with: lastName must not be null or blank</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td></tr><tr><th scope="row">Case 3</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>firstName <span class="flag">same as stored</span></dd></div><div><dt>lastName</dt><dd>lastName <span class="flag">same as stored</span></dd></div><div><dt>phone</dt><dd>12345abcde <span class="flag danger">rejected</span></dd></div><div><dt>address</dt><dd>7622 Main Street <span class="flag">same as stored</span></dd></div></dl><p class="minor">Rejected with: phone must only contain digits 0-9</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td></tr><tr><th scope="row">Case 4</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>firstName <span class="flag">same as stored</span></dd></div><div><dt>lastName</dt><dd>lastName <span class="flag">same as stored</span></dd></div><div><dt>phone</dt><dd>1234567890 <span class="flag">same as stored</span></dd></div><div><dt>address</dt><dd><span class="minor">(blank)</span> <span class="flag danger">rejected</span></dd></div></dl><p class="minor">Rejected with: address must not be null or blank</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td></tr></tbody></table><p class="compare-verdict">With these inputs both versions pass every case. The check cannot tell them apart.</p></div><div class="compare-panel" data-inputs="strengthened"><h3>Strengthened test inputs</h3><p>The valid values proposed before the invalid one now differ from what is stored. If any of them is assigned before the update is rejected, the stored record shows it.</p><table class="result-table compare-table"><caption>Inputs of <code>testRejectedUpdateDoesNotAssignEarlierValues</code> in the submitted test file.</caption><thead><tr><th scope="col">Case</th><th scope="col">Proposed update</th><th scope="col">Submitted update leaves<span>Validates every value first, then assigns.</span></th><th scope="col">Incorrect update leaves<span>Assigns one field at a time. Made for this comparison; never part of the submission.</span></th></tr></thead><tbody><tr><th scope="row">Case 1</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag accent">different</span></dd></div><div><dt>lastName</dt><dd><span class="minor">(blank)</span> <span class="flag danger">rejected</span></dd></div><div><dt>phone</dt><dd>0987654321 <span class="flag accent">different</span></dd></div><div><dt>address</dt><dd>1 Other Road <span class="flag accent">different</span></dd></div></dl><p class="minor">Rejected with: lastName must not be null or blank</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag danger">changed</span></dd></div><div><dt>lastName</dt><dd>lastName</dd></div><div><dt>phone</dt><dd>1234567890</dd></div><div><dt>address</dt><dd>7622 Main Street</dd></div></dl><p class="check fail">Check fails</p></td></tr><tr><th scope="row">Case 2</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag accent">different</span></dd></div><div><dt>lastName</dt><dd>Smith <span class="flag accent">different</span></dd></div><div><dt>phone</dt><dd>12345abcde <span class="flag danger">rejected</span></dd></div><div><dt>address</dt><dd>1 Other Road <span class="flag accent">different</span></dd></div></dl><p class="minor">Rejected with: phone must only contain digits 0-9</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag danger">changed</span></dd></div><div><dt>lastName</dt><dd>Smith <span class="flag danger">changed</span></dd></div><div><dt>phone</dt><dd>1234567890</dd></div><div><dt>address</dt><dd>7622 Main Street</dd></div></dl><p class="check fail">Check fails</p></td></tr><tr><th scope="row">Case 3</th><td data-label="Proposed update"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag accent">different</span></dd></div><div><dt>lastName</dt><dd>Smith <span class="flag accent">different</span></dd></div><div><dt>phone</dt><dd>0987654321 <span class="flag accent">different</span></dd></div><div><dt>address</dt><dd><span class="minor">(blank)</span> <span class="flag danger">rejected</span></dd></div></dl><p class="minor">Rejected with: address must not be null or blank</p></td><td data-label="Submitted update leaves"><p>Stored contact unchanged.</p><p class="check pass">Check passes</p></td><td data-label="Incorrect update leaves"><dl class="record"><div><dt>firstName</dt><dd>Alice <span class="flag danger">changed</span></dd></div><div><dt>lastName</dt><dd>Smith <span class="flag danger">changed</span></dd></div><div><dt>phone</dt><dd>0987654321 <span class="flag danger">changed</span></dd></div><div><dt>address</dt><dd>7622 Main Street</dd></div></dl><p class="check fail">Check fails</p></td></tr></tbody></table><p class="compare-verdict">With these inputs the submitted update still passes every case and the incorrect one fails every case.</p></div></div>
+<p class="minor">Recorded result of a plain Java driver run for this portfolio on December 13, 2026 (JDK 21; the project targets Java 17), using the submitted Contact class and the inputs of the two submitted tests. It is not a JUnit, Maven or PIT run and not the original experiment described in the narrative, and this page does not execute Java.</p></section>
+<section class="case-section" id="changes"><h2>What changed</h2><table class="change-table"><thead><tr><th scope="col">Area</th><th scope="col">Original</th><th scope="col">Enhanced</th></tr></thead><tbody><tr><th scope="row">Insertion</th><td data-label="Original">Stored the caller’s mutable Contact reference.</td><td data-label="Enhanced">Stores a validated defensive copy.</td></tr><tr><th scope="row">Retrieval</th><td data-label="Original">An unmodifiable map still contained shared mutable contacts.</td><td data-label="Enhanced">Returns an unmodifiable map of separate contact copies.</td></tr><tr><th scope="row">Update verification</th><td data-label="Original">The update implementation validated all fields first, but the existing tests could miss an incorrect partial update.</td><td data-label="Enhanced">Different valid earlier values followed by an invalid later value expose an incorrect partial update.</td></tr><tr><th scope="row">API and documentation</th><td data-label="Original">Public reset helper and comments that overstated atomicity.</td><td data-label="Enhanced">Package-private reset helper and comments limited to validation preserving the record.</td></tr></tbody></table><h3>Design decisions</h3><ul><li>Keep the existing update and delete API, including the Contact setters, while isolating stored objects with defensive copies.</li><li>Copy contacts on insertion and return because each direction needs its own protection.</li><li>Check every stored field after changing caller-held and returned objects, so the tests measure the ownership guarantee.</li><li>Strengthen the update regression with different valid values before an invalid later value; keep the implementation that already validates all fields before assigning any of them.</li></ul><h3>Alternatives I considered</h3><ul class="alternatives"><li><strong>Make Contact immutable</strong> <span class="minor">Not chosen</span><br>It would have avoided the copies, but removing the setters would have changed the public update API.</li><li><strong>Return an unmodifiable view of the map</strong> <span class="minor">Not chosen</span><br>The map would be protected while the Contact objects inside it stayed shared.</li><li><strong>Copy on insertion and on return</strong> <span class="minor">Chosen</span><br>Each direction gets its own protection. The cost is time and memory proportional to the number of contacts whenever all contacts are returned, and it is documented in the method comment.</li></ul></section>
+<section class="case-section" id="evidence"><h2>Evidence and its limits</h2><div class="evidence"><div class="evidence-row"><strong>Fresh update comparison</strong><div>Submitted update: earlier inputs pass 4 of 4, strengthened inputs pass 3 of 3. Deliberately incorrect update: earlier inputs pass 4 of 4, strengthened inputs fail 3 of 3<p>fresh execution during portfolio work</p><p>Plain Java driver on the submitted Contact class with the inputs of the two submitted update tests. Not a JUnit, Maven, JaCoCo or PIT run.</p></div></div><div class="evidence-row"><strong>Recorded Maven suite</strong><div>152 tests, zero failures<p>supplied historical execution log</p><p>The complete service suite in the submission; not 152 Contact-only tests.</p></div></div><div class="evidence-row"><strong>Recorded PIT result</strong><div>101 of 101 mutations killed<p>supplied historical execution log</p></div></div><div class="evidence-row"><strong>Recorded static and coverage checks</strong><div>Zero Checkstyle violations; JaCoCo checks met<p>supplied historical execution log</p></div></div></div><h3>Limits</h3><ul><li>Defensive copies do not make the service thread-safe or establish a coherent snapshot during concurrent mutation.</li><li>Returning all contacts requires time and memory proportional to the number of contacts.</li><li>Task and Appointment services remain outside this ownership enhancement.</li><li>The Maven suite, coverage checks and mutation testing were not re-run for this portfolio; the recorded Maven output is historical evidence. The only fresh Java run is the update comparison on this page.</li><li>The submission README says no dependency scan ran because its NVD API key was not configured; do not call the artifact fully security-scanned.</li></ul></section>
+<section class="case-section" id="source"><h2>Inspect the source</h2><p>Open the selected files in their original and enhanced versions. The source package under Resources holds both versions in full.</p>
+<div class="source-list"><details class="source-details"><summary>ContactService.java <span>original</span></summary><p class="minor">original/src/main/java/contactapp/ContactService.java</p><pre tabindex="0" aria-label="original src/main/java/contactapp/ContactService.java"><code>package contactapp;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.Map;
@@ -174,138 +179,7 @@ public final class ContactService {
         database.clear(); // reset the shared map
     }
 }
-</code></pre></details><details class="source-details"><summary>Original / src/main/java/contactapp/Contact.java</summary><pre tabindex="0" aria-label="original src/main/java/contactapp/Contact.java"><code>package contactapp;
-
-/**
- * Contact domain object.
- *
- * Enforces all field constraints from the requirements:
- * - contactId: non-null, length 1-10, not updatable
- * - firstName/lastName: non-null, length 1-10
- * - phone: non-null, exactly 10 numeric digits
- * - address: non-null, length 1-30
- *
- * All violations result in {@link IllegalArgumentException} being thrown
- * by the underlying {@link Validation} helper.
- */
-public class Contact {
-    private static final int MIN_LENGTH = 1;
-    private static final int ID_MAX_LENGTH = 10;
-    private static final int NAME_MAX_LENGTH = 10;
-    private static final int ADDRESS_MAX_LENGTH = 30;
-    private static final int PHONE_LENGTH = 10;
-
-    private final String contactId;
-    private String firstName;
-    private String lastName;
-    private String phone;
-    private String address;
-
-    /**
-     * Creates a new Contact with the given values.
-     *
-     * @throws IllegalArgumentException if any field violates the Contact constraints
-     */
-    public Contact(
-            final String contactId,
-            final String firstName,
-            final String lastName,
-            final String phone,
-            final String address) {
-
-        // Use Validation utility for constructor field checks
-        Validation.validateLength(contactId, &quot;contactId&quot;, MIN_LENGTH, ID_MAX_LENGTH);
-        this.contactId = contactId.trim(); // normalize ID by trimming whitespace
-
-        // Reuse setter validation for the mutable fields
-        setFirstName(firstName);
-        setLastName(lastName);
-        setPhone(phone);
-        setAddress(address);
-    }
-
-    // Getters
-    public String getContactId() {
-        return contactId;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    // Setters
-    public void setFirstName(final String firstName) {
-        this.firstName = validateAndTrimText(firstName, &quot;firstName&quot;, NAME_MAX_LENGTH);
-    }
-
-    public void setLastName(final String lastName) {
-        this.lastName = validateAndTrimText(lastName, &quot;lastName&quot;, NAME_MAX_LENGTH);
-    }
-
-    public void setPhone(final String phone) {
-        this.phone = validatePhoneNumber(phone);
-    }
-
-    public void setAddress(final String address) {
-        this.address = validateAndTrimText(address, &quot;address&quot;, ADDRESS_MAX_LENGTH);
-    }
-
-    /**
-     * Updates all mutable fields after validating every new value first.
-     * If any value fails validation, nothing is changed, so callers never
-     * see a partially updated contact. (Atomic update behavior.)
-     *
-     * @throws IllegalArgumentException if any new value violates the Contact constraints
-     */
-    public void update(
-            final String newFirstName,
-            final String newLastName,
-            final String newPhone,
-            final String newAddress) {
-        // Validate all incoming values before mutating state so the update is all-or-nothing
-        final String validatedFirst = validateAndTrimText(newFirstName, &quot;firstName&quot;, NAME_MAX_LENGTH);
-        final String validatedLast = validateAndTrimText(newLastName, &quot;lastName&quot;, NAME_MAX_LENGTH);
-        final String validatedPhone = validatePhoneNumber(newPhone);
-        final String validatedAddress = validateAndTrimText(newAddress, &quot;address&quot;, ADDRESS_MAX_LENGTH);
-
-        this.firstName = validatedFirst;
-        this.lastName = validatedLast;
-        this.phone = validatedPhone;
-        this.address = validatedAddress;
-    }
-
-    /**
-     * Validates min/max length for a text field and returns the trimmed value.
-     */
-    private static String validateAndTrimText(
-            final String value,
-            final String label,
-            final int maxLength) {
-        Validation.validateLength(value, label, MIN_LENGTH, maxLength);
-        return value.trim();
-    }
-
-    /**
-     * Validates a phone entry (digits only, required length) and returns it unchanged.
-     */
-    private static String validatePhoneNumber(final String phone) {
-        Validation.validateNumeric10(phone, &quot;phone&quot;, PHONE_LENGTH);
-        return phone;
-    }
-}
-</code></pre></details><details class="source-details"><summary>Enhanced / src/main/java/contactapp/ContactService.java</summary><pre tabindex="0" aria-label="enhanced src/main/java/contactapp/ContactService.java"><code>package contactapp;
+</code></pre></details><details class="source-details"><summary>ContactService.java <span>enhanced</span></summary><p class="minor">enhanced/src/main/java/contactapp/ContactService.java</p><pre tabindex="0" aria-label="enhanced src/main/java/contactapp/ContactService.java"><code>package contactapp;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.Map;
@@ -476,7 +350,138 @@ public final class ContactService {
         database.clear(); // reset the shared map
     }
 }
-</code></pre></details><details class="source-details"><summary>Enhanced / src/main/java/contactapp/Contact.java</summary><pre tabindex="0" aria-label="enhanced src/main/java/contactapp/Contact.java"><code>package contactapp;
+</code></pre></details><details class="source-details"><summary>Contact.java <span>original</span></summary><p class="minor">original/src/main/java/contactapp/Contact.java</p><pre tabindex="0" aria-label="original src/main/java/contactapp/Contact.java"><code>package contactapp;
+
+/**
+ * Contact domain object.
+ *
+ * Enforces all field constraints from the requirements:
+ * - contactId: non-null, length 1-10, not updatable
+ * - firstName/lastName: non-null, length 1-10
+ * - phone: non-null, exactly 10 numeric digits
+ * - address: non-null, length 1-30
+ *
+ * All violations result in {@link IllegalArgumentException} being thrown
+ * by the underlying {@link Validation} helper.
+ */
+public class Contact {
+    private static final int MIN_LENGTH = 1;
+    private static final int ID_MAX_LENGTH = 10;
+    private static final int NAME_MAX_LENGTH = 10;
+    private static final int ADDRESS_MAX_LENGTH = 30;
+    private static final int PHONE_LENGTH = 10;
+
+    private final String contactId;
+    private String firstName;
+    private String lastName;
+    private String phone;
+    private String address;
+
+    /**
+     * Creates a new Contact with the given values.
+     *
+     * @throws IllegalArgumentException if any field violates the Contact constraints
+     */
+    public Contact(
+            final String contactId,
+            final String firstName,
+            final String lastName,
+            final String phone,
+            final String address) {
+
+        // Use Validation utility for constructor field checks
+        Validation.validateLength(contactId, &quot;contactId&quot;, MIN_LENGTH, ID_MAX_LENGTH);
+        this.contactId = contactId.trim(); // normalize ID by trimming whitespace
+
+        // Reuse setter validation for the mutable fields
+        setFirstName(firstName);
+        setLastName(lastName);
+        setPhone(phone);
+        setAddress(address);
+    }
+
+    // Getters
+    public String getContactId() {
+        return contactId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    // Setters
+    public void setFirstName(final String firstName) {
+        this.firstName = validateAndTrimText(firstName, &quot;firstName&quot;, NAME_MAX_LENGTH);
+    }
+
+    public void setLastName(final String lastName) {
+        this.lastName = validateAndTrimText(lastName, &quot;lastName&quot;, NAME_MAX_LENGTH);
+    }
+
+    public void setPhone(final String phone) {
+        this.phone = validatePhoneNumber(phone);
+    }
+
+    public void setAddress(final String address) {
+        this.address = validateAndTrimText(address, &quot;address&quot;, ADDRESS_MAX_LENGTH);
+    }
+
+    /**
+     * Updates all mutable fields after validating every new value first.
+     * If any value fails validation, nothing is changed, so callers never
+     * see a partially updated contact. (Atomic update behavior.)
+     *
+     * @throws IllegalArgumentException if any new value violates the Contact constraints
+     */
+    public void update(
+            final String newFirstName,
+            final String newLastName,
+            final String newPhone,
+            final String newAddress) {
+        // Validate all incoming values before mutating state so the update is all-or-nothing
+        final String validatedFirst = validateAndTrimText(newFirstName, &quot;firstName&quot;, NAME_MAX_LENGTH);
+        final String validatedLast = validateAndTrimText(newLastName, &quot;lastName&quot;, NAME_MAX_LENGTH);
+        final String validatedPhone = validatePhoneNumber(newPhone);
+        final String validatedAddress = validateAndTrimText(newAddress, &quot;address&quot;, ADDRESS_MAX_LENGTH);
+
+        this.firstName = validatedFirst;
+        this.lastName = validatedLast;
+        this.phone = validatedPhone;
+        this.address = validatedAddress;
+    }
+
+    /**
+     * Validates min/max length for a text field and returns the trimmed value.
+     */
+    private static String validateAndTrimText(
+            final String value,
+            final String label,
+            final int maxLength) {
+        Validation.validateLength(value, label, MIN_LENGTH, maxLength);
+        return value.trim();
+    }
+
+    /**
+     * Validates a phone entry (digits only, required length) and returns it unchanged.
+     */
+    private static String validatePhoneNumber(final String phone) {
+        Validation.validateNumeric10(phone, &quot;phone&quot;, PHONE_LENGTH);
+        return phone;
+    }
+}
+</code></pre></details><details class="source-details"><summary>Contact.java <span>enhanced</span></summary><p class="minor">enhanced/src/main/java/contactapp/Contact.java</p><pre tabindex="0" aria-label="enhanced src/main/java/contactapp/Contact.java"><code>package contactapp;
 
 /**
  * Contact domain object.
@@ -636,12 +641,13 @@ public class Contact {
         return phone;
     }
 }
-</code></pre></details><div class="actions"><a class="button" href="../downloads/source/contact-service-source.zip" download>Download both versions</a>
-<a class="button" href="../downloads/documents/contact-service-narrative.docx" download>Download narrative (Word)</a></div></section>
+</code></pre></details><details class="disclosure"><summary>Source identities</summary>
+<p class="minor">Original: <code>25f2b2d3bc75a7196e8352929f9898896d9e4f65</code><br>Enhanced: <code>20f5392</code></p></details></div></section>
 <section class="case-section" id="learning"><h2>What I learned</h2><p>High coverage and mutation scores did not establish the ownership behavior I wanted. Some tests passed because they depended on shared objects; a separate update test accepted an intentionally incorrect implementation. I learned to check whether a test distinguishes the intended behavior from a plausible mistake, and to separate an implementation change from an improvement to the evidence.</p><h3>Course-outcome connections</h3><ul><li><strong>Outcome 4</strong>: Object-oriented encapsulation and a Maven-based verification toolchain.</li><li><strong>Outcome 3</strong>: A documented trade-off between defensive-copy cost and compatibility with the update API.</li><li><strong>Outcome 5</strong>: Data-integrity boundaries prevent unintended changes through shared mutable references.</li><li><strong>Outcome 2</strong>: The narrative, precise method comments, and documented review communicate scope and limitations.</li></ul>
 <p class="minor">These links identify supporting evidence; they are not a claim that every outcome has been fully demonstrated. <a href="outcomes.html">See the complete mapping.</a></p></section>
-<section class="case-section narrative" id="narrative"><p class="section-kicker">Public portfolio edition, adapted from the submitted narrative / 2026-11-22</p>
-<p class="minor">Adapted from the submitted narrative to describe software assurance in general engineering terms. Engineering findings, evidence limits, attribution, and the AI-use acknowledgment are retained. <a class="button" href="../downloads/documents/contact-service-narrative.docx" download>Download this edition (Word)</a></p><h2 id="contact-service-source-p1">Milestone Two: Enhancement One Narrative:<br>Public Portfolio Edition</h2>
+<section class="case-section" id="narrative"><p class="section-kicker">Public portfolio edition, adapted from the submitted narrative &middot; 2026-11-22</p><h2>The full narrative</h2>
+<p>Adapted from the submitted narrative to describe software assurance in general engineering terms. Engineering findings, evidence limits, attribution, and the AI-use acknowledgment are retained.</p><details class="reader"><summary>Read the narrative <span>about 1,590 words</span></summary>
+<div class="narrative-body"><h2 id="contact-service-source-p1">Milestone Two: Enhancement One Narrative:<br>Public Portfolio Edition</h2>
 <p id="contact-service-source-p2">Software Design and Engineering: CS 320 Contact Service</p>
 <p id="contact-service-source-p3">Justin Guida</p>
 <p id="contact-service-source-p4">CS 499 Computer Science Capstone</p>
@@ -685,10 +691,9 @@ public class Contact {
 <p id="contact-service-source-p41">I plan to use my instructor&#x27;s feedback to refine the enhancement before publishing it in my ePortfolio.</p>
 <h3 id="contact-service-source-p42">AI Use Acknowledgment</h3>
 <p id="contact-service-source-p43">I used generative AI tools to assist with code review, investigating software behavior, developing test examples, and preparing documentation. I evaluated the proposed changes, reviewed the implementation, and used testing and verification evidence to assess the results. AI-generated explanations and passing tests were not treated as sufficient evidence of correctness without further review.</p>
-</section>
-</div><aside class="case-aside" aria-label="On this page"><h2>In this case study</h2><a href="#overview">The problem</a><a href="#changes">What changed</a>
-<a href="#evidence">Evidence and limits</a><a href="#source">Original and enhanced code</a><a href="#learning">Learning and outcomes</a><a href="#narrative">Full narrative</a>
-<div class="aside-group"><p>Submission material</p><a href="../downloads/source/contact-service-source.zip" download>Source package</a><a href="../downloads/documents/contact-service-narrative.docx" download>Word narrative</a></div></aside></div></main>
+</div></details></section>
+<section class="case-section" id="resources"><h2>Resources</h2><ul class="resource-list"><li><div><strong>Source package</strong><span class="minor">ZIP, 288 KB. Original and enhanced source, change record, and export notes.</span></div><a class="button" href="../downloads/source/contact-service-source.zip" download aria-label="Download source: Contact Service (ZIP)">Download source</a></li><li><div><strong>Narrative</strong><span class="minor">Word, 18 KB. Public portfolio edition, adapted from the submitted narrative.</span></div><a class="button" href="../downloads/documents/contact-service-narrative.docx" download aria-label="Download Word: Contact Service narrative">Download Word</a></li></ul>
+<p class="minor"><a href="downloads.html">All course materials</a></p></section></main>
 <footer class="footer"><div><strong>Justin Guida</strong><p>Computer Science ePortfolio</p>
 <p>CS 499 capstone</p></div><div><a href="aboutme.html">About</a><br>
 <a href="contact.html">Contact</a><br><a href="https://github.com/jguida941">GitHub profile</a></div>

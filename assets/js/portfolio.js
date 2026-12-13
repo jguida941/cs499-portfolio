@@ -75,3 +75,58 @@
     request += 1; window.clearTimeout(timeout); media.replaceChildren(); trigger?.focus();
   });
 })();
+
+// Reading aids. Every page works without this block: disclosures and in-page links are plain HTML.
+(() => {
+  'use strict';
+  // A link never lands on hidden content: open any disclosure that holds its target.
+  const reveal = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (error) { return; }
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    let opened = false;
+    const own = target.querySelector(':scope > details.reader');
+    if (own && !own.open) { own.open = true; }
+    for (let box = target.closest('details'); box; box = box.parentElement && box.parentElement.closest('details')) {
+      if (!box.open) { box.open = true; opened = true; }
+    }
+    if (opened) target.scrollIntoView();
+  };
+  window.addEventListener('hashchange', reveal);
+  reveal();
+  document.querySelectorAll('a[href="#narrative"]').forEach(link => link.addEventListener('click', () => {
+    const reader = document.querySelector('#narrative > details.reader');
+    if (reader) reader.open = true;
+  }));
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(box => { box.open = true; }));
+
+  // Mark the section being read in the case-study section bar.
+  const bar = document.querySelector('.section-nav');
+  if (!bar) return;
+  const pairs = [];
+  bar.querySelectorAll('a[href^="#"]').forEach(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) pairs.push([section, link]);
+  });
+  let current = null, queued = false;
+  const mark = () => {
+    queued = false;
+    // The reading line sits just under the bar once it is stuck to the top; before that, no section is current.
+    const line = Math.min(bar.getBoundingClientRect().bottom, bar.offsetHeight) + 48;
+    let found = null;
+    pairs.forEach(([section, link]) => { if (section.getBoundingClientRect().top <= line) found = link; });
+    if (found === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = found;
+    if (!current) return;
+    current.setAttribute('aria-current', 'location');
+    const left = current.offsetLeft, right = left + current.offsetWidth;  // the sticky bar is the offset parent
+    if (left < bar.scrollLeft) bar.scrollLeft = left - 16;
+    else if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth + 16;
+  };
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  mark();
+})();

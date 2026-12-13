@@ -10,8 +10,8 @@
     },
     {
       "path": "assets/css/portfolio.css",
-      "bytes": 21365,
-      "sha256": "61a10c2b84c425b1d40b51640f919f1946c2a1d058193dc44d15d73dad90a071"
+      "bytes": 27097,
+      "sha256": "857fb8ad9698c485efccd8c506867dcaaad24cfe1126eeadb4c3f12e8815d740"
     },
     {
       "path": "assets/css/styles.css",
@@ -110,8 +110,8 @@
     },
     {
       "path": "assets/js/portfolio.js",
-      "bytes": 3924,
-      "sha256": "183577ef31fe2a5363150ac433907f7dbd098b42afab32d073ef63a8ddf6d41f"
+      "bytes": 6548,
+      "sha256": "eacc70848fcfabfe4b6d78fbf296ecba8504f05f5c172d7d0cc7bf18147dd92d"
     },
     {
       "path": "assets/js/projects.js",
@@ -160,8 +160,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7838,
-      "sha256": "28a75d70297f434204e20daaa1bf0c989144539442538b99ed8f2667dd9b8c38"
+      "bytes": 8449,
+      "sha256": "dcc3c645650a3eef6f85837ea211297c6e1069153c2037b5906a82989f0e91f8"
     },
     {
       "path": "pages/aboutme.html",
@@ -170,13 +170,13 @@
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 4110,
-      "sha256": "92a305942aebd0b36aef9df01e12f8c917aca52fc34ba5a9d102ae1b8988c9aa"
+      "bytes": 4304,
+      "sha256": "93051310de49d164c88e883de24137c2f6d584ae32ae47739e832d39fe373243"
     },
     {
       "path": "pages/contact-service.html",
-      "bytes": 45699,
-      "sha256": "0dcf96d4e1443170a9411568acf67558f653859b4e6a2edd98ecbff6dccda5da"
+      "bytes": 56282,
+      "sha256": "6b55dc045b7651a5b31427082e7b1f6d91ad9237154d7ebec1c7d937a2d86b47"
     },
     {
       "path": "pages/contact.html",
@@ -185,18 +185,18 @@
     },
     {
       "path": "pages/course-advisor.html",
-      "bytes": 61864,
-      "sha256": "16bf15b3ffe10e5cc023922dbd358a9c718c7ac4dc90e32f8316a6d50a16ec89"
+      "bytes": 62219,
+      "sha256": "fdcee13daf8772e5eaf87fb6e5d319254f76b1a4a68a3108fe124eff64c0129b"
     },
     {
       "path": "pages/downloads.html",
-      "bytes": 4617,
-      "sha256": "30de240929a8dca04ec8f8753baa0d20aa8d2de52dbf30b6382a1992aef044a6"
+      "bytes": 5141,
+      "sha256": "5ea537182648de3fd7d0331f4a26ac8dc8bf466666a032fc560c6ae9e76b57a7"
     },
     {
       "path": "pages/mongodb-dashboard.html",
-      "bytes": 46491,
-      "sha256": "15c6c3663f0548b71f510b55e5686124165c9196f5122ec03d51b1cf51b595b2"
+      "bytes": 47084,
+      "sha256": "eb0a0a8ec13acf5ec06776de7a649b477d84c5a464af490bf238a71d3ad2fb8c"
     },
     {
       "path": "pages/outcomes.html",
