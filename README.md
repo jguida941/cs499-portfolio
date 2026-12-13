@@ -25,3 +25,7 @@ changes made here are replaced by the next publication.
 
 `build-manifest.json` lists every published file with its size and SHA-256 and
 states whether the submission is a draft or complete.
+
+`portfolio-private` repo contains the authoritative portfolio source, content, build tools, automated testing, contracts, and publication scripts
+
+`portfolio-private` private repository contains the authoritative portfolio source, content, build tools, automated tests, contracts, and publication scripts. This public repository contains soley the generated website and publication artifacts.
