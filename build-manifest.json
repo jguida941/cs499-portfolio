@@ -15,8 +15,8 @@
     },
     {
       "path": "assets/css/home.css",
-      "bytes": 11213,
-      "sha256": "e6d07b38a4d9ec698058aaa1af73cca0193137453887d398547011cc3730d3f9"
+      "bytes": 16158,
+      "sha256": "2622af065e9c5f72b6b151a7a55e67c324861ed6664efcaca2143ea033db1890"
     },
     {
       "path": "assets/css/portfolio.css",
@@ -32,6 +32,11 @@
       "path": "assets/css/theme.css",
       "bytes": 828,
       "sha256": "27a5aab0b786b1c980a3f8881caec2780e9a93119f8c7b454c7529f407bba78b"
+    },
+    {
+      "path": "assets/css/workbench.css",
+      "bytes": 12958,
+      "sha256": "a222f20cc9140658a5d07183b1db13323ecad553f85b9b1702d69cdd21d89538"
     },
     {
       "path": "assets/images/course-advisor-before-after.png",
@@ -189,6 +194,11 @@
       "sha256": "fc8e071b3ae3c9df121a0aa1427b94d20877046c2b88254e791909a04591c93b"
     },
     {
+      "path": "assets/js/workbench.js",
+      "bytes": 11879,
+      "sha256": "db8ce0f16d3aaf24353fbcd762925919b5562cb8f9eb822d2a40aa49830f29f3"
+    },
+    {
       "path": "downloads/documents/code-review-journal.docx",
       "bytes": 33025,
       "sha256": "7cfe76c4c19d4377c3d06375461bd98a0e955444eba134060494f8fc5b1687fe"
@@ -230,8 +240,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 16491,
-      "sha256": "2df72a0465250d325b4f9d055cc8445db89cbbdf25dbf7878576ff584bb8cc62"
+      "bytes": 18723,
+      "sha256": "16d52d3eb81645234d4d4e3cd2d8476a4b110ad127d808a4e3351cadb139b09a"
     },
     {
       "path": "pages/aboutme.html",
@@ -240,8 +250,8 @@
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 4349,
-      "sha256": "d4f636ce731f34057efe71ce407425156f8887fcb44e42566b28d908568e7582"
+      "bytes": 67531,
+      "sha256": "a42ddda69ef0a9d658238177fd8480b2c47ed0dd5b0caa86c61119925ca09527"
     },
     {
       "path": "pages/contact-service.html",
