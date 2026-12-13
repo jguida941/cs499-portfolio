@@ -100,6 +100,73 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .assessment .reader > p:first-of-type { margin-top: 8px; }
 .assessment .reader .notice { max-width: none; margin: 20px 0 24px; }
 
+/* Slice 8: professional introduction and inspectable engineering perspectives. */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 60px; align-items: center; padding: 48px 0 40px; }
+.home-hero h1 { font-size: clamp(2.4rem, 3.8vw, 3.5rem); line-height: 1.08; }
+.home-hero h1 span { margin-top: 8px; }
+.home-hero .lede { font-size: 1.125rem; line-height: 1.6; margin-top: 24px; }
+.home-hero .actions { gap: 10px; margin-top: 24px; }
+.home-hero .button { padding-inline: 18px; }
+.academic-link { margin-top: 8px; font-size: var(--type-label); color: var(--ink-dim); }
+.home-example { min-width: 0; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-panel); padding: 28px; }
+.home-example h2 { font-size: clamp(1.55rem, 2vw, 1.875rem); line-height: 1.18; margin-bottom: 14px; }
+.home-example > p:not(.section-kicker) { font-size: 1rem; }
+.home-example-record { border-block: 1px solid var(--hairline); padding: 16px 0 10px; margin: 20px 0 16px; }
+.home-example-record > .minor { margin: 0 0 12px; }
+.home-example-record dl { margin: 0; }
+.home-example-record dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; }
+.home-example-record dt { font-size: var(--type-label); }
+.home-example-record dd { margin: 0; color: var(--ink-strong); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.home-example-record dd span { color: var(--ink-dim); font-size: var(--type-label); font-weight: 400; }
+.home-example > .home-example-note { color: var(--ink-dim); font-size: var(--type-label); line-height: 1.5; }
+.home-example > .button { margin-top: 4px; width: 100%; }
+.home-hero + .assessment { padding: 0; }
+.home-hero + .assessment > .reader { max-width: none; margin: 0; border: 0; }
+.home-hero + .assessment summary { min-height: 72px; }
+.assessment-text { max-width: var(--measure); padding: 20px 0 36px; }
+.assessment-text h2 { margin-bottom: 20px; }
+.assessment-text .lede { margin-bottom: 20px; }
+.perspective .section-heading { margin-bottom: 28px; }
+.perspective .section-heading > p:last-child { max-width: var(--measure); margin: 18px 0 0; }
+.perspective-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+.perspective-tabs button { border: 1px solid var(--hairline); background: var(--backdrop); color: var(--ink); border-radius: 999px; min-height: var(--control); padding: 9px 20px; font-size: .9375rem; font-weight: 500; line-height: 1.4; transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard); }
+.perspective-tabs button:hover { background: var(--surface); color: var(--ink-strong); }
+.perspective-tabs button[aria-selected="true"] { background: var(--ink-strong); border-color: var(--ink-strong); color: var(--backdrop); }
+.perspective-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px 60px; padding: 24px 0; border-top: 1px solid var(--hairline); }
+.perspective-principle h3 { font-size: 1.625rem; margin: 0 0 16px; line-height: 1.2; }
+.perspective-principle p { margin: 0; }
+.perspective-example h4 { font-size: var(--type-label); color: var(--ink-dim); margin: 0 0 16px; font-weight: 500; }
+.perspective-visual { margin: 0 0 18px; border-left: 2px solid var(--accent); padding-left: 20px; }
+.perspective-visual > div + div { margin-top: 16px; }
+.perspective-visual dt { color: var(--ink-strong); font-weight: 600; font-size: 1rem; }
+.perspective-visual dd { margin: 2px 0 0; font-size: 1rem; }
+.perspective-decision { font-size: 1rem; margin: 0; }
+.perspective-example .text-link { margin-top: 10px; }
+.perspective-enhanced .perspective-panel:not([hidden]) { animation: perspective-in var(--motion-fast) var(--ease-enter); }
+.perspective-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+@keyframes perspective-in { from { opacity: .55; } to { opacity: 1; } }
+@media (max-width: 950px) {
+  .home-hero { gap: 28px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .home-example { padding: 22px; }
+  .perspective-panel { gap: 28px; }
+}
+@media (max-width: 700px) {
+  .home-hero { display: block; padding-top: 32px; }
+  .home-hero h1 { max-width: 15em; }
+  .home-example { margin-top: 28px; }
+  .home-example h2 { max-width: 18em; }
+  .home-hero + .assessment summary { flex-wrap: wrap; gap: 4px 12px; padding-block: 16px; }
+  .home-hero + .assessment summary > span { flex-basis: calc(100% - 24px); }
+  .perspective-panel { display: block; padding-bottom: 0; }
+  .perspective-example { margin-top: 28px; }
+  .perspective-tabs { gap: 8px; margin-bottom: 24px; }
+  .perspective-tabs button { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perspective-enhanced .perspective-panel:not([hidden]) { animation: none; }
+  .perspective-tabs button { transition: none; }
+}
+
 /* Home: case previews */
 .case-preview { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: center; padding: 48px 0; border-top: 1px solid var(--hairline); }
 .case-preview:first-child { padding-top: 8px; border-top: 0; }

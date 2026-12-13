@@ -76,6 +76,48 @@
   });
 })();
 
+// Engineering perspectives enhance the complete, readable HTML examples.
+(() => {
+  'use strict';
+  const root = document.querySelector('[data-perspective]');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-perspective-tab]')];
+  const panels = [...root.querySelectorAll('[data-perspective-panel]')];
+  if (!tabs.length || tabs.length !== panels.length) return;
+  if (tabs.some(tab => !panels.some(panel => panel.dataset.perspectivePanel === tab.dataset.perspectiveTab))) return;
+  const select = (active, focus = false) => {
+    tabs.forEach(tab => {
+      const selected = tab === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.perspectivePanel !== active.dataset.perspectiveTab; });
+    if (focus) active.focus();
+  };
+  tabs.forEach((tab, index) => {
+    const panel = panels.find(item => item.dataset.perspectivePanel === tab.dataset.perspectiveTab);
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      select(tabs[next], true);
+    });
+  });
+  select(tabs[0]);
+  root.classList.add('perspective-enhanced');
+  root.querySelector('.perspective-tabs').hidden = false;
+})();
+
 // Reading aids. Every page works without this block: disclosures and in-page links are plain HTML.
 (() => {
   'use strict';
