@@ -10,8 +10,8 @@
     },
     {
       "path": "assets/css/assurance.css",
-      "bytes": 8202,
-      "sha256": "c08851c233969972c6aa7caf8832e37c61410f4eda4868d36646b0164c0ab010"
+      "bytes": 7028,
+      "sha256": "987ffdb076700ba9824c41214d6edfc1963350aaafe5867283c1718410cf7666"
     },
     {
       "path": "assets/css/portfolio.css",
@@ -160,8 +160,13 @@
     },
     {
       "path": "assets/js/assurance.js",
-      "bytes": 2518,
-      "sha256": "a21479d5a025ffbe753c0c7654ea9821ba592da3a4bef80949fda1afe4c25b6b"
+      "bytes": 8695,
+      "sha256": "da7f0844b7d1b169807fa369d5178395107d3c9ab6d6d0b7dd44f62be4687c69"
+    },
+    {
+      "path": "assets/js/contact-model.js",
+      "bytes": 4323,
+      "sha256": "fcfa347b0d8d1398b398c4a414e8315a3f6906f6720253ed180932df95857d52"
     },
     {
       "path": "assets/js/portfolio.js",
@@ -215,8 +220,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 13572,
-      "sha256": "443f607a75a455ff436a37a1a43f329eb32bf8a573b6fa6769c57d0aa58d4f03"
+      "bytes": 13566,
+      "sha256": "0b3077fe3d1aac664ec101c368a9145a6e706011dca2456ceaefd19c7bb9ec7e"
     },
     {
       "path": "pages/aboutme.html",
@@ -230,8 +235,8 @@
     },
     {
       "path": "pages/contact-service.html",
-      "bytes": 91486,
-      "sha256": "7521df63c62ea1977e74dc0ddc76e7747810d73f3eacdbc4063b950083b8dabb"
+      "bytes": 63547,
+      "sha256": "ccd2d27348a9045949b04aab6168368285d22f2eeca6b5185d719e1abcee4927"
     },
     {
       "path": "pages/contact.html",

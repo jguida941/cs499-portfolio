@@ -1,172 +1,76 @@
-/* Recorded Contact explorer. Theme roles come from the existing Apple Dark tokens. */
-.assurance-explorer {
-  --assurance-motion: var(--motion-fast, 150ms);
-  margin: 28px 0;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  overflow: hidden;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-.assurance-heading { padding: 22px 24px 0; }
-.assurance-heading .assurance-kicker { margin: 0 0 6px; color: var(--ink-dim); font-size: .875rem; }
-.assurance-heading h3 { margin: 0 0 8px; font-size: 1.5rem; }
-.assurance-heading > p:last-child { margin: 0; color: var(--ink-strong); }
-.assurance-controls {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 14px 20px;
-  padding: 20px 24px;
-}
-.assurance-inputs { min-width: 0; margin: 0; padding: 0; border: 0; }
-.assurance-inputs legend, .assurance-field > label {
-  display: block;
-  margin: 0 0 7px;
-  padding: 0;
-  color: var(--ink-dim);
-  font-size: .875rem;
-}
-.assurance-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.assurance-option {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: var(--control, 44px);
-  padding: 9px 14px;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  color: var(--ink);
-  font-size: .875rem;
-  cursor: pointer;
-  transition: border-color var(--assurance-motion) var(--ease-standard), background-color var(--assurance-motion) var(--ease-standard);
-}
-.assurance-option:hover { background: var(--surface-raised); }
-.assurance-option:has(input:checked) { border-color: var(--accent); background: var(--surface-raised); color: var(--ink-strong); }
-.assurance-option:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-.assurance-option input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
-.assurance-option input:focus-visible { outline: none; }
-.assurance-field { min-width: 140px; }
-.assurance-select-wrap { position: relative; display: block; }
-.assurance-select-wrap::after {
-  content: '';
-  position: absolute;
-  top: 17px;
-  right: 16px;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--ink-dim);
-  border-bottom: 2px solid var(--ink-dim);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-.assurance-field select {
-  appearance: none;
-  width: 100%;
-  min-height: var(--control, 44px);
-  padding: 9px 40px 9px 14px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-tile);
-  background: var(--surface-raised);
-  color: var(--ink-strong);
-  font: inherit;
-  font-size: .875rem;
-  cursor: pointer;
-}
-.assurance-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.assurance-reset { margin-left: auto; font-size: .875rem; }
-.assurance-control-note { margin: 14px 24px 20px; color: var(--ink-dim); font-size: .875rem; }
-.assurance-rejection { padding: 14px 24px; border-top: 1px solid var(--hairline); background: var(--surface-raised); }
-.assurance-rejection h4 { margin: 0 0 4px; font-size: 1rem; }
-.assurance-rejection p { margin: 0; font-size: .875rem; }
-.assurance-rejection p > span { color: var(--ink-dim); }
-.assurance-rejection code { font-size: .875rem; }
-.assurance-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
-.assurance-table th, .assurance-table td { padding: 12px 14px; vertical-align: top; overflow-wrap: anywhere; }
-.assurance-table th:first-child { width: 14%; padding-left: 24px; }
-.assurance-table th:last-child, .assurance-table td:last-child { padding-right: 24px; }
-.assurance-table thead th { color: var(--ink-strong); font-size: .875rem; font-weight: 600; line-height: 1.35; }
-.assurance-table thead th span { display: block; color: var(--ink-dim); font-weight: 400; margin-top: 2px; }
-.assurance-table tbody tr { border-top: 1px solid var(--hairline); }
-.assurance-table tbody th { color: var(--ink-dim); font-size: .875rem; font-weight: 500; }
-.assurance-table tbody td { font-size: 1rem; font-variant-numeric: tabular-nums; }
-.assurance-table td:has(.assurance-tag-changed) { background: #2a2116; }
-.assurance-value { display: block; color: var(--ink-strong); }
-.assurance-blank { color: var(--ink-dim); font-size: .875rem; }
-.assurance-cell-label { display: none; }
-.assurance-tag { display: block; margin-top: 3px; font-size: .875rem; font-weight: 500; }
-.assurance-tag-rejected, .assurance-tag-changed { color: var(--status-warning); }
-.assurance-tag-different { color: var(--ink-dim); }
-.assurance-verdicts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline); }
-.assurance-verdicts > div { padding: 14px 24px; }
-.assurance-verdicts > div + div { border-left: 1px solid var(--hairline); }
-.assurance-verdicts p { margin: 0; }
-.assurance-verdicts p:last-child { margin-top: 5px; font-size: .875rem; }
-.assurance-verdict-label { color: var(--ink-dim); font-size: .875rem; }
-.assurance-verdict { margin-top: 2px !important; }
-.assurance-verdict-missed .assurance-verdict strong { color: var(--status-warning); }
-.assurance-verdict-detected .assurance-verdict strong { color: var(--status-warning); }
-.assurance-conclusion { padding: 16px 24px; border-top: 1px solid var(--hairline); background: var(--surface-raised); }
-.assurance-conclusion > strong { display: block; font-size: 1rem; }
-.assurance-conclusion > p { margin: 6px 0 0; max-width: 76ch; font-size: 1rem; }
-.assurance-conclusion-missed > strong { color: var(--status-warning); }
-.assurance-conclusion-detected > strong { color: var(--status-success); }
-.assurance-scope { padding: 14px 24px; border-top: 1px solid var(--hairline); color: var(--ink-dim); font-size: .875rem; }
-.assurance-scope > p { margin: 0; }
-.assurance-scope > p + p { margin-top: 7px; }
-.case-section > .complete-comparison { max-width: none; margin: 28px 0 24px; }
+/* Desktop Contact demonstration. Mobile has a separate, deferred design slice. */
+.contact-example { padding-top: 40px; }
+.contact-example > .contact-intro { max-width: 48rem; margin-bottom: 28px; font-size: 1.125rem; line-height: 1.5; }
+.contact-lab { border: 1px solid var(--hairline); border-radius: var(--radius-panel); background: var(--surface); overflow: hidden; }
+.contact-editor { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr); }
+.contact-original { display: flex; flex-direction: column; padding: 24px; border-right: 1px solid var(--hairline); }
+.contact-step { display: flex; align-items: baseline; gap: 10px; font-size: 1rem; line-height: 1.35; letter-spacing: 0; }
+.contact-step > span { color: var(--ink-dim); font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.contact-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin: 20px 0 0; }
+.contact-value { min-width: 0; }
+.contact-value-phone, .contact-value-address { grid-column: 1 / -1; }
+.contact-value dt { margin: 0 0 3px; color: var(--ink-dim); font-size: .875rem; line-height: 1.4; }
+.contact-value dd { margin: 0; color: var(--ink-strong); font-size: 1.0625rem; font-variant-numeric: tabular-nums; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+.contact-value-firstName dd, .contact-value-lastName dd { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; }
+.contact-start-note { margin: auto 0 0; padding-top: 22px; color: var(--ink-dim); font-size: .875rem; line-height: 1.45; }
+.contact-form { min-width: 0; padding: 24px; background: #222224; }
+.contact-form fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.contact-instruction { min-height: 21px; margin: 8px 0 18px; color: var(--ink); font-size: .875rem; line-height: 1.5; }
+.contact-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+.contact-input { min-width: 0; }
+.contact-input label, .contact-preset { display: block; color: var(--ink); font-size: .875rem; line-height: 1.4; }
+.contact-input input, .contact-preset select { width: 100%; min-width: 0; min-height: 44px; margin-top: 6px; padding: 10px 12px; border: 1px solid #545458; border-radius: 8px; background: var(--surface); color: var(--ink-strong); font: inherit; font-size: 1rem; line-height: 1.3; transition: border-color var(--motion-fast) var(--ease-standard); }
+.contact-input input::placeholder { color: var(--ink-dim); font-size: .875rem; opacity: 1; }
+.contact-input input:hover, .contact-preset select:hover { border-color: var(--ink-dim); }
+.contact-input input:focus-visible, .contact-preset select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-input input[aria-invalid="true"] { border-color: var(--status-danger); }
+.contact-actions { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.contact-preset { flex: 1; min-width: 175px; }
+.contact-preset select { font-size: .875rem; cursor: pointer; padding-right: 28px; }
+.contact-actions .button { gap: 12px; padding-inline: 18px; font-size: .875rem; }
+.contact-actions .button > span { font-size: 1.125rem; line-height: 1; }
+.contact-reset { min-height: 44px; padding: 8px; border: 0; background: none; color: var(--ink); font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.contact-reset:hover { color: var(--ink-strong); }
+.contact-results { border-top: 1px solid var(--hairline); }
+.contact-results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; }
+.contact-results-heading > p { margin: 0; color: var(--ink-dim); font-size: .875rem; line-height: 1.4; }
+.contact-empty { min-height: 235px; display: flex; justify-content: center; align-items: center; gap: 20px; padding: 32px; text-align: left; }
+.contact-empty-symbol { color: var(--ink-dim); font-size: 2.5rem; font-weight: 300; }
+.contact-empty strong { font-size: 1.0625rem; }
+.contact-empty p { max-width: 44ch; margin: 7px 0 0; color: var(--ink-dim); font-size: .9375rem; line-height: 1.5; }
+.contact-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 24px 20px; gap: 32px; }
+.contact-result + .contact-result { border-left: 1px solid var(--hairline); padding-left: 32px; }
+.contact-result-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 0 0 12px; border-bottom: 1px solid var(--hairline); }
+.contact-result-heading h4 { font-size: .9375rem; }
+.contact-result-heading p { margin: 0; font-size: .875rem; }
+.contact-result[data-outcome="kept"] [data-contact-verdict] { color: var(--status-success); }
+.contact-result[data-outcome="broken"] [data-contact-verdict] { color: var(--status-danger); }
+.contact-result[data-outcome="accepted"] [data-contact-verdict] { color: var(--ink-dim); }
+.contact-result .contact-values { margin-top: 14px; gap: 12px 20px; }
+.contact-result .contact-value-firstName, .contact-result .contact-value-lastName { min-height: 100px; }
+.contact-result .contact-value-phone, .contact-result .contact-value-address { grid-column: auto; }
+.contact-result .contact-value { padding: 6px 9px; margin: -6px -9px; border-radius: 6px; }
+.contact-value[data-unintended] { background: #351c1e; }
+.contact-value[data-unintended] dd { color: #ff7971; }
+.contact-change-note { display: block; margin: 5px 0 0; color: #ff7971; font-size: .875rem; line-height: 1.4; }
+.contact-lesson { border-top: 1px solid var(--hairline); padding: 16px 24px; background: #222224; }
+.contact-lesson strong { display: block; font-size: 1rem; }
+.contact-lesson p { max-width: 88ch; margin: 5px 0 0; font-size: .9375rem; line-height: 1.5; }
+.contact-lab-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding: 14px 24px; border-top: 1px solid var(--hairline); color: var(--ink-dim); font-size: .875rem; line-height: 1.5; }
+.contact-lab-footer p { margin: 0; }
+.contact-lab-footer a { color: var(--ink); }
+.contact-fallback { margin: 0; padding: 16px 24px; border-top: 1px solid var(--hairline); font-size: .875rem; }
+.contact-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.case-section > .complete-comparison { max-width: none; margin: 24px 0 0; }
 .complete-comparison > summary { flex-wrap: wrap; }
 .complete-comparison > .compare { padding: 16px 0 24px; }
-.assurance-live {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.assurance-scenario[data-active] { animation: assurance-change var(--assurance-motion) var(--ease-enter); }
-@keyframes assurance-change { from { opacity: .7; } to { opacity: 1; } }
-
-@media (max-width: 760px) {
-  .assurance-controls { gap: 14px; }
-  .assurance-inputs { flex-basis: 100%; }
-  .assurance-reset { margin-left: 0; }
-  .assurance-table, .assurance-table tbody { display: block; }
-  .assurance-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .assurance-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 24px; gap: 12px 16px; }
-  .assurance-table tbody th, .assurance-table tbody td { width: auto; min-width: 0; padding: 0; }
-  .assurance-table tbody th:first-child { width: auto; grid-column: 1 / -1; padding: 0; font-size: 1rem; font-weight: 600; color: var(--ink-strong); }
-  .assurance-table tbody td:last-child { padding: 0; }
-  .assurance-cell-label { display: block; margin-bottom: 3px; color: var(--ink-dim); font-size: .875rem; }
-  .assurance-verdicts { grid-template-columns: 1fr; }
-  .assurance-verdicts > div + div { border-left: 0; border-top: 1px solid var(--hairline); }
-}
-
-@media (max-width: 420px) {
-  .assurance-heading, .assurance-controls, .assurance-rejection, .assurance-verdicts > div, .assurance-conclusion, .assurance-scope { padding-left: 16px; padding-right: 16px; }
-  .assurance-control-note { margin-left: 16px; margin-right: 16px; }
-  .assurance-options { display: grid; grid-template-columns: 1fr; }
-  .assurance-option { border-radius: var(--radius-tile); }
-  .assurance-table tbody tr { padding-left: 16px; padding-right: 16px; gap: 12px; }
-}
-
+.contact-technical-intro { padding-top: 16px; max-width: 76ch; }
+.contact-technical-links { display: flex; flex-wrap: wrap; gap: 24px; margin: 12px 0 24px; }
 @media (prefers-reduced-motion: reduce) {
-  .assurance-explorer *, .assurance-explorer *::before, .assurance-explorer *::after { animation: none !important; transition: none !important; }
+  .contact-lab *, .contact-lab *::before, .contact-lab *::after { animation: none !important; transition: none !important; }
 }
-
 @media print {
-  .assurance-controls { display: none !important; }
-  .assurance-explorer { overflow: visible; break-inside: auto; }
-  .assurance-scenario { animation: none !important; }
+  .contact-form { display: none; }
+  .contact-editor { display: block; }
+  .contact-lab { overflow: visible; }
 }
