@@ -1,6 +1,6 @@
 {
   "design_revision": "408f29c8c42243cd9402339de15aaf2d37915a9d",
-  "submission_status": "draft",
+  "submission_status": "complete",
   "private_video_preview": false,
   "files": [
     {
@@ -224,6 +224,11 @@
       "sha256": "bc57e1203ccf25472f750af524f0853ee3b534344069fdb284fb7255fcdbd7ff"
     },
     {
+      "path": "downloads/documents/professional-self-assessment.docx",
+      "bytes": 39774,
+      "sha256": "e45cb538cc546b8d83a3e3cab593ed229375f99f863b4be38b8cb3d2cf1174f2"
+    },
+    {
       "path": "downloads/source/contact-service-source.zip",
       "bytes": 294517,
       "sha256": "c00ec8f21425082c58f99c26e02526a22f09e8c30a3e47baeb0064b6f9b8eae9"
@@ -240,8 +245,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 18723,
-      "sha256": "16d52d3eb81645234d4d4e3cd2d8476a4b110ad127d808a4e3351cadb139b09a"
+      "bytes": 21866,
+      "sha256": "cef3752add2a4b9c6df1fcac172b66ccff3353420ef9c2297d35574a25f68b37"
     },
     {
       "path": "pages/aboutme.html",
@@ -250,8 +255,8 @@
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 67531,
-      "sha256": "a42ddda69ef0a9d658238177fd8480b2c47ed0dd5b0caa86c61119925ca09527"
+      "bytes": 67876,
+      "sha256": "4343e388e0cd944d1d0409ad6cf0f96385e24e2a68005faad24d1ec78d70ff76"
     },
     {
       "path": "pages/contact-service.html",
@@ -270,8 +275,8 @@
     },
     {
       "path": "pages/downloads.html",
-      "bytes": 5186,
-      "sha256": "20f6fa38ed71d80dba972368b8f888f40fd96ead840650a29b443130fdd4ad41"
+      "bytes": 5432,
+      "sha256": "4cd7869c5a5fac4b88f6e14d422c0318224c47b28c3feba6572d96d2b5c7fd7b"
     },
     {
       "path": "pages/mongodb-dashboard.html",
