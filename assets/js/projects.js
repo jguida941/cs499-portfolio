@@ -2,211 +2,283 @@
 window.PROJECT_DATA = {
   "schema_version": 1,
   "projects": {
-    "jguida941/ci-cd-hub": {
-      "repo_url": "https://github.com/jguida941/ci-cd-hub",
-      "summary": "Centralized CI/CD for Java and Python repos with config-driven toggles, reusable workflows, and a single hub that runs pipelines across many repositories.",
-      "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
-      }
-    },
-    "jguida941/gitui": {
-      "repo_url": "https://github.com/jguida941/gitui",
-      "summary": "A PySide6 desktop UI on top of the git CLI. The backend stays CLI-native for full parity; the UI is a thin, themeable dashboard.",
+    "jguida941/voiceterm": {
+      "repo_url": "https://github.com/jguida941/voiceterm",
+      "title": "VoiceTerm",
       "media": {
         "status": "available",
         "items": [
           {
-            "id": "gitui-theme",
-            "url": "../assets/images/more-work/gitui-theme.png",
+            "id": "project-voiceterm-1",
+            "url": "../assets/images/more-work/voiceterm-1.png",
             "type": "image",
-            "alt": "GitUI Theme Editor displays color controls and a preview of buttons, inputs, lists, and progress indicators.",
-            "caption": "Existing project screenshot: the theme editor previews interface controls. The original application colors are preserved.",
-            "width": 3448,
-            "height": 2154
+            "alt": "VoiceTerm settings with microphone sensitivity selected and voice capture controls.",
+            "caption": "Recorded screenshot. Voice capture and send-mode settings in the terminal interface.",
+            "width": 1475,
+            "height": 858
+          },
+          {
+            "id": "project-voiceterm-2",
+            "url": "../assets/images/more-work/voiceterm-2.png",
+            "type": "image",
+            "alt": "VoiceTerm Theme Studio showing HUD borders, palette, glyph, and animation settings.",
+            "caption": "Recorded screenshot. Theme Studio keeps terminal appearance and HUD behavior configurable.",
+            "width": 1762,
+            "height": 1057
+          }
+        ]
+      }
+    },
+    "jguida941/NodePad": {
+      "repo_url": "https://github.com/jguida941/NodePad",
+      "title": "NodePad",
+      "media": {
+        "status": "available",
+        "items": [
+          {
+            "id": "project-nodepad-1",
+            "url": "../assets/images/more-work/nodepad-1.png",
+            "type": "image",
+            "alt": "NodePad dark editor with a class note, file categories, and search.",
+            "caption": "Recorded screenshot. A local workspace keeps notes, tasks, and research in readable files.",
+            "width": 1440,
+            "height": 900
+          },
+          {
+            "id": "project-nodepad-2",
+            "url": "../assets/images/more-work/nodepad-2.png",
+            "type": "image",
+            "alt": "NodePad publishing view with selected notes and a reviewed GitHub change preview.",
+            "caption": "Recorded screenshot. Review selected documents and destination changes before creating a draft pull request.",
+            "width": 1440,
+            "height": 900
           }
         ]
       }
     },
     "jguida941/contact-suite-spring-react": {
       "repo_url": "https://github.com/jguida941/contact-suite-spring-react",
-      "summary": "Overview: Full-stack contact, task, appointment, and project tracker built with Spring Boot 4.0.0 and React 19. Architecture highlights: PostgreSQL + JPA with 17 Flyway migrations (V1-V17), JWT authentication with RBAC (issuer/audience claims, clock skew to...",
+      "title": "Contact Suite",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     },
-    "jguida941/parasync": {
-      "repo_url": "https://github.com/jguida941/parasync",
-      "summary": "Dead simple file sync between Windows and macOS over SSH. Built for Parallels.",
+    "jguida941/dijkstra-dashboard": {
+      "repo_url": "https://github.com/jguida941/dijkstra-dashboard",
+      "title": "Dijkstra Path Visualizer",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
-      }
-    },
-    "jguida941/codex-voice": {
-      "repo_url": "https://github.com/jguida941/codex-voice",
-      "summary": "Rust voice overlay for the official Codex CLI. Speak to Codex using local Whisper speech-to-text.",
-      "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-dijkstra-dashboard-2",
+            "url": "../assets/images/more-work/dijkstra-dashboard-2.png",
+            "type": "image",
+            "alt": "Dijkstra midrun with highlighted graph edges, distance updates, pseudocode, and narration.",
+            "caption": "Recorded screenshot. The inspector connects each visible step to the distance table and algorithm explanation.",
+            "width": 1440,
+            "height": 900
+          },
+          {
+            "id": "project-dijkstra-dashboard-1",
+            "url": "../assets/images/more-work/dijkstra-dashboard-1.png",
+            "type": "image",
+            "alt": "Dijkstra visualizer in Midnight theme with a weighted graph and playback controls.",
+            "caption": "Recorded screenshot. Edit a weighted graph and choose an algorithm before starting a run.",
+            "width": 1440,
+            "height": 900
+          }
+        ]
       }
     },
     "jguida941/pysort-visualizer": {
       "repo_url": "https://github.com/jguida941/pysort-visualizer",
-      "summary": "A PyQt6 desktop playground for exploring classic sorting algorithms through deterministic, step-by-step animation. Every frame comes from a concrete Step object emitted by the algorithm, making runs reproducible, exportable, and easy to replay for teaching...",
+      "title": "PySort Visualizer",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-pysort-visualizer-1",
+            "url": "../assets/images/more-work/pysort-visualizer-1.png",
+            "type": "image",
+            "alt": "PySort comparison view with Bubble Sort and Selection Sort on the same values.",
+            "caption": "Recorded screenshot. Compare sorting decisions side by side with separate operation counters.",
+            "width": 1440,
+            "height": 900
+          },
+          {
+            "id": "project-pysort-visualizer-2",
+            "url": "../assets/images/more-work/pysort-visualizer-2.png",
+            "type": "image",
+            "alt": "PySort single-algorithm view with highlighted values, a timeline, and Bubble Sort notes.",
+            "caption": "Recorded screenshot. Inspect a sorting step alongside algorithm notes and recorded operation counts.",
+            "width": 1280,
+            "height": 900
+          }
+        ]
       }
     },
-    "jguida941/adaptive-hashmap-studio": {
-      "repo_url": "https://github.com/jguida941/adaptive-hashmap-studio",
-      "summary": "Adaptive HashMap Studio is an end-to-end playground for modern hash map design. It packages production-ready data structures, CSV-driven workload tooling, automated benchmarks, and rich UIs (PyQt6 Mission Control + Textual TUI) into a single repository. Eve...",
+    "jguida941/jguida941": {
+      "repo_url": "https://github.com/jguida941/jguida941",
+      "title": "Profile dashboard",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     },
-    "jguida941/playground::python/projects/web_scraper": {
-      "repo_url": "https://github.com/jguida941/playground/tree/main/python/projects/web_scraper",
-      "summary": "A web scraper that extracts data from websites using CSS selectors. Available as both CLI and GUI.",
+    "jguida941/memlite": {
+      "repo_url": "https://github.com/jguida941/memlite",
+      "title": "MemLite",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-memlite-1",
+            "url": "../assets/images/more-work/memlite-1.png",
+            "type": "image",
+            "alt": "MemLite showcase with compact monitor, system overview, processes, history, and settings.",
+            "caption": "Recorded screenshot. The native macOS preview combines a compact monitor with deeper process and history views.",
+            "width": 2400,
+            "height": 1960
+          }
+        ]
       }
     },
-    "jguida941/homebrew-linkedlist": {
-      "repo_url": "https://github.com/jguida941/homebrew-linkedlist",
-      "summary": "This is a Homebrew tap for my Linked List Project. It packages a C++ console application that demonstrates a singly linked list for managing auction bids.",
+    "jguida941/ci-cd-hub": {
+      "repo_url": "https://github.com/jguida941/ci-cd-hub",
+      "title": "CI/CD Hub",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     },
-    "jguida941/learn-caesar-cipher": {
-      "repo_url": "https://github.com/jguida941/learn-caesar-cipher",
-      "summary": "A hands-on set of Python scripts for teaching and experimenting with the classic Caesar cipher. The project walks learners from alphabet visualizations all the way to a simple interactive sandbox. > Disclaimer: This content is strictly educational and not i...",
+    "jguida941/warehouse-inventory-android": {
+      "repo_url": "https://github.com/jguida941/warehouse-inventory-android",
+      "title": "Warehouse Inventory",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-warehouse-inventory-android-2",
+            "url": "../assets/images/more-work/warehouse-inventory-android-2.png",
+            "type": "image",
+            "alt": "Android inventory in landscape orientation with a wider grid of stock cards.",
+            "caption": "Recorded screenshot. The inventory layout adapts to a wider landscape screen.",
+            "width": 2400,
+            "height": 1080
+          },
+          {
+            "id": "project-warehouse-inventory-android-1",
+            "url": "../assets/images/more-work/warehouse-inventory-android-1.png",
+            "type": "image",
+            "alt": "Android inventory in portrait orientation with stock cards, search, and item controls.",
+            "caption": "Recorded screenshot. Portrait inventory cards keep stock counts and item actions together.",
+            "width": 1080,
+            "height": 2400
+          }
+        ]
       }
     },
-    "jguida941/py2gui": {
-      "repo_url": "https://github.com/jguida941/py2gui",
-      "summary": "Generate PyQt6 GUI scaffolding from Python code.",
+    "jguida941/opengl-cyberpunk": {
+      "repo_url": "https://github.com/jguida941/opengl-cyberpunk",
+      "title": "OpenGL Cyberpunk",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-opengl-cyberpunk-1",
+            "url": "../assets/images/more-work/opengl-cyberpunk-1.png",
+            "type": "image",
+            "alt": "OpenGL scene with geometric forms illuminated by blue, green, and magenta light.",
+            "caption": "Recorded screenshot. A rendered scene explores geometric composition, materials, and colored lighting.",
+            "width": 1764,
+            "height": 1312
+          }
+        ]
       }
     },
-    "jguida941/software-testing-handbook": {
-      "repo_url": "https://github.com/jguida941/software-testing-handbook",
-      "summary": "An educational security audit project demonstrating how to identify and fix 162+ real vulnerabilities through a three-branch learning system.",
+    "jguida941/breakout-game-opengl": {
+      "repo_url": "https://github.com/jguida941/breakout-game-opengl",
+      "title": "OpenGL Breakout",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
-      }
-    },
-    "jguida941/Rest_Api_GameAuth_Terminal": {
-      "repo_url": "https://github.com/jguida941/Rest_Api_GameAuth_Terminal",
-      "summary": "GameAuth REST API A secure, scalable REST API for game authentication and user management",
-      "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-breakout-game-opengl-1",
+            "url": "../assets/images/more-work/breakout-game-opengl-1.png",
+            "type": "image",
+            "alt": "OpenGL Breakout gameplay with colored bricks, a ball, paddle, and lives counter.",
+            "caption": "Recorded screenshot. The gameplay view combines the playfield with visible score, lives, and reserve-ball state.",
+            "width": 1486,
+            "height": 1208
+          }
+        ]
       }
     },
     "jguida941/disk-analyzer": {
       "repo_url": "https://github.com/jguida941/disk-analyzer",
-      "summary": "A modern disk usage analyzer for the command line and desktop.",
+      "title": "Disk Analyzer",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     },
-    "jguida941/OpenGL-Hourglass": {
-      "repo_url": "https://github.com/jguida941/OpenGL-Hourglass",
-      "summary": "This project renders a simple OpenGL scene (two opposing pyramids with a red wireframe outline) and supports basic camera movement.",
-      "media": {
-        "status": "available",
-        "items": [
-          {
-            "id": "opengl-hourglass",
-            "url": "../assets/images/more-work/opengl-hourglass.png",
-            "type": "image",
-            "alt": "Two white pyramids meet at their tips on a black background with red wireframe edges.",
-            "caption": "Existing project screenshot: the OpenGL hourglass scene with its original wireframe rendering.",
-            "width": 860,
-            "height": 524
-          }
-        ]
-      }
-    },
-    "jguida941/HashMapCSVParser": {
-      "repo_url": "https://github.com/jguida941/HashMapCSVParser",
-      "summary": "This project is a C++ application developed for the CS300 Data Structures course. It implements a hash table to load, store, and manage bid data from a CSV file. The program provides a console-based interface for users to interact with the bid data.",
+    "jguida941/parasync": {
+      "repo_url": "https://github.com/jguida941/parasync",
+      "title": "ParaSync",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
+      }
+    },
+    "jguida941/software-testing-handbook": {
+      "repo_url": "https://github.com/jguida941/software-testing-handbook",
+      "title": "Software Testing Handbook",
+      "media": {
+        "status": "not-curated",
+        "items": [],
+        "message": "Explore this project in its public repository."
+      }
+    },
+    "jguida941/pycaesar": {
+      "repo_url": "https://github.com/jguida941/pycaesar",
+      "title": "Caesar Cipher Learning Pack",
+      "media": {
+        "status": "not-curated",
+        "items": [],
+        "message": "Explore this project in its public repository."
+      }
+    },
+    "jguida941/csv-map-parser": {
+      "repo_url": "https://github.com/jguida941/csv-map-parser",
+      "title": "Hash Table Bid System",
+      "media": {
+        "status": "not-curated",
+        "items": [],
+        "message": "Explore this project in its public repository."
       }
     },
     "jguida941/vector-sort": {
       "repo_url": "https://github.com/jguida941/vector-sort",
-      "summary": "Basic C++ project that demonstrates two classic sorting algorithms over a vector of records loaded from a CSV file:",
+      "title": "Vector Sort",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     },
-    "jguida941/Dijkstra-Dashboard": {
-      "repo_url": "https://github.com/jguida941/Dijkstra-Dashboard",
-      "summary": "Build custom graphs and watch Dijkstra's algorithm find the shortest path step-by-step. Add nodes, connect them with weighted edges, and visualize exactly how the algorithm explores and solves the graph.",
-      "media": {
-        "status": "available",
-        "items": [
-          {
-            "id": "dijkstra-directed",
-            "url": "../assets/images/more-work/dijkstra-directed.png",
-            "type": "image",
-            "alt": "Dijkstra Path Visualizer highlights a directed path from A through C and D to F and lists its distance.",
-            "caption": "Existing project screenshot: directed graph mode presents the chosen path, visited order, and total distance.",
-            "width": 2304,
-            "height": 1536
-          },
-          {
-            "id": "dijkstra-undirected",
-            "url": "../assets/images/more-work/dijkstra-undirected.png",
-            "type": "image",
-            "alt": "Dijkstra Path Visualizer highlights the direct route from A to F in an undirected graph.",
-            "caption": "Existing project screenshot: the undirected view demonstrates how the graph model changes the displayed route.",
-            "width": 2296,
-            "height": 1540
-          }
-        ]
-      }
-    },
-    "jguida941/doubly_linked_list_demo": {
-      "repo_url": "https://github.com/jguida941/doubly_linked_list_demo",
-      "summary": "Educational C++ project with interactive REPL for learning doubly linked list operations. Templated implementation, colorized terminal UI, step-by-step comments, flowcharts, and polished macOS/Linux scripts.",
+    "jguida941/linked-list": {
+      "repo_url": "https://github.com/jguida941/linked-list",
+      "title": "Linked List Bid Manager",
       "media": {
         "status": "not-curated",
         "items": [],
-        "message": "No screenshot is included in this portfolio. Explore the project source."
+        "message": "Explore this project in its public repository."
       }
     }
   }

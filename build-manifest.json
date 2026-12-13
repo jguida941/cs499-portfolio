@@ -10,8 +10,8 @@
     },
     {
       "path": "assets/css/portfolio.css",
-      "bytes": 27189,
-      "sha256": "395ca1be030fc87ea76b31b7542dd8688f2364d100b93a627b8734c6a6c16547"
+      "bytes": 33579,
+      "sha256": "7a346b62e011717eef5446d9700727300be7af7afdfa2bded99618a8ddefbd8c"
     },
     {
       "path": "assets/css/styles.css",
@@ -84,29 +84,74 @@
       "sha256": "db5e3ed22a404e2f0c5a127343d5843d400fd563827bd2b26e490a397c9c3535"
     },
     {
-      "path": "assets/images/more-work/dijkstra-directed.png",
-      "bytes": 534269,
-      "sha256": "b664996ca0e0bdae9123e3d3460678158d556452283bdccbebe0001ec9b648d1"
+      "path": "assets/images/more-work/breakout-game-opengl-1.png",
+      "bytes": 122585,
+      "sha256": "ea7a0ce7a296d38d5ac6aca0e0ac42a7522f1679ebfc5f7e5e2e689ee3efaa65"
     },
     {
-      "path": "assets/images/more-work/dijkstra-undirected.png",
-      "bytes": 449458,
-      "sha256": "3bd4cf784814594151bcbf50fb04926653fe442fb82cf95282b0779bebe3a89e"
+      "path": "assets/images/more-work/dijkstra-dashboard-1.png",
+      "bytes": 81993,
+      "sha256": "3679e5e896c377e80e6bd2b704bd71d492998124bbc89a758f115ad48762682c"
     },
     {
-      "path": "assets/images/more-work/gitui-theme.png",
-      "bytes": 403832,
-      "sha256": "b4dbcc179a7bd8f1504f4d15dca8cb67bdefd2412a91216f0ce1509436b19385"
+      "path": "assets/images/more-work/dijkstra-dashboard-2.png",
+      "bytes": 152283,
+      "sha256": "2232fecd4ef55716dcf7da3bb45834cdf9f8fe052b896e146d0198b2d316f773"
     },
     {
-      "path": "assets/images/more-work/opengl-hourglass.png",
-      "bytes": 27835,
-      "sha256": "3122af0089f19969b3233088049e2a7c51642c0d8c8eb3b2e15827f12c0a84e9"
+      "path": "assets/images/more-work/memlite-1.png",
+      "bytes": 797413,
+      "sha256": "63fe9f9bd77c2a0e2146788f757feef74aebac5592a27aedb3196c3f6e809c97"
+    },
+    {
+      "path": "assets/images/more-work/nodepad-1.png",
+      "bytes": 98149,
+      "sha256": "73b9b3395d11c6b01c9a24bdaf0812a2318aba6d30cf6b191e12431e8599f970"
+    },
+    {
+      "path": "assets/images/more-work/nodepad-2.png",
+      "bytes": 217970,
+      "sha256": "5bcb085b38082e0b5a70b1a5d261eefba9bfd01e439da770992eed735083a56a"
+    },
+    {
+      "path": "assets/images/more-work/opengl-cyberpunk-1.png",
+      "bytes": 513240,
+      "sha256": "cf26a3d9211091b61dc162a2cf75dbc238700992141635f8a95c95896488d82d"
+    },
+    {
+      "path": "assets/images/more-work/pysort-visualizer-1.png",
+      "bytes": 62256,
+      "sha256": "7f9c40b3cd519422865bd72c794b26f7dc2ecfb8f751ad1333aac7ccdcc13de6"
+    },
+    {
+      "path": "assets/images/more-work/pysort-visualizer-2.png",
+      "bytes": 116557,
+      "sha256": "071795a1bc7f224bbc62fd5147d40e9ac7c1916a18364f6ce06145caa8589590"
+    },
+    {
+      "path": "assets/images/more-work/voiceterm-1.png",
+      "bytes": 346103,
+      "sha256": "4b841a9b9dd6489189d226e378703d01345fa6ea4fc1d42662f1b3cd8b80d759"
+    },
+    {
+      "path": "assets/images/more-work/voiceterm-2.png",
+      "bytes": 454956,
+      "sha256": "125c59828f187c5bce94761c489ab2de5f142a068a4d9ce1900d3440cf1288b4"
+    },
+    {
+      "path": "assets/images/more-work/warehouse-inventory-android-1.png",
+      "bytes": 148637,
+      "sha256": "323a13db7d25ee8cb30837535584a12cd3a14932f52e48f4d5061ce23032ebf2"
+    },
+    {
+      "path": "assets/images/more-work/warehouse-inventory-android-2.png",
+      "bytes": 136654,
+      "sha256": "a3368929762ba205d0e9a68c8bde18fd84642b0d32ae5a84585e42dfb1e6e51e"
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 12693,
-      "sha256": "d51b7d307a6e623fcdc7a5cf3402534d63dfa750fa78d95462c7bd9a21bd884a"
+      "bytes": 12990,
+      "sha256": "4105823b301a89a437e732616706a2fdf0a25c1f32fcc2dc51f729ef7b1cd605"
     },
     {
       "path": "assets/js/portfolio.js",
@@ -115,8 +160,8 @@
     },
     {
       "path": "assets/js/projects.js",
-      "bytes": 10574,
-      "sha256": "979b56d838ce058f4d6fb8e7d93c809e15405a3f9f677c1fbcef49a15aec9d57"
+      "bytes": 10720,
+      "sha256": "fc8e071b3ae3c9df121a0aa1427b94d20877046c2b88254e791909a04591c93b"
     },
     {
       "path": "downloads/documents/code-review-journal.docx",
@@ -161,52 +206,52 @@
     {
       "path": "index.html",
       "bytes": 8468,
-      "sha256": "e78134fcf0e4fbc027490dd6ba1511f4044ec90001296b82d985dd3a1d557f42"
+      "sha256": "55cd72095ba5861376a44ba171b4933cb12930ade23c15dea577efb50b0bb09d"
     },
     {
       "path": "pages/aboutme.html",
       "bytes": 6485,
-      "sha256": "527f4f7768764baf657aa04a137e8a92bae2640e8612e0691cc1f2fb2d1747d8"
+      "sha256": "4898018d1e87249a0a659d91c4c63b92a1cbb96cf41227c5d66a6727cfd0afc1"
     },
     {
       "path": "pages/code-review.html",
       "bytes": 4349,
-      "sha256": "238129965d41304c9f7888c28a71bbdb8e9439a24b49ec7d44e46c406b15ea2a"
+      "sha256": "fefe4738fbde66d5a66c5f16eed82ab4a0df5884ca5de23617b6442fdd72f2a3"
     },
     {
       "path": "pages/contact-service.html",
       "bytes": 56365,
-      "sha256": "076e29d055963f14f7fb65e590a6face5dd6a214bd6c8e855074cbf71eb418c4"
+      "sha256": "116b8e6e82d14cf6cc60213a6c03555defc290214c313cb0a1afdfeca70feae6"
     },
     {
       "path": "pages/contact.html",
       "bytes": 5117,
-      "sha256": "001b20f6ab21b84d1cff4e2701c8b9c79a884b4b5d0d6ab1545dcc3295d2707d"
+      "sha256": "99c1b3082a11ed8fae4fad129f6d3bb91c7e06e6ee69e0a3bda94def31cb2d42"
     },
     {
       "path": "pages/course-advisor.html",
       "bytes": 62302,
-      "sha256": "81a9f74195d26f0c839a468b4a97bca25e5f6ce0b9b79ed5b1ddbe344e7b67ea"
+      "sha256": "6047a3ab2b7dcde2de06fd17466905a419ef01892eb621416deb25c0d88b2090"
     },
     {
       "path": "pages/downloads.html",
       "bytes": 5186,
-      "sha256": "9364dcc5e11a29b26ac55f7d9ff8c6cfd79994afdada03ae3c8ef476e5850596"
+      "sha256": "b401703904df6220b6834a0414fc3c66c6668a4a60be1bfec6192b02441c0e0c"
     },
     {
       "path": "pages/mongodb-dashboard.html",
       "bytes": 47167,
-      "sha256": "62fafdf0c4db23624ba6b4064b442eabae50ef8793ac6dba0de0d5712fe58af9"
+      "sha256": "f27afcbe06fda02493bc369248b7716ddd3997cad8cb4ef061033a54c164cebe"
     },
     {
       "path": "pages/outcomes.html",
       "bytes": 4942,
-      "sha256": "e68c23ba8fa01d3074aece5c4bb2d170750b5f7118ef73852095606367e6673a"
+      "sha256": "0a3bad6ec60c22b302a37de7611c0620a348acdc76c8a7246dd1230dcab3118f"
     },
     {
       "path": "pages/projects.html",
-      "bytes": 21400,
-      "sha256": "39e4869358de479c93a3c15c7f6e6fc082eb9d1cd1d28d0f0fd2b424166d80a6"
+      "bytes": 21794,
+      "sha256": "352413aa6b91fcf85762d79e0f3f710bbdcca253b4fc9a45bc8b380cf0019473"
     }
   ]
 }

@@ -18,58 +18,63 @@
     const modal = createModal();
     document.body.appendChild(modal.overlay);
 
-    // Process all project cards
-    const cards = document.querySelectorAll("main article.card");
-    cards.forEach((card) => {
-        const link = card.querySelector("h2 a");
-        if (!link) {
-            return;
-        }
+    // Static HTML is the content authority. Enhance only filtering and images.
+    const cards = Array.from(document.querySelectorAll("[data-project-key]"));
+    const category = document.getElementById("project-category");
+    const count = document.getElementById("project-count");
+    const filters = document.querySelector(".project-filter");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        const repoInfo = parseRepoLink(link.getAttribute("href"));
-        if (!repoInfo) {
-            return;
-        }
-
-        const key = buildKey(repoInfo);
-        const project = projectData[key];
-        if (!project) {
-            return;
-        }
-
-        // Update summary text
-        const summary = card.querySelector("p");
-        if (summary && isUsefulSummary(project.summary)) {
-            summary.textContent = project.summary;
-        }
-
-        // Add gallery pill if media exists
-        const mediaItems = project.media && project.media.items;
-        // The build validates this contract; also refuse old external payloads at runtime.
-        if (!mediaItems || !mediaItems.every(isBundledImage)) {
-            return;
-        }
-        if (mediaItems && mediaItems.length > 0) {
-            const pill = document.createElement("button");
-            pill.className = "gallery-pill";
-            pill.type = "button";
-            pill.textContent = `Gallery (${mediaItems.length})`;
-            pill.setAttribute("aria-label", `Open gallery with ${mediaItems.length} images`);
-            pill.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                openModal(key, 0, pill);
-            });
-
-            // Find badge container or create one
-            let badgeContainer = card.querySelector(".flex.flex-wrap.gap-2");
-            if (badgeContainer) {
-                badgeContainer.appendChild(pill);
-            } else {
-                const cardContent = card.querySelector(".p-6") || card;
-                cardContent.appendChild(pill);
+    function filterProjects(animate = false) {
+        const selected = category.value;
+        let shown = 0;
+        cards.forEach((card) => {
+            const visible = selected === "all" || card.dataset.category === selected;
+            card.hidden = !visible;
+            if (!visible) return;
+            shown += 1;
+            // A brief change cue, never a prerequisite for seeing the content.
+            if (animate && !reducedMotion.matches && card.getBoundingClientRect().top < window.innerHeight) {
+                card.animate?.([{ opacity: 0.55, transform: "translateY(4px)" },
+                    { opacity: 1, transform: "translateY(0)" }], { duration: 150, easing: "ease-out" });
             }
-        }
+        });
+        const label = category.selectedOptions[0].textContent;
+        count.textContent = selected === "all" ? `${shown} projects`
+            : `${shown} of ${cards.length} projects · ${label}`;
+    }
+
+    if (category && count && filters) {
+        const requested = new URL(window.location.href).searchParams.get("focus");
+        if (Array.from(category.options).some((option) => option.value === requested)) category.value = requested;
+        filterProjects();
+        filters.hidden = false;
+        category.addEventListener("change", () => {
+            filterProjects(true);
+            const address = new URL(window.location.href);
+            if (category.value === "all") address.searchParams.delete("focus");
+            else address.searchParams.set("focus", category.value);
+            window.history.replaceState(null, "", address);
+        });
+    }
+
+    document.querySelectorAll("[data-project-gallery]").forEach((opener) => {
+        const key = opener.dataset.projectGallery;
+        const items = projectData[key]?.media?.items;
+        if (!items?.length || !items.every(isBundledImage)) return;
+        opener.addEventListener("click", (event) => {
+            // Preserve normal modified-click/new-tab behavior and no-script image links.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            openModal(key, 0, opener);
+        });
+        const image = opener.querySelector("img");
+        const unavailable = () => {
+            opener.classList.add("is-unavailable");
+            opener.querySelector(".preview-note").textContent = "Screenshot unavailable. Open the viewer to retry.";
+        };
+        image?.addEventListener("error", unavailable, { once: true });
+        if (image?.complete && !image.naturalWidth) unavailable();
     });
 
     function isBundledImage(item) {
@@ -82,23 +87,26 @@
 
     function createModal() {
         const overlay = document.createElement("dialog");
-        overlay.className = "modal-overlay";
+        overlay.className = "project-dialog";
         overlay.setAttribute("aria-label", "Image gallery");
 
         overlay.innerHTML = `
-            <div class="modal-content">
-                <button type="button" class="modal-close" aria-label="Close gallery" autofocus>&times;</button>
-                <button type="button" class="modal-nav modal-prev" aria-label="Previous image">&#10094;</button>
-                <div class="modal-media-container">
-                    <div class="modal-media"></div>
-                </div>
-                <button type="button" class="modal-nav modal-next" aria-label="Next image">&#10095;</button>
-                <div class="modal-footer">
-                    <p class="modal-caption"></p>
+            <header class="gallery-dialog-header">
+                <h2 id="gallery-dialog-title">Project screenshots</h2>
+                <button type="button" class="button modal-close" aria-label="Close gallery" autofocus>Close</button>
+            </header>
+            <div class="modal-media-container"><div class="modal-media"></div></div>
+            <footer class="modal-footer">
+                <p class="modal-caption"></p>
+                <div class="gallery-dialog-controls">
+                    <button type="button" class="button modal-nav modal-prev" aria-label="Previous image">Previous</button>
                     <p class="modal-counter" aria-live="polite" aria-atomic="true"></p>
+                    <button type="button" class="button modal-nav modal-next" aria-label="Next image">Next</button>
                 </div>
-            </div>
+            </footer>
         `;
+        overlay.setAttribute("aria-labelledby", "gallery-dialog-title");
+        overlay.removeAttribute("aria-label");
 
         // Event listeners
         overlay.querySelector(".modal-close").addEventListener("click", closeModal);
@@ -148,6 +156,7 @@
         previousBodyOverflow = document.body.style.overflow;
         currentProject = project;
         currentIndex = index;
+        modal.overlay.querySelector("h2").textContent = project.title + " screenshots";
 
         renderCurrentItem();
         updateNavButtons();
@@ -199,7 +208,7 @@
 
         clearMedia();
         modal.caption.textContent = item.caption || "";
-        modal.counter.textContent = `${currentIndex + 1} / ${items.length}`;
+        modal.counter.textContent = `${currentIndex + 1} of ${items.length}`;
 
         const request = mediaRequest;
         const status = document.createElement("p");
@@ -322,51 +331,4 @@
         }
     }
 
-    function parseRepoLink(href) {
-        if (!href) {
-            return null;
-        }
-        let url;
-        try {
-            url = new URL(href);
-        } catch (error) {
-            return null;
-        }
-        const parts = url.pathname.split("/").filter(Boolean);
-        if (parts.length < 2) {
-            return null;
-        }
-        const owner = parts[0];
-        const repo = parts[1];
-        let subpath = "";
-        if (parts[2] === "tree" && parts.length > 4) {
-            subpath = parts.slice(4).join("/");
-        }
-        return { owner, repo, subpath };
-    }
-
-    function buildKey(info) {
-        if (info.subpath) {
-            return `${info.owner}/${info.repo}::${info.subpath}`;
-        }
-        return `${info.owner}/${info.repo}`;
-    }
-
-    function isUsefulSummary(text) {
-        if (!text) {
-            return false;
-        }
-        const trimmed = text.trim();
-        if (trimmed.length < 30) {
-            return false;
-        }
-        if (trimmed.includes("====") || trimmed.includes("----")) {
-            return false;
-        }
-        if (/^#/.test(trimmed)) {
-            return false;
-        }
-        return true;
-    }
 })();
-
