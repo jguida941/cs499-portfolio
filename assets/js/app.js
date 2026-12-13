@@ -74,7 +74,7 @@
 
     function isBundledImage(item) {
         return item && item.type === "image" &&
-            /^assets\/images\/[A-Za-z0-9_/-]+\.png$/.test(item.url) &&
+            /^\.\.\/assets\/images\/[A-Za-z0-9_/-]+\.png$/.test(item.url) &&
             typeof item.alt === "string" && item.alt.trim().length > 0 &&
             Number.isInteger(item.width) && item.width > 0 &&
             Number.isInteger(item.height) && item.height > 0;

@@ -19,7 +19,7 @@ window.PROJECT_DATA = {
         "items": [
           {
             "id": "gitui-theme",
-            "url": "assets/images/more-work/gitui-theme.png",
+            "url": "../assets/images/more-work/gitui-theme.png",
             "type": "image",
             "alt": "GitUI Theme Editor displays color controls and a preview of buttons, inputs, lists, and progress indicators.",
             "caption": "Existing project screenshot: the theme editor previews interface controls. The original application colors are preserved.",
@@ -145,7 +145,7 @@ window.PROJECT_DATA = {
         "items": [
           {
             "id": "opengl-hourglass",
-            "url": "assets/images/more-work/opengl-hourglass.png",
+            "url": "../assets/images/more-work/opengl-hourglass.png",
             "type": "image",
             "alt": "Two white pyramids meet at their tips on a black background with red wireframe edges.",
             "caption": "Existing project screenshot: the OpenGL hourglass scene with its original wireframe rendering.",
@@ -181,7 +181,7 @@ window.PROJECT_DATA = {
         "items": [
           {
             "id": "dijkstra-directed",
-            "url": "assets/images/more-work/dijkstra-directed.png",
+            "url": "../assets/images/more-work/dijkstra-directed.png",
             "type": "image",
             "alt": "Dijkstra Path Visualizer highlights a directed path from A through C and D to F and lists its distance.",
             "caption": "Existing project screenshot: directed graph mode presents the chosen path, visited order, and total distance.",
@@ -190,7 +190,7 @@ window.PROJECT_DATA = {
           },
           {
             "id": "dijkstra-undirected",
-            "url": "assets/images/more-work/dijkstra-undirected.png",
+            "url": "../assets/images/more-work/dijkstra-undirected.png",
             "type": "image",
             "alt": "Dijkstra Path Visualizer highlights the direct route from A to F in an undirected graph.",
             "caption": "Existing project screenshot: the undirected view demonstrates how the graph model changes the displayed route.",

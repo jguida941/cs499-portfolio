@@ -9,14 +9,19 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "aboutme.html",
-      "bytes": 6382,
-      "sha256": "20c44e3868be5367f45f2bbe4af22897ae86c40e25d8e211257c4e128aa19719"
+      "path": "assets/css/portfolio.css",
+      "bytes": 21225,
+      "sha256": "98d589001285679c0c6fdec0e0beb6da0f6df3d7b7bbab4dfd0bd223d008d475"
     },
     {
-      "path": "app.js",
-      "bytes": 12687,
-      "sha256": "cafafb8f3eedbb55bbacd3000fb17c8462c853dcf063b3ccee6efbca6cedce1f"
+      "path": "assets/css/styles.css",
+      "bytes": 21538,
+      "sha256": "6b8e68b5ba5183072da7bdf5f16e90e8d09e0b7cfdd8218be4d697c89154dac4"
+    },
+    {
+      "path": "assets/css/theme.css",
+      "bytes": 828,
+      "sha256": "27a5aab0b786b1c980a3f8881caec2780e9a93119f8c7b454c7529f407bba78b"
     },
     {
       "path": "assets/images/course-advisor-before-after.png",
@@ -99,114 +104,109 @@
       "sha256": "3122af0089f19969b3233088049e2a7c51642c0d8c8eb3b2e15827f12c0a84e9"
     },
     {
-      "path": "assets/portfolio.css",
-      "bytes": 21225,
-      "sha256": "98d589001285679c0c6fdec0e0beb6da0f6df3d7b7bbab4dfd0bd223d008d475"
+      "path": "assets/js/app.js",
+      "bytes": 12693,
+      "sha256": "d51b7d307a6e623fcdc7a5cf3402534d63dfa750fa78d95462c7bd9a21bd884a"
     },
     {
-      "path": "assets/portfolio.js",
+      "path": "assets/js/portfolio.js",
       "bytes": 3924,
       "sha256": "183577ef31fe2a5363150ac433907f7dbd098b42afab32d073ef63a8ddf6d41f"
     },
     {
-      "path": "assets/theme.css",
-      "bytes": 828,
-      "sha256": "27a5aab0b786b1c980a3f8881caec2780e9a93119f8c7b454c7529f407bba78b"
+      "path": "assets/js/projects.js",
+      "bytes": 10574,
+      "sha256": "979b56d838ce058f4d6fb8e7d93c809e15405a3f9f677c1fbcef49a15aec9d57"
     },
     {
-      "path": "code-review.html",
-      "bytes": 4058,
-      "sha256": "6a73deefe32a17e5ee49b8d7842755e23f735b9dd8645477f5bd690c621d62ca"
-    },
-    {
-      "path": "contact-service.html",
-      "bytes": 45601,
-      "sha256": "2aef9b39582e5b84b3f0dec71bece372f575aa297ccafc21a5fb88ab0d7e8242"
-    },
-    {
-      "path": "contact.html",
-      "bytes": 5017,
-      "sha256": "5f5120c26d6fc01e268a9f9e73214c95621b073a8cfcc952774f9fec2496e758"
-    },
-    {
-      "path": "course-advisor.html",
-      "bytes": 61748,
-      "sha256": "60d3b460592a6af88f4bb8ebc75bb47a62e62dc319ba581884c0d3017e40b7a9"
-    },
-    {
-      "path": "downloads/code-review-journal.docx",
+      "path": "downloads/documents/code-review-journal.docx",
       "bytes": 33025,
       "sha256": "7cfe76c4c19d4377c3d06375461bd98a0e955444eba134060494f8fc5b1687fe"
     },
     {
-      "path": "downloads/contact-service-narrative.docx",
+      "path": "downloads/documents/contact-service-narrative.docx",
       "bytes": 18789,
       "sha256": "b95e0098b587bb4e2e628bd8bbddaf32e7084b8c6c051310baca376049f16e14"
     },
     {
-      "path": "downloads/contact-service-source.zip",
-      "bytes": 294517,
-      "sha256": "c00ec8f21425082c58f99c26e02526a22f09e8c30a3e47baeb0064b6f9b8eae9"
-    },
-    {
-      "path": "downloads/course-advisor-narrative.docx",
+      "path": "downloads/documents/course-advisor-narrative.docx",
       "bytes": 21634,
       "sha256": "0efc24eb65633703d7475eb244d072a3b399e32cc82bbafb8a27a3eb36eafb39"
     },
     {
-      "path": "downloads/course-advisor-source.zip",
-      "bytes": 795532,
-      "sha256": "7f4a1b63c6bf15efb352647f1588036e480e2746fe7ac57725a7e889afd0d2fd"
-    },
-    {
-      "path": "downloads/enhancement-plan.docx",
+      "path": "downloads/documents/enhancement-plan.docx",
       "bytes": 17675,
       "sha256": "9525ff10ef02bb2b3fb2c310c593b22373bfc400723956ed980c50ffe0e846db"
     },
     {
-      "path": "downloads/mongodb-dashboard-narrative.docx",
+      "path": "downloads/documents/mongodb-dashboard-narrative.docx",
       "bytes": 19542,
       "sha256": "bc57e1203ccf25472f750af524f0853ee3b534344069fdb284fb7255fcdbd7ff"
     },
     {
-      "path": "downloads/mongodb-dashboard-source.zip",
+      "path": "downloads/source/contact-service-source.zip",
+      "bytes": 294517,
+      "sha256": "c00ec8f21425082c58f99c26e02526a22f09e8c30a3e47baeb0064b6f9b8eae9"
+    },
+    {
+      "path": "downloads/source/course-advisor-source.zip",
+      "bytes": 795532,
+      "sha256": "7f4a1b63c6bf15efb352647f1588036e480e2746fe7ac57725a7e889afd0d2fd"
+    },
+    {
+      "path": "downloads/source/mongodb-dashboard-source.zip",
       "bytes": 2619034,
       "sha256": "9c13c754bcaf908c846a1492cabf19926f06c608e7773bd1f1f462d29728683c"
     },
     {
-      "path": "downloads.html",
-      "bytes": 4493,
-      "sha256": "944899ca080449d24f9fcaf1526d9dcbc41e69a18a6bfa4b45f85d60c9c63013"
-    },
-    {
       "path": "index.html",
-      "bytes": 7745,
-      "sha256": "333a022e51bf5b722564f3b355acec6630485ee222968f83025817b36dbb5000"
+      "bytes": 7838,
+      "sha256": "28a75d70297f434204e20daaa1bf0c989144539442538b99ed8f2667dd9b8c38"
     },
     {
-      "path": "mongodb-dashboard.html",
-      "bytes": 46381,
-      "sha256": "69d1d8556f611d0f85fe354b9bf57a548fd0e416b3a27c8c731e08751d4dad9e"
+      "path": "pages/aboutme.html",
+      "bytes": 6425,
+      "sha256": "84f4cd8e543676e896cb7875ced84b804372a7a4fb66d94af06aded19d4f408d"
     },
     {
-      "path": "outcomes.html",
-      "bytes": 4871,
-      "sha256": "7f18cb8d025269686c73f612819dd21be5b5715807ae4387154d80b6f86cc3f9"
+      "path": "pages/code-review.html",
+      "bytes": 4110,
+      "sha256": "92a305942aebd0b36aef9df01e12f8c917aca52fc34ba5a9d102ae1b8988c9aa"
     },
     {
-      "path": "projects.html",
-      "bytes": 21244,
-      "sha256": "3e8d18a3f830b10ff0ff32827b07b9db644fc3e17bc9ae2ac1b7c4cea367847c"
+      "path": "pages/contact-service.html",
+      "bytes": 45699,
+      "sha256": "0dcf96d4e1443170a9411568acf67558f653859b4e6a2edd98ecbff6dccda5da"
     },
     {
-      "path": "projects.js",
-      "bytes": 10562,
-      "sha256": "cec536e62a004f50a76212bba8db06192744cfb985f73db9981bebc11d11bbf8"
+      "path": "pages/contact.html",
+      "bytes": 5057,
+      "sha256": "3afc47ebf9150dda4cfdd4e0724680ef2eae5de0d4765cb7557264bc53dd2a06"
     },
     {
-      "path": "styles.css",
-      "bytes": 21538,
-      "sha256": "6b8e68b5ba5183072da7bdf5f16e90e8d09e0b7cfdd8218be4d697c89154dac4"
+      "path": "pages/course-advisor.html",
+      "bytes": 61864,
+      "sha256": "16bf15b3ffe10e5cc023922dbd358a9c718c7ac4dc90e32f8316a6d50a16ec89"
+    },
+    {
+      "path": "pages/downloads.html",
+      "bytes": 4617,
+      "sha256": "30de240929a8dca04ec8f8753baa0d20aa8d2de52dbf30b6382a1992aef044a6"
+    },
+    {
+      "path": "pages/mongodb-dashboard.html",
+      "bytes": 46491,
+      "sha256": "15c6c3663f0548b71f510b55e5686124165c9196f5122ec03d51b1cf51b595b2"
+    },
+    {
+      "path": "pages/outcomes.html",
+      "bytes": 4897,
+      "sha256": "da11352da6f15dec76fcc753eb8071a2f6b0de66898a1d0386c4520611993bec"
+    },
+    {
+      "path": "pages/projects.html",
+      "bytes": 21310,
+      "sha256": "dcdab979d46291d7c39c556b76c8a586b9a2f02a236e6bcbf73e2f3191a2a859"
     }
   ]
 }
