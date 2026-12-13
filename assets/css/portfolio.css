@@ -9,7 +9,7 @@
   --measure: 66ch;
   --shell: 1080px;
   --control: 44px;             /* common control height: a site target, not a quoted standard */
-  --section-space: clamp(56px, 8vw, 104px);
+  --section-space: clamp(48px, 6vw, 80px);
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .text-link { display: inline-flex; align-items: center; min-height: var(--control); font-size: .9375rem; }
 
 /* Page headers */
-.hero { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); }
+.hero { padding: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 48px); }
 .hero h1 { max-width: 15em; }
 .hero h1 span { display: block; color: var(--ink-dim); }
 .hero .lede { margin: 24px 0 0; }
@@ -91,13 +91,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .index-links span { display: block; margin-top: 2px; color: var(--ink-dim); font-size: var(--type-label); line-height: 1.45; }
 .index-links a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
-/* Home: self-assessment */
-.assessment { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 64px; align-items: start; }
-.assessment-head .lede { margin: 20px 0 0; color: var(--ink-strong); }
-.assessment-body > p { max-width: var(--measure); }
-.assessment-body .reader { max-width: var(--measure); margin-top: 8px; }
-.assessment-body .reader p:first-of-type { margin-top: 8px; }
-@media (min-width: 901px) { .assessment-head { position: sticky; top: 32px; } }
+/* Home: self-assessment. One reading column; the complete text opens in place. */
+.assessment { padding: clamp(40px, 5vw, 64px) 0; }
+.assessment > h2 { margin-bottom: 0; }
+.assessment > .lede { margin: 20px 0; color: var(--ink-strong); }
+.assessment > p { max-width: var(--measure); }
+.assessment .reader { max-width: var(--measure); margin-top: 20px; }
+.assessment .reader > p:first-of-type { margin-top: 8px; }
+.assessment .reader .notice { margin: 20px 0 24px; }
 
 /* Home: case previews */
 .case-preview { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; align-items: center; padding: 48px 0; border-top: 1px solid var(--hairline); }
@@ -119,7 +120,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* Case pages */
 .breadcrumb { padding-top: 20px; color: var(--ink-dim); font-size: var(--type-label); }
 .breadcrumb a { display: inline-flex; align-items: center; min-height: var(--control); }
-.case-hero { padding: clamp(24px, 4vw, 48px) 0 clamp(40px, 5vw, 56px); }
+.case-hero { padding: clamp(16px, 3vw, 32px) 0 clamp(32px, 4vw, 48px); }
 .case-hero h1 { max-width: 16em; font-size: clamp(2.25rem, 3.6vw + .75rem, 3.5rem); }
 .case-hero .lede { margin: 24px 0 0; max-width: 36em; }
 .case-hero .meta-line { margin: 18px 0 0; }
@@ -132,13 +133,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .section-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; border-radius: 2px; background: var(--ink-strong); opacity: 0; transition: opacity var(--motion-fast) var(--ease-standard); }
 .section-nav a[aria-current]::after { opacity: 1; }
 .case-section { padding: var(--section-space) 0; border-top: 1px solid var(--hairline); }
-.case-section:first-of-type { border-top: 0; }
+.case-section:first-of-type { border-top: 0; padding-top: clamp(40px, 4vw, 56px); }
 .case-section > h2 { margin-bottom: 24px; }
 .case-section > h3 { margin: 44px 0 14px; }
 .case-section > p, .case-section > ul, .case-section > ol, .case-section > h2, .case-section > h3, .case-section > details, .compare > p, .compare > h3 { max-width: var(--measure); }
 .case-section > :last-child { margin-bottom: 0; }
-.guarantee { max-width: var(--measure); margin: 32px 0 0; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
-.guarantee p { margin: 0; color: var(--ink-strong); font-size: var(--type-lede); line-height: 1.42; }
+.problem { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; align-items: start; }
+.problem h2 { margin-bottom: 24px; }
+.problem > div > :last-child { margin-bottom: 0; }
+.guarantee { max-width: var(--measure); margin: 6px 0 0; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
+.guarantee p { margin: 0; color: var(--ink-strong); font-size: 1.1875rem; line-height: 1.45; }
 .guarantee .section-kicker { margin-bottom: 6px; color: var(--ink-dim); font-size: var(--type-label); }
 .alternatives { list-style: none; padding: 0; }
 .alternatives li { margin: 0; padding: 14px 0; border-top: 1px solid var(--hairline); }
@@ -279,9 +283,9 @@ a.graph-node:focus-visible rect { stroke: var(--accent); stroke-width: 3; stroke
 .record dt { color: var(--ink-dim); }
 .record dd { margin: 0; color: var(--ink-strong); overflow-wrap: anywhere; }
 .compare > .record { max-width: 26rem; padding: 14px 18px; border: 1px solid var(--hairline); border-radius: var(--radius-tile); background: var(--surface); }
-.flag { display: inline-block; margin-left: 6px; padding: 0 8px; border: 1px solid var(--hairline); border-radius: 999px; color: var(--ink-dim); font-size: .75rem; line-height: 1.6; white-space: nowrap; }
-.flag.accent { color: var(--ink-strong); border-color: var(--accent); }
-.flag.danger { color: var(--ink-strong); border-color: var(--status-danger); }
+.flag { display: inline-block; margin-left: 8px; color: var(--ink-dim); font-size: .8125rem; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+.flag.accent { color: var(--accent); }
+.flag.danger { color: var(--status-danger); }
 .compare-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 28px 0 0; padding: 4px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--surface); }
 .compare-switch legend { float: left; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
 .compare-switch label { position: relative; display: inline-flex; align-items: center; min-height: var(--control); padding: 8px 18px; border-radius: 999px; color: var(--ink); font-size: 1rem; cursor: pointer; }
@@ -303,7 +307,7 @@ a.graph-node:focus-visible rect { stroke: var(--accent); stroke-width: 3; stroke
 
 /* Responsive: columns collapse before text or controls get squeezed */
 @media (max-width: 900px) {
-  .assessment { grid-template-columns: 1fr; }
+  .problem { grid-template-columns: 1fr; }
   .case-preview { grid-template-columns: 1fr; padding: 40px 0; }
   .index-links { grid-template-columns: 1fr; }
   .evidence-row { grid-template-columns: 1fr; }
