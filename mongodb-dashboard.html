@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" data-theme="apple-dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Database paging reduces data sent to the browser. Breed counts cover all matches, the map follows record identity, and database failures get an explicit message."><meta name="color-scheme" content="dark">
+<title>Rescue Animal Dashboard | Justin Guida</title>
+<link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/portfolio.css">
+<script src="assets/portfolio.js" defer></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
+<header class="topbar"><a class="wordmark" href="index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">Portfolio</a><a href="code-review.html">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><div class="breadcrumb"><a href="index.html#artifacts">Portfolio</a> / Rescue Animal Dashboard</div>
+<header class="case-hero"><p class="section-kicker">Databases / CS 340</p><h1>Rescue Animal Dashboard</h1><p class="lede">Database paging reduces data sent to the browser. Breed counts cover all matches, the map follows record identity, and database failures get an explicit message.</p><div class="tag-row"><span class="tag">Python</span><span class="tag">MongoDB</span><span class="tag">PyMongo</span><span class="tag">Dash</span><span class="tag">Jupyter</span></div><div class="actions"><a class="button primary" href="#narrative">Read the full narrative</a><a class="button" href="downloads/mongodb-dashboard-source.zip" download>Download source</a></div></header>
+<div class="case-layout"><div class="case-main">
+<section class="case-section" id="overview"><h2>The problem</h2><p>The Grazioso Salvare dashboard filters a rescue-animal collection and presents matching animals in a table, a breed chart, and a map.</p><p>The original dashboard fetched every matching record before displaying a small page, and it represented database failures as empty query results.</p>
+<p><strong>The intended guarantee:</strong> The visible page must be bounded without changing filter or chart meaning, and an unavailable database must remain distinguishable from a successful search with no matches.</p></section>
+<section class="case-section" id="changes"><h2>What changed</h2><div class="comparison"><div><h3>Original</h3><ul><li><strong>Data retrieval</strong><br>Sent all matching records to the browser before showing ten.</li><li><strong>Filtering and charts</strong><br>Large result sets were processed in the application.</li><li><strong>Failure state</strong><br>An outage and no matches both appeared as an empty list.</li><li><strong>Map selection</strong><br>Relied on row position and unvalidated coordinates.</li><li><strong>Index choice</strong><br>Only the default _id index.</li></ul></div><div><h3>Enhanced</h3><ul><li><strong>Data retrieval</strong><br>MongoDB returns one bounded page with stable ordering.</li><li><strong>Filtering and charts</strong><br>Sorting and column filtering run in MongoDB; breed counts aggregate all matches.</li><li><strong>Failure state</strong><br>DatabaseReadError produces an explicit unavailable message.</li><li><strong>Map selection</strong><br>Uses record identity and checks coordinates before drawing a marker.</li><li><strong>Index choice</strong><br>A compound index was compared with alternatives using execution statistics and unchanged-result checks.</li></ul></div></div><h3>Design decisions</h3><ul><li>Apply column filtering and sorting before pagination, with _id as the final sort key so tied values keep a stable order.</li><li>Combine column filters with the rescue profile so a search can narrow the selected group while keeping that profile in force.</li><li>Calculate breed counts over all matching records, independently of the visible page.</li><li>Check permitted columns and comparisons, treat values as literal data, and parse bounded filter text with a linear scanner.</li><li>Compare candidate indexes using examined keys and documents, and check that pages and breed counts are unchanged before choosing one.</li><li>Report a failed database read separately from a successful search with no matches, and validate coordinates before placing a map marker.</li></ul><h3>Alternatives I considered</h3><ul class="alternatives"><li><strong>Index on breed alone</strong> <span class="minor">Not chosen</span><br>The narrative records 611 index keys examined to return 10 records for the Water profile, against 21 with the selected compound index.</li><li><strong>An index for every sortable column in the unfiltered view</strong> <span class="minor">Not chosen</span><br>Judged not justified. The unfiltered chart still reads every document, and that remaining cost is documented.</li><li><strong>Regular-expression filter parser</strong> <span class="minor">Replaced</span><br>The narrative records one input within the length limit that kept it busy for 53 seconds. A scanner that reads the text once replaced it.</li></ul><figure class="figure"><a href="assets/images/mongodb-paged.png" data-image-preview aria-label="Enlarge screenshot: Enhanced dashboard displays 10 rows from 10,000 matching animals, a breed chart, and a map."><img src="assets/images/mongodb-paged.png" alt="Enhanced dashboard displays 10 rows from 10,000 matching animals, a breed chart, and a map." width="1500" height="1120" loading="lazy"></a><figcaption>Submitted enhanced dashboard: the table contains one page while the summary describes the complete matching set.</figcaption></figure><figure class="figure"><a href="assets/images/mongodb-unavailable.png" data-image-preview aria-label="Enlarge screenshot: Dashboard displays a database-unavailable message instead of a successful empty result."><img src="assets/images/mongodb-unavailable.png" alt="Dashboard displays a database-unavailable message instead of a successful empty result." width="1500" height="620" loading="lazy"></a><figcaption>Submitted enhanced dashboard: unavailable data is presented separately from an empty matching set.</figcaption></figure><p class="minor">The live Dash application requires a Python server and MongoDB. These are recorded screenshots, not a live database connection.</p></section>
+<section class="case-section" id="evidence"><h2>Evidence and its limits</h2><div class="evidence"><div class="evidence-row"><strong>Fresh enhancement suite</strong><div>23 of 23 tests passed<p>fresh execution during portfolio audit</p><p>Real modules and notebook callbacks with database/page stand-ins; no live MongoDB or browser was rerun.</p></div></div><div class="evidence-row"><strong>Recorded first-page transfer</strong><div>9,066,603 bytes to 225,827 bytes; 10,000 records to 10<p>supplied historical live-check log</p><p>Recorded local MongoDB/browser comparison on the supplied 10,000-record collection. This is not a new measurement or a general timing claim.</p></div></div><div class="evidence-row"><strong>Recorded index comparison</strong><div>Mountain profile: 10,000 documents examined without the added index; 12 index keys and 5 documents with the selected compound index<p>supplied historical live-check log</p><p>First-page query work, not elapsed-time acceleration.</p></div></div></div><ul><li>The chart/count and page are separate database commands; a concurrent write can make them disagree.</li><li>Offset pagination still scans earlier results on deep pages, and the unfiltered Reset aggregation still reads the collection.</li><li>Historical live checks were local, not in the course Codio workspace, and did not establish behavior for collections above 10,000 records or concurrent writers.</li><li>The supplied subset intentionally omits review and unrelated project folders, so repository-wide layout checks are not expected to pass as packaged.</li></ul></section>
+<section class="case-section" id="source"><h2>Inspect the source</h2><p>Open selected original and enhanced files below. The source download includes both versions, the submitted change record, and export notes.</p>
+<p class="minor">Original: <code>f924a54</code><br>Enhanced: <code>Submitted Milestone Four package</code></p>
+<details class="source-details"><summary>Original / animal_shelter.py</summary><pre tabindex="0" aria-label="original animal_shelter.py"><code>&quot;&quot;&quot;CRUD Python module for the AAC animals collection.&quot;&quot;&quot;
+
+from urllib.parse import quote_plus
+
+from pymongo import MongoClient
+from pymongo.errors import PyMongoError
+
+
+class AnimalShelter:
+    &quot;&quot;&quot;Reusable CRUD class for the aac.animals MongoDB collection.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        username,
+        password,
+        host=&quot;localhost&quot;,
+        port=27017,
+        database_name=&quot;aac&quot;,
+        collection_name=&quot;animals&quot;,
+        auth_source=&quot;admin&quot;,
+    ):
+        &quot;&quot;&quot;Connect to MongoDB using the provided username and password.&quot;&quot;&quot;
+        safe_username = quote_plus(username)
+        safe_password = quote_plus(password)
+
+        mongo_uri = (
+            f&quot;mongodb://{safe_username}:{safe_password}@{host}:{port}/&quot;
+            f&quot;{database_name}?authSource={auth_source}&quot;
+        )
+
+        self.client = MongoClient(mongo_uri)
+        self.database = self.client[database_name]
+        self.collection = self.database[collection_name]
+
+    def create(self, data):
+        &quot;&quot;&quot;Insert one document into the collection.&quot;&quot;&quot;
+        if not isinstance(data, dict) or not data:
+            return False
+
+        try:
+            result = self.collection.insert_one(dict(data))
+            return result.acknowledged
+        except PyMongoError as error:
+            print(f&quot;Create error: {error}&quot;)
+            return False
+
+    def read(self, query):
+        &quot;&quot;&quot;Find documents that match the query and return them as a list.&quot;&quot;&quot;
+        if not isinstance(query, dict):
+            return []
+
+        try:
+            result = self.collection.find(query)
+            return list(result)
+        except PyMongoError as error:
+            print(f&quot;Read error: {error}&quot;)
+            return []
+
+    def update(self, query, update_data):
+        &quot;&quot;&quot;Update documents that match the query and return modified count.&quot;&quot;&quot;
+        if not isinstance(query, dict) or not query:
+            return 0
+
+        if not isinstance(update_data, dict) or not update_data:
+            return 0
+
+        try:
+            if not any(key.startswith(&quot;$&quot;) for key in update_data):
+                update_data = {&quot;$set&quot;: update_data}
+
+            result = self.collection.update_many(query, update_data)
+            return result.modified_count
+        except PyMongoError as error:
+            print(f&quot;Update error: {error}&quot;)
+            return 0
+
+    def delete(self, query):
+        &quot;&quot;&quot;Delete documents that match the query and return deleted count.&quot;&quot;&quot;
+        if not isinstance(query, dict) or not query:
+            return 0
+
+        try:
+            result = self.collection.delete_many(query)
+            return result.deleted_count
+        except PyMongoError as error:
+            print(f&quot;Delete error: {error}&quot;)
+            return 0
+</code></pre></details><details class="source-details"><summary>Original / dashboard_data.py</summary><p class="minor">This file was introduced by the enhancement and is not part of the original snapshot.</p></details><details class="source-details"><summary>Enhanced / animal_shelter.py</summary><pre tabindex="0" aria-label="enhanced animal_shelter.py"><code>&quot;&quot;&quot;CRUD Python module for the AAC animals collection.&quot;&quot;&quot;
+
+from urllib.parse import quote_plus
+
+from pymongo import MongoClient
+from pymongo.errors import PyMongoError
+
+
+MAX_SKIP = 2 ** 63 - 1  # MongoDB stores skip as a 64-bit integer.
+
+
+class DatabaseReadError(RuntimeError):
+    &quot;&quot;&quot;A database read failed; unlike an empty list, this is not a successful result.&quot;&quot;&quot;
+
+
+def _valid_document(value):
+    &quot;&quot;&quot;Check MongoDB document keys without restricting legitimate query operators.&quot;&quot;&quot;
+    if isinstance(value, dict):
+        # &quot;&quot; is a legal field name: the supplied CSV&#x27;s unnamed first column is stored under it.
+        # MongoDB has no field name that contains a null character.
+        return all(isinstance(key, str) and &quot;\x00&quot; not in key and _valid_document(item)
+                   for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return all(_valid_document(item) for item in value)
+    return True
+
+
+def _validate_read_query(query):
+    if not isinstance(query, dict) or not _valid_document(query):
+        raise ValueError(&quot;Query must be a dictionary with valid string keys.&quot;)
+
+
+def _page_sort(sort):
+    if not isinstance(sort, (list, tuple)):
+        raise ValueError(&quot;Sort must contain (field, direction) pairs.&quot;)
+    result = []
+    seen = set()
+    for entry in sort:
+        if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+            raise ValueError(&quot;Sort must contain (field, direction) pairs.&quot;)
+        field, direction = entry
+        if (not isinstance(field, str) or not field or field.startswith(&quot;$&quot;)
+                or field in seen or type(direction) is not int or direction not in (-1, 1)):
+            raise ValueError(&quot;Invalid sort field or direction.&quot;)
+        seen.add(field)
+        result.append((field, direction))
+    if &quot;_id&quot; not in seen:
+        result.append((&quot;_id&quot;, 1))  # Unique tie-breaker for deterministic pages.
+    return result
+
+
+class AnimalShelter:
+    &quot;&quot;&quot;Reusable CRUD class for the aac.animals MongoDB collection.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        username,
+        password,
+        host=&quot;localhost&quot;,
+        port=27017,
+        database_name=&quot;aac&quot;,
+        collection_name=&quot;animals&quot;,
+        auth_source=&quot;admin&quot;,
+        server_selection_timeout_ms=5000,
+    ):
+        &quot;&quot;&quot;Connect to MongoDB using the provided username and password.
+
+        An unreachable server is reported after server_selection_timeout_ms
+        instead of the driver&#x27;s default 30 seconds.
+        &quot;&quot;&quot;
+        safe_username = quote_plus(username)
+        safe_password = quote_plus(password)
+
+        mongo_uri = (
+            f&quot;mongodb://{safe_username}:{safe_password}@{host}:{port}/&quot;
+            f&quot;{database_name}?authSource={auth_source}&quot;
+        )
+
+        self.client = MongoClient(mongo_uri, serverSelectionTimeoutMS=server_selection_timeout_ms)
+        self.database = self.client[database_name]
+        self.collection = self.database[collection_name]
+
+    def create(self, data):
+        &quot;&quot;&quot;Insert one document into the collection.&quot;&quot;&quot;
+        if not isinstance(data, dict) or not data or not _valid_document(data):
+            return False
+
+        try:
+            result = self.collection.insert_one(dict(data))
+            return result.acknowledged
+        except PyMongoError as error:
+            print(f&quot;Create error: {error}&quot;)
+            return False
+
+    def read(self, query):
+        &quot;&quot;&quot;Return all matches, or raise DatabaseReadError if the read fails.&quot;&quot;&quot;
+        _validate_read_query(query)
+        try:
+            result = self.collection.find(query)
+            return list(result)
+        except PyMongoError as error:
+            raise DatabaseReadError(&quot;Unable to read animal records.&quot;) from error
+
+    def read_page(self, query, *, page, page_size, sort=()):
+        &quot;&quot;&quot;Return one bounded, zero-based page in stable order (at most 100 records).&quot;&quot;&quot;
+        _validate_read_query(query)
+        if type(page) is not int or page &lt; 0:
+            raise ValueError(&quot;Page must be a nonnegative integer.&quot;)
+        if type(page_size) is not int or not 1 &lt;= page_size &lt;= 100:
+            raise ValueError(&quot;Page size must be an integer from 1 to 100.&quot;)
+        if page * page_size &gt; MAX_SKIP:
+            raise ValueError(&quot;Page is out of range.&quot;)
+        order = _page_sort(sort)
+        try:
+            cursor = self.collection.find(query).sort(order).skip(page * page_size).limit(page_size)
+            return list(cursor)
+        except PyMongoError as error:
+            raise DatabaseReadError(&quot;Unable to read the requested page.&quot;) from error
+
+    def breed_counts(self, query):
+        &quot;&quot;&quot;Count breeds across all matches on the database server, not the visible page.&quot;&quot;&quot;
+        _validate_read_query(query)
+        pipeline = [
+            {&quot;$match&quot;: query},
+            {&quot;$group&quot;: {&quot;_id&quot;: &quot;$breed&quot;, &quot;count&quot;: {&quot;$sum&quot;: 1}}},
+            {&quot;$sort&quot;: {&quot;_id&quot;: 1}},
+        ]
+        try:
+            return list(self.collection.aggregate(pipeline))
+        except PyMongoError as error:
+            raise DatabaseReadError(&quot;Unable to summarize matching breeds.&quot;) from error
+
+    def update(self, query, update_data):
+        &quot;&quot;&quot;Update documents that match the query and return modified count.&quot;&quot;&quot;
+        if not isinstance(query, dict) or not query:
+            return 0
+        if not _valid_document(query):
+            return 0
+
+        if not isinstance(update_data, dict) or not update_data or not _valid_document(update_data):
+            return 0
+
+        try:
+            if not any(key.startswith(&quot;$&quot;) for key in update_data):
+                update_data = {&quot;$set&quot;: update_data}
+
+            result = self.collection.update_many(query, update_data)
+            return result.modified_count
+        except PyMongoError as error:
+            print(f&quot;Update error: {error}&quot;)
+            return 0
+
+    def delete(self, query):
+        &quot;&quot;&quot;Delete documents that match the query and return deleted count.&quot;&quot;&quot;
+        if not isinstance(query, dict) or not query:
+            return 0
+        if not _valid_document(query):
+            return 0
+
+        try:
+            result = self.collection.delete_many(query)
+            return result.deleted_count
+        except PyMongoError as error:
+            print(f&quot;Delete error: {error}&quot;)
+            return 0
+</code></pre></details><details class="source-details"><summary>Enhanced / dashboard_data.py</summary><pre tabindex="0" aria-label="enhanced dashboard_data.py"><code>&quot;&quot;&quot;Query and presentation boundaries shared by the animal dashboard callbacks.&quot;&quot;&quot;
+
+import math
+import re
+from collections import Counter
+from datetime import date, datetime
+
+
+# Stable schema from the supplied Austin Animal Center dataset. Internal MongoDB
+# IDs are used for selection but are not displayed as table columns.
+NUMERIC_FIELDS = {&quot;location_lat&quot;, &quot;location_long&quot;, &quot;age_upon_outcome_in_weeks&quot;}
+TABLE_FIELDS = (
+    &quot;age_upon_outcome&quot;, &quot;animal_id&quot;, &quot;animal_type&quot;, &quot;breed&quot;, &quot;color&quot;,
+    &quot;date_of_birth&quot;, &quot;datetime&quot;, &quot;monthyear&quot;, &quot;name&quot;, &quot;outcome_subtype&quot;,
+    &quot;outcome_type&quot;, &quot;sex_upon_outcome&quot;, &quot;location_lat&quot;, &quot;location_long&quot;,
+    &quot;age_upon_outcome_in_weeks&quot;,
+)
+
+# Dash&#x27;s DataTable writes column filters as {column} operator value, joined with &amp;&amp;.
+# Current versions put a case flag in front of the operator: s for case-sensitive,
+# i for case-insensitive. A user who types Lab under breed sends {breed} scontains Lab.
+MAX_FILTER_LENGTH = 4096
+_COMPARISONS = {&quot;=&quot;: &quot;$eq&quot;, &quot;eq&quot;: &quot;$eq&quot;, &quot;!=&quot;: &quot;$ne&quot;, &quot;ne&quot;: &quot;$ne&quot;,
+                &quot;&gt;&quot;: &quot;$gt&quot;, &quot;gt&quot;: &quot;$gt&quot;, &quot;&gt;=&quot;: &quot;$gte&quot;, &quot;ge&quot;: &quot;$gte&quot;,
+                &quot;&lt;&quot;: &quot;$lt&quot;, &quot;lt&quot;: &quot;$lt&quot;, &quot;&lt;=&quot;: &quot;$lte&quot;, &quot;le&quot;: &quot;$lte&quot;}
+_SYMBOLS = (&quot;&gt;=&quot;, &quot;&lt;=&quot;, &quot;!=&quot;, &quot;=&quot;, &quot;&gt;&quot;, &quot;&lt;&quot;)  # Two-character symbols first.
+_WORDS = (&quot;datestartswith&quot;, &quot;contains&quot;, &quot;eq&quot;, &quot;ne&quot;, &quot;ge&quot;, &quot;gt&quot;, &quot;le&quot;, &quot;lt&quot;)
+_QUOTES = (&#x27;&quot;&#x27;, &quot;&#x27;&quot;, &quot;`&quot;)
+# A plain decimal number. float() alone also accepts 1_0 and digits from other scripts.
+_NUMBER = re.compile(r&quot;[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?&quot;, re.ASCII)
+
+
+def _finite_number(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, str) and not _NUMBER.fullmatch(value.strip()):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def coordinates(row):
+    &quot;&quot;&quot;Return valid latitude/longitude or None, without altering the animal record.&quot;&quot;&quot;
+    if not isinstance(row, dict):
+        return None
+    lat = _finite_number(row.get(&quot;location_lat&quot;))
+    lon = _finite_number(row.get(&quot;location_long&quot;))
+    if lat is None or lon is None or not -90 &lt;= lat &lt;= 90 or not -180 &lt;= lon &lt;= 180:
+        return None
+    return [lat, lon]
+
+
+def _skip_spaces(text, position):
+    while position &lt; len(text) and text[position].isspace():
+        position += 1
+    return position
+
+
+def _read_field(text, position, first):
+    if not text.startswith(&quot;{&quot;, position):
+        raise ValueError(&quot;Start each condition with a {column} name.&quot; if first else
+                         &quot;Start each condition with a {column} name. Put quotes around a value that contains &amp;&amp;.&quot;)
+    end = text.find(&quot;}&quot;, position)
+    if end &lt; 0 or text[position + 1:end] not in TABLE_FIELDS:
+        raise ValueError(&quot;Unknown table column.&quot;)
+    return text[position + 1:end], end + 1
+
+
+def _read_operator(text, position):
+    &quot;&quot;&quot;Return (operator, ignore_case, next position) for the operator found here.&quot;&quot;&quot;
+    start = text[position:position + 20].lower()
+    for flag in (&quot;&quot;, &quot;s&quot;, &quot;i&quot;):
+        for symbol in _SYMBOLS:
+            if start.startswith(flag + symbol):
+                return symbol, flag == &quot;i&quot;, position + len(flag) + len(symbol)
+        for word in _WORDS:
+            end = position + len(flag) + len(word)
+            # A word operator must be followed by a space; Dash has no flagged datestartswith.
+            if (start.startswith(flag + word) and text[end:end + 1].isspace()
+                    and not (flag and word == &quot;datestartswith&quot;)):
+                return word, flag == &quot;i&quot;, end
+    raise ValueError(&quot;Use =, !=, &lt;, &lt;=, &gt;, &gt;=, contains or datestartswith, and join conditions with &amp;&amp;.&quot;)
+
+
+def _read_value(text, position):
+    &quot;&quot;&quot;Return (value, next position). A backslash makes the next character literal, quoted
+    or not, as it does in Dash&#x27;s own filter grammar. Every character is read once, so a
+    long or hostile filter costs time in proportion to its length and no more.&quot;&quot;&quot;
+    quote = text[position:position + 1]
+    quoted = quote in _QUOTES
+    characters = []
+    index = position + 1 if quoted else position
+    while index &lt; len(text):
+        character = text[index]
+        if character == &quot;\\&quot; and index + 1 &lt; len(text):
+            characters.append(text[index + 1])
+            index += 2
+            continue
+        if quoted and character == quote:
+            return &quot;&quot;.join(characters), index + 1
+        if not quoted:
+            if text.startswith(&quot;&amp;&amp;&quot;, index):
+                break
+            if character in _QUOTES or character in &quot;{}&quot;:
+                raise ValueError(&quot;Quote text values that contain special characters.&quot;)
+        characters.append(character)
+        index += 1
+    if quoted:
+        raise ValueError(&quot;Unterminated quoted filter value.&quot;)
+    value = &quot;&quot;.join(characters).strip()
+    if not value:
+        raise ValueError(&quot;Missing filter value.&quot;)
+    return value, index
+
+
+def _condition(field, operator, ignore_case, value):
+    &quot;&quot;&quot;Translate one parsed comparison into a MongoDB condition on an allowed field.&quot;&quot;&quot;
+    if &quot;\x00&quot; in value:  # MongoDB refuses it, and that refusal would be shown as an outage.
+        raise ValueError(&quot;Filter text cannot contain a null character.&quot;)
+    if field in NUMERIC_FIELDS:
+        number = _finite_number(value)
+        if number is None or operator not in _COMPARISONS:
+            raise ValueError(&quot;Numeric columns require a finite number and comparison operator.&quot;)
+        return {_COMPARISONS[operator]: number}  # Numbers have no case; the flag is ignored.
+    options = {&quot;$options&quot;: &quot;i&quot;} if ignore_case else {}
+    if operator in (&quot;contains&quot;, &quot;datestartswith&quot;):
+        # This is a literal substring/prefix, never a user-supplied regular expression.
+        return {&quot;$regex&quot;: (&quot;^&quot; if operator == &quot;datestartswith&quot; else &quot;&quot;) + re.escape(value), **options}
+    if not ignore_case:
+        return {_COMPARISONS[operator]: value}
+    whole_value = {&quot;$regex&quot;: &quot;^&quot; + re.escape(value) + &quot;$&quot;, **options}
+    if _COMPARISONS[operator] == &quot;$eq&quot;:
+        return whole_value
+    if _COMPARISONS[operator] == &quot;$ne&quot;:
+        return {&quot;$not&quot;: whole_value}
+    raise ValueError(&quot;Text ordering is case-sensitive; switch the column&#x27;s Aa toggle to use &lt; or &gt;.&quot;)
+
+
+def table_query(rescue_query, filter_query):
+    &quot;&quot;&quot;Combine table filters with the rescue profile; table input cannot override it.&quot;&quot;&quot;
+    if not isinstance(filter_query, str):
+        raise ValueError(&quot;Table filter must be text.&quot;)
+    if len(filter_query) &gt; MAX_FILTER_LENGTH:
+        raise ValueError(&quot;Table filter is too long.&quot;)
+    if not filter_query.strip():
+        return rescue_query
+    clauses = [rescue_query] if rescue_query else []
+    position = _skip_spaces(filter_query, 0)
+    first = True
+    while True:
+        field, position = _read_field(filter_query, position, first)
+        first = False
+        operator, ignore_case, position = _read_operator(filter_query, _skip_spaces(filter_query, position))
+        value, position = _read_value(filter_query, _skip_spaces(filter_query, position))
+        clauses.append({field: _condition(field, operator, ignore_case, value)})
+        position = _skip_spaces(filter_query, position)
+        if position == len(filter_query):
+            break
+        if not filter_query.startswith(&quot;&amp;&amp;&quot;, position):
+            raise ValueError(&quot;Join conditions with &amp;&amp;.&quot;)
+        position = _skip_spaces(filter_query, position + 2)
+        if position == len(filter_query):
+            raise ValueError(&quot;Missing condition after &amp;&amp;.&quot;)
+    return clauses[0] if len(clauses) == 1 else {&quot;$and&quot;: clauses}
+
+
+def table_sort(sort_by):
+    &quot;&quot;&quot;Translate Dash sort descriptors to allowlisted MongoDB fields.&quot;&quot;&quot;
+    if not isinstance(sort_by, list):
+        raise ValueError(&quot;Sort selection must be a list.&quot;)
+    result = []
+    seen = set()
+    for item in sort_by:
+        if not isinstance(item, dict):
+            raise ValueError(&quot;Invalid sort selection.&quot;)
+        field, direction = item.get(&quot;column_id&quot;), item.get(&quot;direction&quot;)
+        if not isinstance(field, str) or field not in TABLE_FIELDS or field in seen or direction not in (&quot;asc&quot;, &quot;desc&quot;):
+            raise ValueError(&quot;Invalid sort selection.&quot;)
+        seen.add(field)
+        result.append((field, 1 if direction == &quot;asc&quot; else -1))
+    return result
+
+
+def table_records(documents):
+    &quot;&quot;&quot;Project database records into JSON-compatible rows with stable hidden IDs.&quot;&quot;&quot;
+    records = []
+    for document in documents:
+        identifier = document[&quot;_id&quot;]
+        row = {&quot;id&quot;: f&quot;{type(identifier).__name__}:{identifier}&quot;}
+        for field in TABLE_FIELDS:
+            value = document.get(field)
+            if field in NUMERIC_FIELDS:
+                value = _finite_number(value)
+            elif isinstance(value, (date, datetime)):
+                value = value.isoformat()
+            elif value is not None and not isinstance(value, str):
+                value = str(value)
+            row[field] = value
+        records.append(row)
+    return records
+
+
+def selected_record(rows, selected_ids):
+    &quot;&quot;&quot;A stale selection never resolves to a different animal by row position.
+    Anything that is not a list of rows, or a list of ids, counts as no selection.&quot;&quot;&quot;
+    rows = [row for row in rows if isinstance(row, dict) and &quot;id&quot; in row] if isinstance(rows, list) else []
+    if not rows:
+        return None
+    if not isinstance(selected_ids, list) or not selected_ids:
+        return rows[0]
+    return next((row for row in rows if row[&quot;id&quot;] == selected_ids[0]), None)
+
+
+def load_page(db, rescue_query, filter_query, sort_by, page, page_size):
+    &quot;&quot;&quot;Load a bounded page and full-filter breed counts; clamp a now-empty page.
+    The page count is at least 1: the table reads 0 as &quot;unknown&quot; and keeps Next enabled.&quot;&quot;&quot;
+    if type(page) is not int or page &lt; 0:
+        raise ValueError(&quot;Page must be a nonnegative integer.&quot;)
+    if type(page_size) is not int or not 1 &lt;= page_size &lt;= 100:
+        raise ValueError(&quot;Page size must be an integer from 1 to 100.&quot;)
+    query = table_query(rescue_query, filter_query)
+    sort = table_sort(sort_by)
+    counts = Counter()
+    for group in db.breed_counts(query):
+        breed = group[&quot;_id&quot;]
+        label = breed if isinstance(breed, str) and breed else &quot;Unknown breed&quot;
+        counts[label] += group[&quot;count&quot;]
+    total = sum(counts.values())
+    page_count = max(1, (total + page_size - 1) // page_size)
+    current = min(page, max(0, page_count - 1))
+    rows = table_records(db.read_page(query, page=current, page_size=page_size, sort=sort)) if total else []
+    chart = [{&quot;breed&quot;: breed, &quot;count&quot;: count} for breed, count in sorted(counts.items())]
+    return rows, chart, total, page_count, current
+</code></pre></details><p class="minor">The database source download is a public export with credential configuration redacted. Its export notes identify the changes; the submitted originals remain preserved separately.</p><div class="actions"><a class="button" href="downloads/mongodb-dashboard-source.zip" download>Download both versions</a>
+<a class="button" href="downloads/mongodb-dashboard-narrative.docx" download>Download narrative (Word)</a></div></section>
+<section class="case-section" id="learning"><h2>What I learned</h2><p>The first implementation passed 18 tests built around hand-written filter examples, yet the live dashboard rejected legitimate column filters because the table sent a different format. I used recorded interface input in the regression tests. I also learned to measure an index’s effect on query work while preserving the results, and to document costs that remain on deep pages and unfiltered summaries.</p><h3>Course-outcome connections</h3><ul><li><strong>Outcome 4</strong>: MongoDB pagination, aggregation, indexing, and a maintainable Python data boundary.</li><li><strong>Outcome 3</strong>: Measured query work and explicit index, pagination, and parser trade-offs.</li><li><strong>Outcome 5</strong>: Input validation, bounded filter parsing, explicit failure states, and data-integrity checks.</li><li><strong>Outcome 2</strong>: User-facing error messages, screenshots, a design explanation, and a reflective narrative.</li></ul>
+<p class="minor">These links identify supporting evidence; they are not a claim that every outcome has been fully demonstrated. <a href="outcomes.html">See the complete mapping.</a></p></section>
+<section class="case-section narrative" id="narrative"><p class="section-kicker">Submitted narrative, unchanged / 2026-12-06</p>
+<p class="minor">Reviewed for public presentation and retained byte-for-byte from the submitted Word document. <a class="button" href="downloads/mongodb-dashboard-narrative.docx" download>Download this edition (Word)</a></p><h2 id="mongodb-dashboard-source-p1">Milestone Four: Enhancement Three Narrative</h2>
+<p id="mongodb-dashboard-source-p2">Databases: CS 340 Grazioso Salvare Dashboard</p>
+<p id="mongodb-dashboard-source-p3">Justin Guida</p>
+<p id="mongodb-dashboard-source-p4">CS 499 Computer Science Capstone</p>
+<p id="mongodb-dashboard-source-p5">December 6, 2026</p>
+<h3 id="mongodb-dashboard-source-p6">The Artifact</h3>
+<p id="mongodb-dashboard-source-p7">The artifact is the Grazioso Salvare rescue-animal dashboard, which I built in CS 340, Client/Server Development. The version I reviewed in Milestone One is from June 28, 2026. It is a Jupyter notebook that runs a Dash web page over a MongoDB collection of 10,000 Austin Animal Center outcome records. A Python class, AnimalShelter, wraps the PyMongo driver with create, read, update, and delete methods.</p>
+<p id="mongodb-dashboard-source-p8">A user picks a rescue profile (Water Rescue, Mountain or Wilderness Rescue, Disaster or Individual Tracking, or Reset). The dashboard then shows the matching animals in a table, a pie chart of their breeds, and a map with a marker for the selected animal.</p>
+<h3 id="mongodb-dashboard-source-p9">Why I Selected It and How It Was Improved</h3>
+<p id="mongodb-dashboard-source-p10">I chose this project because it is my most complete database application, and my Milestone One review showed that the database was doing very little of the work. The read method returned every matching record, and the notebook sent all of them to the browser. To show the first ten rows, the original sends all 10,000 records, about 9.1 MB. Any database error was caught and returned as an empty list, so an outage was displayed as &quot;No animals match the selected filter.&quot; An unknown filter name raised an unhandled error, the map trusted whatever coordinates were stored, and the collection had no index beyond the default one.</p>
+<p id="mongodb-dashboard-source-p11">Following the plan from my code review, I made these changes:</p>
+<ul>
+<li id="mongodb-dashboard-source-p12">Paging in the database. A new method, read_page, returns one page using find, sort, skip, and limit. The page size must be from 1 to 100, and the record id is always the last sort key, so records that tie on a column keep the same order from page to page. The enhanced dashboard sends 10 records, about 0.2 MB, to show the first page.</li>
+<li id="mongodb-dashboard-source-p13">Sorting and column filters in the database. The table&#x27;s sort and filter settings are translated into a MongoDB sort and query, so they apply to every matching record and not only the ten on screen. The rescue profile is always applied. A column filter is joined to it with $and, so it can narrow a profile but never replace or widen it.</li>
+<li id="mongodb-dashboard-source-p14">The chart is an aggregation. A second method, breed_counts, counts breeds with $match and $group over every matching animal. The chart and the &quot;17 matching animals&quot; line come from it, so they do not change when the page does.</li>
+<li id="mongodb-dashboard-source-p15">A failure is not an empty result. A failed read now raises DatabaseReadError, and the dashboard says the database is unavailable. The connection gives up after 5 seconds instead of the driver&#x27;s default 30, so the message appears while someone is still looking at the page.</li>
+<li id="mongodb-dashboard-source-p16">Validation before the database. Rescue filter names, field names, page numbers, sort columns, and filter text are all checked first. Filter text can only name the 15 table columns and a fixed list of comparisons, and its value is always treated as plain text or a number, never as an operator or a regular expression. The MongoDB operators my own rescue queries use, such as $in and $gte, still work.</li>
+<li id="mongodb-dashboard-source-p17">Coordinates are checked. A location that is missing, not a number, or outside the valid range gets a &quot;no valid geolocation&quot; message instead of a marker, and the animal stays in the table and the chart. The map also follows the selected record&#x27;s id instead of its row number, so a new page or sort cannot point it at a different animal.</li>
+<li id="mongodb-dashboard-source-p18">A measured index. A script copies the collection, tries each candidate index on the copy, and asks MongoDB&#x27;s explain command how many index keys and documents each query examined. It also confirms that every page and every breed count is identical with and without the index. I chose a compound index on animal type, sex, breed, and age. With it, the Mountain profile&#x27;s page examines 12 index keys instead of all 10,000 documents, and the breed chart for a profile is answered from the index without reading any documents.</li>
+<li id="mongodb-dashboard-source-p19">Tests. There are 23 tests, 17 of them new. They run the real modules and the notebook&#x27;s own callback functions against stand-ins for the database and the page, so they need no server. I also ran the dashboard against a real MongoDB database and a real browser and compared what it showed with the same queries run directly in MongoDB.</li>
+</ul>
+<p id="mongodb-dashboard-source-p20">The components that best show my skills are the move from application-side work to database queries (bounded reads, a stable sort, and an aggregation), the index design and the way it was measured instead of assumed, and treating everything that reaches the database as untrusted input. The work follows three issues I opened from my code review: validation and failure reporting, bounded retrieval with index evaluation, and coordinate validation.</p>
+<h3 id="mongodb-dashboard-source-p21">Course Outcomes</h3>
+<p id="mongodb-dashboard-source-p22">In Module One I planned for this enhancement to demonstrate database design, secure data handling, query performance, and testing. I believe I met each of them.</p>
+<ul>
+<li id="mongodb-dashboard-source-p23">Database design and trade-offs. The compound index puts the fields matched for equality first and the range last, and it holds every field the breed chart needs. I also recorded what it does not help. The Reset view has no filter, so its chart still reads every document. Sorting that view by another column would need an index per column, which I decided was not justified. Paging with skip still walks past earlier records, so the last page examines 10,000 keys to return 10. Paging by &quot;records after this id&quot; is the next step if the collection grows.</li>
+<li id="mongodb-dashboard-source-p24">Secure data handling. Columns and comparisons come from fixed lists, values are never run as operators or patterns, filter text has a length limit, and the parser reads each character once so a filter cannot make the server do more work than its length. A failure is reported as a failure, because hiding one from the user is also a data-handling problem.</li>
+<li id="mongodb-dashboard-source-p25">Query performance. I compared measurable results as I said I would in my plan. The numbers are counts of keys and documents examined, taken from MongoDB&#x27;s own execution statistics. With 10,000 records they are not timings, and I do not claim a speed-up in seconds.</li>
+<li id="mongodb-dashboard-source-p26">Testing. Invalid queries, unknown filters, bad pages, bad coordinates, and a failing database each have tests. To check that the tests can fail, the code was broken in 42 separate ways, and each one made at least one test fail.</li>
+<li id="mongodb-dashboard-source-p27">Communication. The README shows the result with screenshots, and a design document explains the behavior, the filter syntax, the measurements, and the limits. The dashboard&#x27;s own messages say in plain words what went wrong.</li>
+</ul>
+<p id="mongodb-dashboard-source-p28">My outcome plan has not changed. The outcome on collaborative environments is not the focus of this artifact. I plan to show it through my code review and the issue and pull request workflow in my ePortfolio.</p>
+<h3 id="mongodb-dashboard-source-p29">Reflection</h3>
+<p id="mongodb-dashboard-source-p30">The biggest lesson was the one I wrote about in my plan: a passing test does not mean the problem is fixed. The first implementation passed all 18 of its tests. Those tests used stand-ins for the database and the table, and examples of filter text that were written by hand. When I ran the dashboard against a real MongoDB database in a real browser, every filter typed into a column was rejected. Dash puts a case flag in front of the operator, so typing a breed sends &quot;scontains&quot; and not &quot;contains&quot;, and the hand-written examples had never included that. My plan said the improvements must not break legitimate searches, and this change had broken all of them while the tests stayed green. I recorded the text the real table sends and used those recordings as the test examples.</p>
+<p id="mongodb-dashboard-source-p31">The second lesson was that validation code is itself something an attacker can reach. The first filter parser used a regular expression. One filter that was inside the 4,096-character limit, made mostly of spaces, kept it busy for 53 seconds because of the way the pattern backtracked. I replaced it with a small scanner that reads the text once from left to right. The same input now takes less than a millisecond, and a test holds it under one second.</p>
+<p id="mongodb-dashboard-source-p32">The third lesson was that a rule can be too strict. To reject bad field names, the first version refused an empty one. The supplied CSV file has an unnamed first column, so every record in the collection has a field whose name is empty, and a record read from the database could not be written back. I only found this by using the real data.</p>
+<p id="mongodb-dashboard-source-p33">An independent review of the finished change found no way to inject an operator, widen a rescue profile, or slow the parser down. It did find smaller problems that my own checks had missed. A filter with no matches left the table&#x27;s Next arrow active. Characters escaped with a backslash were refused, or searched for with the backslash still in them. A null character in a filter was reported as a database outage, which is the same kind of misreporting I had set out to remove. The review also pointed out tests whose names promised more than they checked, including one that could not tell selection by id from selection by position. I fixed each problem, added tests that fail without the fix, and rewrote the weak tests.</p>
+<p id="mongodb-dashboard-source-p34">The index work taught me to measure before deciding. An index on breed alone looked reasonable, but for the Water profile it examined 611 keys to return 10 records. The compound index examined 21. I also learned to report what an index does not fix instead of leaving it out.</p>
+<p id="mongodb-dashboard-source-p35">The main challenges were practical. I no longer had the course&#x27;s Codio workspace, so I loaded the same CSV into a local MongoDB with the same user and collection names, and the results are not yet confirmed on Codio. Two versions of Dash behaved differently after a sort: the older one clears its own row highlight, so the map falls back to the first row on the page. The count and the page are two separate database commands, so a write between them could make them differ by one record. I documented these as limits instead of hiding them.</p>
+<p id="mongodb-dashboard-source-p36">My next step is to incorporate your feedback and, if needed, refine the enhancement before publishing it in my ePortfolio.</p>
+<h3 id="mongodb-dashboard-source-p37">AI Use Acknowledgment</h3>
+<p id="mongodb-dashboard-source-p38">I used generative AI tools to find and trace additional defects, and for organizing and proofreading my writing. </p>
+</section>
+</div><aside class="case-aside" aria-label="On this page"><h2>In this case study</h2><a href="#overview">The problem</a><a href="#changes">What changed</a>
+<a href="#evidence">Evidence and limits</a><a href="#source">Original and enhanced code</a><a href="#learning">Learning and outcomes</a><a href="#narrative">Full narrative</a>
+<div class="aside-group"><p>Submission material</p><a href="downloads/mongodb-dashboard-source.zip" download>Source package</a><a href="downloads/mongodb-dashboard-narrative.docx" download>Word narrative</a></div></aside></div></main>
+<footer class="footer"><div><strong>Justin Guida</strong><p>Computer Science ePortfolio</p>
+<p>CS 499 capstone</p></div><div><a href="aboutme.html">About</a><br>
+<a href="contact.html">Contact</a><br><a href="https://github.com/jguida941">GitHub profile</a></div>
+<div><p>Original work. Documented growth.</p><a href="downloads.html">Submission materials</a></div></footer>
+</div></body></html>

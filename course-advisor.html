@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en" data-theme="apple-dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them."><meta name="color-scheme" content="dark">
+<title>Course Advisor | Justin Guida</title>
+<link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/portfolio.css">
+<script src="assets/portfolio.js" defer></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
+<header class="topbar"><a class="wordmark" href="index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">Portfolio</a><a href="code-review.html">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><div class="breadcrumb"><a href="index.html#artifacts">Portfolio</a> / Course Advisor</div>
+<header class="case-hero"><p class="section-kicker">Course Advisor / Algorithms and data structures / CS 300</p><h1>Finding a course order and explaining what blocks it.</h1><p class="lede">Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them.</p><div class="tag-row"><span class="tag">C++20</span><span class="tag">Qt Widgets</span><span class="tag">CMake</span><span class="tag">CTest</span><span class="tag">Graph algorithms</span></div><div class="actions"><a class="button primary" href="#narrative">Read the full narrative</a><a class="button" href="downloads/course-advisor-source.zip" download>Download source</a></div></header><figure class="figure pilot-lead"><a href="assets/images/course-advisor-catalog-problems.png" data-image-preview aria-label="Enlarge screenshot: Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken."><img src="assets/images/course-advisor-catalog-problems.png" alt="Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken." width="1912" height="914"></a><figcaption>Submitted desktop view: the main window makes prerequisite problems visible as soon as the catalog loads.</figcaption></figure>
+<div class="case-layout pilot"><div class="case-main">
+<section class="case-section" id="overview"><h2>The problem</h2><p>A C++ course-catalog application with a shared core used by a command-line menu and a Qt Widgets dashboard.</p><p>A catalog can contain every referenced prerequisite and still have no valid study order. The original existence checks did not detect circular requirements, and alphabetical display was not a prerequisite schedule.</p>
+<div class="guarantee"><p class="section-kicker">The intended guarantee</p><p>A complete order contains every course exactly once, after all of its prerequisites; missing prerequisites and circular requirements must remain visible as reasons an order is incomplete.</p></div></section><section class="case-section" id="example"><h2>One catalog, three different reasons</h2><p>The submitted test catalog has seven courses and two deliberate mistakes. A plain check could only say that the order is incomplete. The enhanced core says which courses can be taken, which two form the circular requirement, and which are only waiting.</p>
+<div class="graph-scroll" role="group" aria-label="Prerequisite diagram for the example catalog" tabindex="0">
+<svg class="graph" viewBox="0 0 908 256" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">Prerequisites in the example catalog</title>
+<desc id="graph-desc">CSCI100 leads to CSCI200, which leads to CSCI300. CSCI300 and CSCI350 each require the other. CSCI400 requires CSCI350. CSCI450 requires CSCI999, which the catalog does not define. MATH201 has no prerequisites.</desc>
+<defs><marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="graph-arrow" d="M0 0 10 5 0 10z"/></marker>
+<marker id="graph-arrow-cycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="graph-arrow cycle" d="M0 0 10 5 0 10z"/></marker></defs>
+<text class="graph-status" x="16" y="22">An arrow points from a prerequisite to the course that requires it.</text>
+<path class="graph-edge" d="M156 72 H196" marker-end="url(#graph-arrow)"/><path class="graph-edge" d="M340 72 H380" marker-end="url(#graph-arrow)"/><path class="graph-edge cycle" d="M496 44 Q546 4 596 44" marker-end="url(#graph-arrow-cycle)"/><path class="graph-edge cycle" d="M596 100 Q546 140 496 100" marker-end="url(#graph-arrow-cycle)"/><path class="graph-edge" d="M708 72 H748" marker-end="url(#graph-arrow)"/><path class="graph-edge" d="M524 200 H564" marker-end="url(#graph-arrow)"/><a class="graph-node ordered" href="#why-CSCI100" aria-label="CSCI100, Introduction to Computer Science: Can be taken. Go to the reported result."><rect x="16" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="30" y="68">CSCI100</text><text class="graph-status" x="30" y="87">Order: 1</text></a><a class="graph-node ordered" href="#why-MATH201" aria-label="MATH201, Discrete Mathematics: Can be taken. Go to the reported result."><rect x="16" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="30" y="196">MATH201</text><text class="graph-status" x="30" y="215">Order: 2</text></a><a class="graph-node ordered" href="#why-CSCI200" aria-label="CSCI200, Data Structures: Can be taken. Go to the reported result."><rect x="200" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="214" y="68">CSCI200</text><text class="graph-status" x="214" y="87">Order: 3</text></a><a class="graph-node cycle" href="#why-CSCI300" aria-label="CSCI300, Algorithms: In the circular requirement. Go to the reported result."><rect x="384" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="398" y="68">CSCI300</text><text class="graph-status" x="398" y="87">In the cycle</text></a><a class="graph-node cycle" href="#why-CSCI350" aria-label="CSCI350, Operating Systems: In the circular requirement. Go to the reported result."><rect x="568" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="582" y="68">CSCI350</text><text class="graph-status" x="582" y="87">In the cycle</text></a><a class="graph-node blocked" href="#why-CSCI400" aria-label="CSCI400, Capstone: Waiting on the circular requirement. Go to the reported result."><rect x="752" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="766" y="68">CSCI400</text><text class="graph-status" x="766" y="87">Waits on the cycle</text></a><a class="graph-node blocked" href="#why-CSCI450" aria-label="CSCI450, Security: Waiting on a missing prerequisite. Go to the reported result."><rect x="568" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="582" y="196">CSCI450</text><text class="graph-status" x="582" y="215">Waits on CSCI999</text></a><g class="graph-node missing"><rect x="384" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="398" y="196">CSCI999</text><text class="graph-status" x="398" y="215">Not in the catalog</text></g></svg></div>
+<p class="minor">Each box states its result in words. Red marks the two courses that require each other, dashed amber marks courses that are only waiting, and the dotted box is a prerequisite the catalog never defines. Select a course to go to its row below.</p>
+<table class="result-table"><caption>What the enhanced core reported for <code>data/catalog-with-prerequisite-errors.csv</code>. Reasons are the core’s own wording.</caption>
+<thead><tr><th scope="col">Course</th><th scope="col">Requires</th><th scope="col">Result</th><th scope="col">Reason reported</th></tr></thead>
+<tbody><tr id="why-CSCI100"><th scope="row">CSCI100<span>Introduction to Computer Science</span></th><td data-label="Requires"><span class="minor">None</span></td><td data-label="Result">Can be taken, position 1 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-MATH201"><th scope="row">MATH201<span>Discrete Mathematics</span></th><td data-label="Requires"><span class="minor">None</span></td><td data-label="Result">Can be taken, position 2 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-CSCI200"><th scope="row">CSCI200<span>Data Structures</span></th><td data-label="Requires">CSCI100</td><td data-label="Result">Can be taken, position 3 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-CSCI300"><th scope="row">CSCI300<span>Algorithms</span></th><td data-label="Requires">CSCI200, CSCI350</td><td data-label="Result">In the circular requirement</td><td data-label="Reason reported">it requires CSCI350, which in turn depends on CSCI300 (a circular requirement)</td></tr><tr id="why-CSCI350"><th scope="row">CSCI350<span>Operating Systems</span></th><td data-label="Requires">CSCI300</td><td data-label="Result">In the circular requirement</td><td data-label="Reason reported">it requires CSCI300, which in turn depends on CSCI350 (a circular requirement)</td></tr><tr id="why-CSCI400"><th scope="row">CSCI400<span>Capstone</span></th><td data-label="Requires">CSCI350</td><td data-label="Result">Waiting on the circular requirement</td><td data-label="Reason reported">it requires CSCI350, which can never be taken</td></tr><tr id="why-CSCI450"><th scope="row">CSCI450<span>Security</span></th><td data-label="Requires">CSCI999</td><td data-label="Result">Waiting on a missing prerequisite</td><td data-label="Reason reported">it requires CSCI999, which is not in the catalog</td></tr></tbody></table>
+<p class="minor">Result of the enhanced C++ core, compiled and run natively for this portfolio on December 12, 2026. It is the same analysis the application displays, but it is not the Qt window and not a browser run.</p></section>
+<section class="case-section" id="changes"><h2>What changed</h2><table class="change-table"><thead><tr><th scope="col">Area</th><th scope="col">Original</th><th scope="col">Enhanced</th></tr></thead><tbody><tr><th scope="row">Course order</th><td data-label="Original">Alphabetical listing and prerequisite lookup.</td><td data-label="Enhanced">Kahn’s algorithm produces a deterministic prerequisite order.</td></tr><tr><th scope="row">Circular requirements</th><td data-label="Original">Existing prerequisite references could hide a cycle.</td><td data-label="Enhanced">Iterative Tarjan analysis identifies actual cycle members.</td></tr><tr><th scope="row">Blocked courses</th><td data-label="Original">No distinction between a cycle and a course affected by it.</td><td data-label="Enhanced">Separately identifies courses blocked by cycles, missing prerequisites, or both.</td></tr><tr><th scope="row">Presentation</th><td data-label="Original">Qt and console interfaces lacked the shared course-order result.</td><td data-label="Enhanced">Both interfaces consume the same core result and plain-language reasons.</td></tr></tbody></table><h3>Design decisions</h3><ul><li>Keep catalog storage, scheduling, and explanations in the shared C++ core so both interfaces use the same analysis.</li><li>Represent prerequisite links with adjacency lists and in-degree counts; start the FIFO queue in sorted ID order for repeatable results.</li><li>Run strongly connected component analysis only on unplaced courses to separate actual cycle members from downstream blocked courses.</li><li>Use an explicit traversal stack to handle long prerequisite chains without recursive calls.</li><li>Keep catalogs browsable when dependencies are incomplete, and show loader warnings beside the course-order result.</li></ul><h3>Alternatives I considered</h3><ul class="alternatives"><li><strong>Priority queue for courses that are ready</strong> <span class="minor">Not chosen</span><br>A FIFO queue started in sorted ID order gives the same repeatable order without the extra log factor.</li><li><strong>Recursive strongly connected component search</strong> <span class="minor">Not chosen</span><br>An explicit stack avoids a stack overflow on a long chain of prerequisites.</li><li><strong>Reject a catalog that contains a cycle</strong> <span class="minor">Not chosen</span><br>The catalog still loads and can be browsed; the order view reports the problem.</li><li><strong>Ignore prerequisites that are not in the catalog</strong> <span class="minor">Not chosen</span><br>A missing prerequisite is treated as a requirement that prevents scheduling, so the gap stays visible.</li></ul><p>The graph-building, Kahn, and Tarjan passes are O(V + E), with O(V + E) memory. The submitted design document separately accounts for O(M log M) sorting of M missing-prerequisite messages; these bounds describe the scheduling analysis rather than every operation in the application.</p><figure class="figure"><a href="assets/images/course-advisor-course-order-problems.png" data-image-preview aria-label="Enlarge screenshot: The Course Order window lists three available courses and explains why four other courses cannot be taken."><img src="assets/images/course-advisor-course-order-problems.png" alt="The Course Order window lists three available courses and explains why four other courses cannot be taken." width="1472" height="1108" loading="lazy"></a><figcaption>Submitted desktop view: cycle members, downstream dependencies, and a missing prerequisite receive different explanations.</figcaption></figure><figure class="figure"><a href="assets/images/course-advisor-before-after.png" data-image-preview aria-label="Enlarge screenshot: Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order."><img src="assets/images/course-advisor-before-after.png" alt="Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order." width="1610" height="1238" loading="lazy"></a><figcaption>Submitted before-and-after comparison. Original application appearance is preserved; this is a recorded image, not a browser application.</figcaption></figure><p class="minor">This is a desktop Qt application. A WebAssembly port is a separate follow-up; no browser runtime is presented here.</p></section>
+<section class="case-section" id="evidence"><h2>Evidence and its limits</h2><div class="evidence"><div class="evidence-row"><strong>Recorded CTest run</strong><div>One test target passed; 16 examples, zero failed checks<p>supplied historical execution log</p></div></div><div class="evidence-row"><strong>Fresh native core check</strong><div>C++20 compilation succeeded; 16 examples, zero failed checks<p>fresh execution during portfolio audit</p><p>Direct native core build only. This does not establish Qt UI, CTest integration, or WebAssembly browser execution.</p></div></div><div class="evidence-row"><strong>Challenge testing</strong><div>The narrative reports six intentionally incorrect changes were detected<p>supplied narrative claim</p></div></div></div><ul><li>Malformed prerequisite tokens are skipped with a warning rather than preserved as unresolved graph requirements.</li><li>The submitted interface does not display the exact path of a cycle.</li><li>The submitted narrative records the absence of continuous integration at that revision. Later repository changes are outside this case study.</li><li>A native-core test pass does not prove that the Qt application loads inside a browser.</li></ul></section>
+<section class="case-section" id="source"><h2>Inspect the source</h2><p>Open selected original and enhanced files below. The source download includes both versions, the submitted change record, and export notes.</p>
+<p class="minor">Original: <code>7b2b0c4986e76adac8bb37fcdf45806c3fe30843</code><br>Enhanced: <code>e7db1e35c345e4a26afee40ac71b850f1c07f494</code></p>
+<details class="source-details"><summary>Original / src/catalog/catalog.cpp</summary><pre tabindex="0" aria-label="original src/catalog/catalog.cpp"><code>#include &quot;catalog/catalog.hpp&quot;
+
+#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+#include &lt;filesystem&gt;
+#include &lt;fstream&gt;
+#include &lt;optional&gt;
+#include &lt;set&gt;
+#include &lt;sstream&gt;
+#include &lt;unordered_map&gt;
+
+namespace {
+
+using std::string;
+
+// Matches the search depth used by the CLI to locate CSV files.
+constexpr int kMaxParentSearchDepth = 10;
+
+// Mirrors the trim helper in the CLI so both paths treat whitespace the same way.
+string trim(const string&amp; text) {
+    const auto first = text.find_first_not_of(&quot; \t\r\n&quot;);
+    if (first == string::npos) {
+        return &quot;&quot;;
+    }
+    const auto last = text.find_last_not_of(&quot; \t\r\n&quot;);
+    return text.substr(first, last - first + 1);
+}
+
+// Converts the provided string to uppercase to keep IDs normalized.
+string toUpper(string value) {
+    for (char&amp; ch : value) {
+        ch = static_cast&lt;char&gt;(std::toupper(static_cast&lt;unsigned char&gt;(ch)));
+    }
+    return value;
+}
+
+/**
+ * Makes sure a course ID starts with letters and ends with digits (think &quot;CSCI200&quot;).
+ * Anything that breaks that pattern is rejected.
+ */
+bool isCourseIdValid(const string&amp; courseId) {
+    if (courseId.empty()) {
+        return false;
+    }
+
+    bool hasLetter = false;
+    bool hasDigit = false;
+
+    for (char ch : courseId) {
+        if (std::isalpha(static_cast&lt;unsigned char&gt;(ch))) {
+            if (hasDigit) {
+                return false;
+            }
+            hasLetter = true;
+            continue;
+        }
+
+        if (std::isdigit(static_cast&lt;unsigned char&gt;(ch))) {
+            hasDigit = true;
+            continue;
+        }
+
+        return false;
+    }
+
+    return hasLetter &amp;&amp; hasDigit;
+}
+
+/**
+ * Looks for the course data file by name, starting in the current directory and
+ * walking up the parents so the program still works when run from build folders.
+ */
+std::optional&lt;std::filesystem::path&gt; resolveCourseFilePath(const std::string&amp; fileName) {
+    namespace fs = std::filesystem;
+    if (fileName.empty()) {
+        return std::nullopt;
+    }
+
+    fs::path requested(fileName);
+    if (requested.is_absolute()) {
+        if (fs::exists(requested)) {
+            return fs::absolute(requested);
+        }
+        return std::nullopt;
+    }
+
+    if (fs::exists(requested)) {
+        return fs::absolute(requested);
+    }
+
+    fs::path searchDir = fs::current_path();
+    for (int depth = 0; depth &lt; kMaxParentSearchDepth; ++depth) {
+        const fs::path candidate = searchDir / requested;
+        if (fs::exists(candidate)) {
+            return fs::absolute(candidate);
+        }
+
+        const fs::path dataCandidate = searchDir / &quot;data&quot; / requested;
+        if (fs::exists(dataCandidate)) {
+            return fs::absolute(dataCandidate);
+        }
+
+        if (!searchDir.has_parent_path()) {
+            break;
+        }
+        searchDir = searchDir.parent_path();
+    }
+
+    return std::nullopt;
+}
+
+}  // namespace
+
+LoadResult Catalog::load(const std::string&amp; fileName) {
+    LoadResult result;
+    if (fileName.empty()) {
+        result.warnings.emplace_back(&quot;File name is empty.&quot;);
+        return result;
+    }
+
+    const auto resolvedPath = resolveCourseFilePath(fileName);
+    if (!resolvedPath) {
+        result.warnings.emplace_back(&quot;Unable to locate file: &quot; + fileName);
+        result.path = fileName;
+        return result;
+    }
+
+    result.path = resolvedPath-&gt;string();
+
+    std::ifstream input(*resolvedPath);
+    if (!input.is_open()) {
+        result.warnings.emplace_back(&quot;Unable to open file: &quot; + result.path);
+        return result;
+    }
+
+    // Build up a fresh directory so we only swap the member data once the file succeeds.
+    std::unordered_map&lt;std::string, Course&gt; loadedCourseDirectory;
+    std::vector&lt;std::string&gt; warnings;
+
+    std::string line;
+    std::size_t lineNumber = 0;
+    while (std::getline(input, line)) {
+        ++lineNumber;
+        line = trim(line);
+        if (line.empty()) {
+            continue;
+        }
+
+        std::stringstream ss(line);
+        std::vector&lt;std::string&gt; columns;
+        std::string cell;
+        while (std::getline(ss, cell, &#x27;,&#x27;)) {
+            columns.push_back(trim(cell));
+        }
+
+        if (columns.size() &lt; 2) {
+            warnings.emplace_back(&quot;Skipping line &quot; + std::to_string(lineNumber) +
+                                  &quot;: expected course ID and name.&quot;);
+            continue;
+        }
+
+        std::string courseId = toUpper(columns[0]);
+        if (!isCourseIdValid(courseId)) {
+            warnings.emplace_back(&quot;Skipping line &quot; + std::to_string(lineNumber) +
+                                  &quot;: invalid course ID &#x27;&quot; + columns[0] + &quot;&#x27;.&quot;);
+            continue;
+        }
+
+        Course course;
+        course.courseNumber = courseId;
+        course.courseName = columns[1];
+
+        std::set&lt;std::string&gt; seenPrereqs;
+        for (std::size_t i = 2; i &lt; columns.size(); ++i) {
+            if (columns[i].empty()) {
+                continue;
+            }
+            std::string prereqId = toUpper(columns[i]);
+            if (!isCourseIdValid(prereqId)) {
+                warnings.emplace_back(&quot;Skipping invalid prerequisite &#x27;&quot; + columns[i] +
+                                      &quot;&#x27; for course &quot; + course.courseNumber + &quot;.&quot;);
+                continue;
+            }
+            if (!seenPrereqs.insert(prereqId).second) {
+                warnings.emplace_back(&quot;Duplicate prerequisite &#x27;&quot; + prereqId +
+                                      &quot;&#x27; ignored for course &quot; + course.courseNumber + &quot;.&quot;);
+                continue;
+            }
+            course.prerequisites.push_back(std::move(prereqId));
+        }
+
+        if (auto existing = loadedCourseDirectory.find(course.courseNumber); existing != loadedCourseDirectory.end()) {
+            warnings.emplace_back(&quot;Replacing existing course entry for &quot; + course.courseNumber + &quot;.&quot;);
+        }
+
+        loadedCourseDirectory[course.courseNumber] = std::move(course);
+    }
+
+    if (loadedCourseDirectory.empty()) {
+        result.warnings.insert(result.warnings.end(), warnings.begin(), warnings.end());
+        return result;
+    }
+
+    // Capture prerequisites that refer to courses missing from the loaded catalog.
+    std::set&lt;std::string&gt; missingSet;
+    for (const auto&amp; [courseId, course] : loadedCourseDirectory) {
+        for (const auto&amp; prereq : course.prerequisites) {
+            if (loadedCourseDirectory.find(prereq) == loadedCourseDirectory.end()) {
+                missingSet.insert(prereq + &quot; (referenced by &quot; + courseId + &quot;)&quot;);
+            }
+        }
+    }
+
+    // Build the sorted course list once so lookups and listings stay fast.
+    std::vector&lt;std::string&gt; sortedIds;
+    sortedIds.reserve(loadedCourseDirectory.size());
+    for (const auto&amp; entry : loadedCourseDirectory) {
+        sortedIds.push_back(entry.first);
+    }
+    std::sort(sortedIds.begin(), sortedIds.end());
+
+    result.ok = true;
+    result.courses = loadedCourseDirectory.size();
+    result.missingPrerequisites.assign(missingSet.begin(), missingSet.end());
+    result.warnings.insert(result.warnings.end(), warnings.begin(), warnings.end());
+
+    courseDirectory = std::move(loadedCourseDirectory);
+    sortedCourseIds = std::move(sortedIds);
+
+    return result;
+}
+
+const Course* Catalog::get(const std::string&amp; id) const {
+    const auto it = courseDirectory.find(id);
+    if (it == courseDirectory.end()) {
+        return nullptr;
+    }
+    return &amp;it-&gt;second;
+}
+
+std::vector&lt;std::string&gt; Catalog::ids() const {
+    return sortedCourseIds;
+}
+</code></pre></details><details class="source-details"><summary>Original / src/catalog/schedule.cpp</summary><p class="minor">This file was introduced by the enhancement and is not part of the original snapshot.</p></details><details class="source-details"><summary>Original / include/catalog/schedule.hpp</summary><p class="minor">This file was introduced by the enhancement and is not part of the original snapshot.</p></details><details class="source-details"><summary>Enhanced / src/catalog/catalog.cpp</summary><pre tabindex="0" aria-label="enhanced src/catalog/catalog.cpp"><code>#include &quot;catalog/catalog.hpp&quot;
+
+#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+#include &lt;filesystem&gt;
+#include &lt;fstream&gt;
+#include &lt;optional&gt;
+#include &lt;set&gt;
+#include &lt;sstream&gt;
+#include &lt;unordered_map&gt;
+
+namespace {
+
+using std::string;
+
+// Matches the search depth used by the CLI to locate CSV files.
+constexpr int kMaxParentSearchDepth = 10;
+
+// Mirrors the trim helper in the CLI so both paths treat whitespace the same way.
+string trim(const string&amp; text) {
+    const auto first = text.find_first_not_of(&quot; \t\r\n&quot;);
+    if (first == string::npos) {
+        return &quot;&quot;;
+    }
+    const auto last = text.find_last_not_of(&quot; \t\r\n&quot;);
+    return text.substr(first, last - first + 1);
+}
+
+// Converts the provided string to uppercase to keep IDs normalized.
+string toUpper(string value) {
+    for (char&amp; ch : value) {
+        ch = static_cast&lt;char&gt;(std::toupper(static_cast&lt;unsigned char&gt;(ch)));
+    }
+    return value;
+}
+
+/**
+ * Makes sure a course ID starts with letters and ends with digits (think &quot;CSCI200&quot;).
+ * Anything that breaks that pattern is rejected.
+ */
+bool isCourseIdValid(const string&amp; courseId) {
+    if (courseId.empty()) {
+        return false;
+    }
+
+    bool hasLetter = false;
+    bool hasDigit = false;
+
+    for (char ch : courseId) {
+        if (std::isalpha(static_cast&lt;unsigned char&gt;(ch))) {
+            if (hasDigit) {
+                return false;
+            }
+            hasLetter = true;
+            continue;
+        }
+
+        if (std::isdigit(static_cast&lt;unsigned char&gt;(ch))) {
+            hasDigit = true;
+            continue;
+        }
+
+        return false;
+    }
+
+    return hasLetter &amp;&amp; hasDigit;
+}
+
+/**
+ * Looks for the course data file by name, starting in the current directory and
+ * walking up the parents so the program still works when run from build folders.
+ */
+std::optional&lt;std::filesystem::path&gt; resolveCourseFilePath(const std::string&amp; fileName) {
+    namespace fs = std::filesystem;
+    if (fileName.empty()) {
+        return std::nullopt;
+    }
+
+    fs::path requested(fileName);
+    if (requested.is_absolute()) {
+        if (fs::exists(requested)) {
+            return fs::absolute(requested);
+        }
+        return std::nullopt;
+    }
+
+    if (fs::exists(requested)) {
+        return fs::absolute(requested);
+    }
+
+    fs::path searchDir = fs::current_path();
+    for (int depth = 0; depth &lt; kMaxParentSearchDepth; ++depth) {
+        const fs::path candidate = searchDir / requested;
+        if (fs::exists(candidate)) {
+            return fs::absolute(candidate);
+        }
+
+        const fs::path dataCandidate = searchDir / &quot;data&quot; / requested;
+        if (fs::exists(dataCandidate)) {
+            return fs::absolute(dataCandidate);
+        }
+
+        if (!searchDir.has_parent_path()) {
+            break;
+        }
+        searchDir = searchDir.parent_path();
+    }
+
+    return std::nullopt;
+}
+
+}  // namespace
+
+LoadResult Catalog::load(const std::string&amp; fileName) {
+    LoadResult result;
+    if (fileName.empty()) {
+        result.warnings.emplace_back(&quot;File name is empty.&quot;);
+        return result;
+    }
+
+    const auto resolvedPath = resolveCourseFilePath(fileName);
+    if (!resolvedPath) {
+        result.warnings.emplace_back(&quot;Unable to locate file: &quot; + fileName);
+        result.path = fileName;
+        return result;
+    }
+
+    result.path = resolvedPath-&gt;string();
+
+    std::ifstream input(*resolvedPath);
+    if (!input.is_open()) {
+        result.warnings.emplace_back(&quot;Unable to open file: &quot; + result.path);
+        return result;
+    }
+
+    // Build up a fresh directory so we only swap the member data once the file succeeds.
+    std::unordered_map&lt;std::string, Course&gt; loadedCourseDirectory;
+    std::vector&lt;std::string&gt; warnings;
+
+    std::string line;
+    std::size_t lineNumber = 0;
+    while (std::getline(input, line)) {
+        ++lineNumber;
+        line = trim(line);
+        if (line.empty()) {
+            continue;
+        }
+
+        std::stringstream ss(line);
+        std::vector&lt;std::string&gt; columns;
+        std::string cell;
+        while (std::getline(ss, cell, &#x27;,&#x27;)) {
+            columns.push_back(trim(cell));
+        }
+
+        if (columns.size() &lt; 2) {
+            warnings.emplace_back(&quot;Skipping line &quot; + std::to_string(lineNumber) +
+                                  &quot;: expected course ID and name.&quot;);
+            continue;
+        }
+
+        std::string courseId = toUpper(columns[0]);
+        if (!isCourseIdValid(courseId)) {
+            warnings.emplace_back(&quot;Skipping line &quot; + std::to_string(lineNumber) +
+                                  &quot;: invalid course ID &#x27;&quot; + columns[0] + &quot;&#x27;.&quot;);
+            continue;
+        }
+
+        Course course;
+        course.courseNumber = courseId;
+        course.courseName = columns[1];
+
+        std::set&lt;std::string&gt; seenPrereqs;
+        for (std::size_t i = 2; i &lt; columns.size(); ++i) {
+            if (columns[i].empty()) {
+                continue;
+            }
+            std::string prereqId = toUpper(columns[i]);
+            if (!isCourseIdValid(prereqId)) {
+                warnings.emplace_back(&quot;Skipping invalid prerequisite &#x27;&quot; + columns[i] +
+                                      &quot;&#x27; for course &quot; + course.courseNumber + &quot;.&quot;);
+                continue;
+            }
+            if (!seenPrereqs.insert(prereqId).second) {
+                warnings.emplace_back(&quot;Duplicate prerequisite &#x27;&quot; + prereqId +
+                                      &quot;&#x27; ignored for course &quot; + course.courseNumber + &quot;.&quot;);
+                continue;
+            }
+            course.prerequisites.push_back(std::move(prereqId));
+        }
+
+        if (auto existing = loadedCourseDirectory.find(course.courseNumber); existing != loadedCourseDirectory.end()) {
+            warnings.emplace_back(&quot;Replacing existing course entry for &quot; + course.courseNumber + &quot;.&quot;);
+        }
+
+        loadedCourseDirectory[course.courseNumber] = std::move(course);
+    }
+
+    if (loadedCourseDirectory.empty()) {
+        result.warnings.insert(result.warnings.end(), warnings.begin(), warnings.end());
+        return result;
+    }
+
+    // Capture prerequisites that refer to courses missing from the loaded catalog.
+    std::set&lt;std::string&gt; missingSet;
+    for (const auto&amp; [courseId, course] : loadedCourseDirectory) {
+        for (const auto&amp; prereq : course.prerequisites) {
+            if (loadedCourseDirectory.find(prereq) == loadedCourseDirectory.end()) {
+                missingSet.insert(prereq + &quot; (referenced by &quot; + courseId + &quot;)&quot;);
+            }
+        }
+    }
+
+    // Build the sorted course list once so lookups and listings stay fast.
+    std::vector&lt;std::string&gt; sortedIds;
+    sortedIds.reserve(loadedCourseDirectory.size());
+    for (const auto&amp; entry : loadedCourseDirectory) {
+        sortedIds.push_back(entry.first);
+    }
+    std::sort(sortedIds.begin(), sortedIds.end());
+
+    result.ok = true;
+    result.courses = loadedCourseDirectory.size();
+    result.missingPrerequisites.assign(missingSet.begin(), missingSet.end());
+    result.warnings.insert(result.warnings.end(), warnings.begin(), warnings.end());
+
+    courseDirectory = std::move(loadedCourseDirectory);
+    sortedCourseIds = std::move(sortedIds);
+
+    return result;
+}
+
+const Course* Catalog::get(const std::string&amp; id) const {
+    const auto it = courseDirectory.find(id);
+    if (it == courseDirectory.end()) {
+        return nullptr;
+    }
+    return &amp;it-&gt;second;
+}
+
+std::vector&lt;std::string&gt; Catalog::ids() const {
+    return sortedCourseIds;
+}
+</code></pre></details><details class="source-details"><summary>Enhanced / src/catalog/schedule.cpp</summary><pre tabindex="0" aria-label="enhanced src/catalog/schedule.cpp"><code>#include &quot;catalog/schedule.hpp&quot;
+
+#include &lt;algorithm&gt;
+#include &lt;cstddef&gt;
+#include &lt;deque&gt;
+#include &lt;set&gt;
+#include &lt;unordered_map&gt;
+#include &lt;utility&gt;
+
+namespace {
+
+// Finds which unplaced courses lie on a cycle, using Tarjan&#x27;s strongly connected components.
+// Only the unplaced courses and the links between them are visited. A component of two or more
+// courses is a cycle; so is a single course that lists itself as a prerequisite. The traversal is
+// iterative so a long prerequisite chain cannot overflow the call stack.
+std::vector&lt;bool&gt; findCycleMembers(const std::vector&lt;std::vector&lt;std::size_t&gt;&gt;&amp; dependents,
+                                   const std::vector&lt;bool&gt;&amp; placed,
+                                   const std::vector&lt;bool&gt;&amp; requiresItself) {
+    const std::size_t count = dependents.size();
+    constexpr std::size_t kUnvisited = static_cast&lt;std::size_t&gt;(-1);
+    std::vector&lt;std::size_t&gt; discovery(count, kUnvisited);
+    std::vector&lt;std::size_t&gt; lowLink(count, 0);
+    std::vector&lt;bool&gt; onStack(count, false);
+    std::vector&lt;std::size_t&gt; componentStack;
+    std::vector&lt;bool&gt; onCycle(count, false);
+    std::size_t nextDiscovery = 0;
+
+    for (std::size_t root = 0; root &lt; count; ++root) {
+        if (placed[root] || discovery[root] != kUnvisited) {
+            continue;
+        }
+        // Each frame is a course and the position of the next dependent to visit.
+        std::vector&lt;std::pair&lt;std::size_t, std::size_t&gt;&gt; frames{{root, 0}};
+        discovery[root] = lowLink[root] = nextDiscovery++;
+        componentStack.push_back(root);
+        onStack[root] = true;
+
+        while (!frames.empty()) {
+            auto&amp; [course, next] = frames.back();
+            if (next &lt; dependents[course].size()) {
+                const std::size_t dependent = dependents[course][next++];
+                if (placed[dependent]) {
+                    continue;
+                }
+                if (discovery[dependent] == kUnvisited) {
+                    discovery[dependent] = lowLink[dependent] = nextDiscovery++;
+                    componentStack.push_back(dependent);
+                    onStack[dependent] = true;
+                    frames.emplace_back(dependent, 0);
+                } else if (onStack[dependent]) {
+                    lowLink[course] = std::min(lowLink[course], discovery[dependent]);
+                }
+                continue;
+            }
+
+            const std::size_t finished = course;
+            frames.pop_back();
+            if (!frames.empty()) {
+                const std::size_t parent = frames.back().first;
+                lowLink[parent] = std::min(lowLink[parent], lowLink[finished]);
+            }
+            if (lowLink[finished] != discovery[finished]) {
+                continue;
+            }
+            // `finished` is the root of a component: pop it and decide whether it is a cycle.
+            std::vector&lt;std::size_t&gt; component;
+            std::size_t member;
+            do {
+                member = componentStack.back();
+                componentStack.pop_back();
+                onStack[member] = false;
+                component.push_back(member);
+            } while (member != finished);
+            if (component.size() &gt; 1 || requiresItself[finished]) {
+                for (const std::size_t m : component) {
+                    onCycle[m] = true;
+                }
+            }
+        }
+    }
+    return onCycle;
+}
+
+}  // namespace
+
+std::vector&lt;std::string&gt; reasonsCannotBeTaken(const Catalog&amp; catalog, const CourseSchedule&amp; schedule,
+                                              const std::string&amp; courseId) {
+    const std::set&lt;std::string&gt; placed(schedule.order.begin(), schedule.order.end());
+    const std::set&lt;std::string&gt; circular(schedule.cycleCourses.begin(), schedule.cycleCourses.end());
+    std::vector&lt;std::string&gt; reasons;
+    const Course* course = catalog.get(courseId);
+    if (!course || placed.count(courseId)) {
+        return reasons;
+    }
+    for (const std::string&amp; prerequisite : course-&gt;prerequisites) {
+        if (!catalog.get(prerequisite)) {
+            reasons.push_back(&quot;it requires &quot; + prerequisite + &quot;, which is not in the catalog&quot;);
+        } else if (placed.count(prerequisite)) {
+            continue;
+        } else if (circular.count(courseId) &amp;&amp; circular.count(prerequisite)) {
+            reasons.push_back(&quot;it requires &quot; + prerequisite + &quot;, which in turn depends on &quot; + courseId +
+                              &quot; (a circular requirement)&quot;);
+        } else {
+            reasons.push_back(&quot;it requires &quot; + prerequisite + &quot;, which can never be taken&quot;);
+        }
+    }
+    return reasons;
+}
+
+CourseSchedule buildSchedule(const Catalog&amp; catalog) {
+    CourseSchedule schedule;
+    const std::vector&lt;std::string&gt; ids = catalog.ids();  // Sorted, so the result is deterministic.
+    const std::size_t count = ids.size();
+
+    std::unordered_map&lt;std::string, std::size_t&gt; indexOf;
+    indexOf.reserve(count);
+    for (std::size_t i = 0; i &lt; count; ++i) {
+        indexOf.emplace(ids[i], i);
+    }
+
+    // Adjacency list from each prerequisite to the courses that require it, and the number of
+    // prerequisites each course still waits on. A missing prerequisite is counted but can never be
+    // placed, so its course never reaches zero.
+    std::vector&lt;std::vector&lt;std::size_t&gt;&gt; dependents(count);
+    std::vector&lt;std::size_t&gt; inDegree(count, 0);
+    std::vector&lt;bool&gt; missingPrerequisite(count, false);
+    std::vector&lt;bool&gt; requiresItself(count, false);
+    for (std::size_t i = 0; i &lt; count; ++i) {
+        const Course* course = catalog.get(ids[i]);
+        for (const std::string&amp; prerequisite : course-&gt;prerequisites) {
+            ++inDegree[i];
+            const auto found = indexOf.find(prerequisite);
+            if (found == indexOf.end()) {
+                missingPrerequisite[i] = true;
+                schedule.missingPrerequisites.push_back(prerequisite + &quot; (referenced by &quot; + ids[i] + &quot;)&quot;);
+                continue;
+            }
+            dependents[found-&gt;second].push_back(i);
+            if (found-&gt;second == i) {
+                requiresItself[i] = true;
+            }
+        }
+    }
+    std::sort(schedule.missingPrerequisites.begin(), schedule.missingPrerequisites.end());
+
+    // Kahn&#x27;s algorithm: place every course whose prerequisites are all placed, in queue order.
+    std::deque&lt;std::size_t&gt; ready;
+    for (std::size_t i = 0; i &lt; count; ++i) {
+        if (inDegree[i] == 0) {
+            ready.push_back(i);
+        }
+    }
+    std::vector&lt;bool&gt; placed(count, false);
+    schedule.order.reserve(count);
+    while (!ready.empty()) {
+        const std::size_t course = ready.front();
+        ready.pop_front();
+        placed[course] = true;
+        schedule.order.push_back(ids[course]);
+        for (const std::size_t dependent : dependents[course]) {
+            if (--inDegree[dependent] == 0) {
+                ready.push_back(dependent);
+            }
+        }
+    }
+
+    schedule.complete = schedule.order.size() == count;
+    if (schedule.complete) {
+        return schedule;
+    }
+
+    // Separate the courses on a cycle from the courses that only wait on one.
+    const std::vector&lt;bool&gt; onCycle = findCycleMembers(dependents, placed, requiresItself);
+
+    // Carry each cause forward to every unplaced course downstream of it, so a blocked course says
+    // whether it waits on a cycle, on a missing prerequisite, or on both.
+    std::vector&lt;bool&gt; waitsOnCycle(count, false);
+    std::vector&lt;bool&gt; waitsOnMissing(count, false);
+    auto spread = [&amp;](std::vector&lt;bool&gt;&amp; flag, const std::vector&lt;bool&gt;&amp; source) {
+        std::deque&lt;std::size_t&gt; pending;
+        for (std::size_t i = 0; i &lt; count; ++i) {
+            if (!placed[i] &amp;&amp; source[i]) {
+                pending.push_back(i);
+            }
+        }
+        while (!pending.empty()) {
+            const std::size_t course = pending.front();
+            pending.pop_front();
+            for (const std::size_t dependent : dependents[course]) {
+                if (!placed[dependent] &amp;&amp; !flag[dependent]) {
+                    flag[dependent] = true;
+                    pending.push_back(dependent);
+                }
+            }
+        }
+    };
+    spread(waitsOnCycle, onCycle);
+    spread(waitsOnMissing, missingPrerequisite);
+
+    for (std::size_t i = 0; i &lt; count; ++i) {
+        if (placed[i]) {
+            continue;
+        }
+        if (onCycle[i]) {
+            schedule.cycleCourses.push_back(ids[i]);
+            continue;
+        }
+        BlockedCourse blocked;
+        blocked.courseId = ids[i];
+        blocked.waitsOnCycle = waitsOnCycle[i];
+        blocked.waitsOnMissingPrerequisite = waitsOnMissing[i] || missingPrerequisite[i];
+        schedule.blockedCourses.push_back(std::move(blocked));
+    }
+    return schedule;
+}
+</code></pre></details><details class="source-details"><summary>Enhanced / include/catalog/schedule.hpp</summary><pre tabindex="0" aria-label="enhanced include/catalog/schedule.hpp"><code>#pragma once
+
+#include &quot;catalog/catalog.hpp&quot;
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+// A course that could not be placed in the order, and why it waits.
+struct BlockedCourse {
+    std::string courseId;
+    bool waitsOnCycle = false;                // A prerequisite chain leads back to a course on a cycle.
+    bool waitsOnMissingPrerequisite = false;  // A prerequisite chain leads to a course that is not in the catalog.
+};
+
+// The result of ordering a catalog by its prerequisites.
+struct CourseSchedule {
+    // True only when every course in the catalog appears in `order`. An empty catalog has nothing to order, so it
+    // is complete with an empty order; callers check that a catalog is loaded first.
+    bool complete = false;
+    // Every course that could be placed, each one after all of its prerequisites.
+    std::vector&lt;std::string&gt; order;
+    // Courses that lie on a prerequisite cycle (including a course that requires itself), sorted by ID.
+    std::vector&lt;std::string&gt; cycleCourses;
+    // Courses that are not on a cycle but cannot be placed because they depend on one, or on a
+    // missing prerequisite, sorted by ID.
+    std::vector&lt;BlockedCourse&gt; blockedCourses;
+    // Prerequisites that name a course the catalog does not contain, as &quot;ID (referenced by COURSE)&quot;, matching the
+    // loader&#x27;s own missing-prerequisite messages.
+    std::vector&lt;std::string&gt; missingPrerequisites;
+};
+
+/**
+ * Orders the loaded catalog so every prerequisite comes before the courses that require it.
+ *
+ * Uses Kahn&#x27;s algorithm: an adjacency list from each prerequisite to its dependents, an
+ * in-degree count per course, and a queue of courses whose prerequisites are all placed.
+ * Courses start in sorted ID order, so the same catalog always gives the same order.
+ * A course whose prerequisite is missing from the catalog is never placed. When some courses
+ * remain unplaced, the courses on a cycle are found with Tarjan&#x27;s strongly connected components
+ * over the unplaced courses only, so courses that merely wait on a cycle are reported as blocked,
+ * not as cycle members. The ordering and the cycle search run in O(V + E) for V courses and E prerequisite links;
+ * sorting the messages for M missing prerequisites adds O(M log M).
+ */
+CourseSchedule buildSchedule(const Catalog&amp; catalog);
+
+/**
+ * Why a course that buildSchedule could not place can never be taken, in plain words, one reason per prerequisite that
+ * stops it: a prerequisite that is not in the catalog, one that can never be taken itself, or, for a course in a
+ * circular requirement, the prerequisite that in turn depends on it. Both the command line and the Qt dashboard show
+ * these, so they give the same explanation. Empty for a course that was placed.
+ */
+std::vector&lt;std::string&gt; reasonsCannotBeTaken(const Catalog&amp; catalog, const CourseSchedule&amp; schedule,
+                                              const std::string&amp; courseId);
+</code></pre></details><div class="actions"><a class="button" href="downloads/course-advisor-source.zip" download>Download both versions</a>
+<a class="button" href="downloads/course-advisor-narrative.docx" download>Download narrative (Word)</a></div></section>
+<section class="case-section" id="learning"><h2>What I learned</h2><p>Detecting that an order is incomplete did not explain which courses caused the problem. Review showed that the initial tests still accepted two incorrect cycle detectors, so I added cases that distinguish the results more carefully. I also moved the result into the main window and used plain-language reasons, because a correct analysis helps when the user can find and understand it.</p><h3>Course-outcome connections</h3><ul><li><strong>Outcome 3</strong>: Graph representation, topological ordering, strongly connected components, and explicit complexity trade-offs.</li><li><strong>Outcome 4</strong>: A reusable C++ library with CMake targets and CTest examples shared across two interfaces.</li><li><strong>Outcome 5</strong>: Missing prerequisites and loader warnings cannot silently become an apparently complete schedule.</li><li><strong>Outcome 2</strong>: Plain-language explanations, screenshots, a user guide, and an algorithm design document.</li></ul>
+<p class="minor">These links identify supporting evidence; they are not a claim that every outcome has been fully demonstrated. <a href="outcomes.html">See the complete mapping.</a></p></section>
+<section class="case-section narrative" id="narrative"><p class="section-kicker">Submitted narrative, unchanged / 2026-11-29</p>
+<p class="minor">Reviewed for public presentation and retained byte-for-byte from the submitted Word document. <a class="button" href="downloads/course-advisor-narrative.docx" download>Download this edition (Word)</a></p><h2 id="course-advisor-source-p1">Milestone Three: Enhancement Two Narrative</h2>
+<p id="course-advisor-source-p2">Algorithms and Data Structures: CS 300 Course Advisor</p>
+<p id="course-advisor-source-p3">Justin Guida</p>
+<p id="course-advisor-source-p4">CS 499 Computer Science Capstone</p>
+<p id="course-advisor-source-p5">November 29, 2026</p>
+<h3 id="course-advisor-source-p6">The Artifact</h3>
+<p id="course-advisor-source-p7">The artifact is the Course Advisor, a C++ program I built in CS 300, Data Structures and Algorithms: Analysis and Design. </p>
+<p id="course-advisor-source-p8">The version I reviewed in Milestone One is from October 19, 2025. It reads a course catalog from a CSV file, where each line holds a course ID, a title, and its prerequisites, and lets an advisor list every course in order and look up any course&#x27;s prerequisites. </p>
+<p id="course-advisor-source-p9">A shared catalog library stores the courses in a std::unordered_map keyed by normalized course ID and keeps a sorted list of IDs for display. Two programs use that library: the original command-line menu and a Qt Widgets dashboard I added later.</p>
+<p id="course-advisor-source-p10">It is built with CMake as three targets: catalog_core, advisor_cli, and advisor_gui. The enhancement adds a fourth target, schedule_tests, which runs under CTest.</p>
+<h3 id="course-advisor-source-p11">Why I Selected It and How It Was Improved</h3>
+<p id="course-advisor-source-p12">I chose this project because it held prerequisite data but never used it as a graph. My Milestone One review showed that the program checked whether each prerequisite existed, but not whether a student could actually take the courses in some order. </p>
+<p id="course-advisor-source-p13">Those are different properties. In a catalog where two courses require each other, both references exist, so the loader reported zero warnings and zero missing prerequisites, yet neither course can ever be taken first. The program also only listed courses alphabetically, which is easy to mistake for a study order.</p>
+<p id="course-advisor-source-p14">Following the plan from my code review, I made these changes:</p>
+<ul>
+<li id="course-advisor-source-p15">Prerequisite order in the shared core: </li>
+<li id="course-advisor-source-p16">A new function, buildSchedule, orders the catalog so that every prerequisite comes before the courses that require it. It lives in catalog_core, so both front ends get the same answer.</li>
+<li id="course-advisor-source-p17">Kahn&#x27;s algorithm:</li>
+<li id="course-advisor-source-p18">It builds an adjacency list from each prerequisite to the courses that need it, counts how many prerequisites each course still waits on, and uses a FIFO queue of courses whose count has reached zero. </li>
+<li id="course-advisor-source-p19">The queue starts in sorted ID order, so the same catalog always produces the same order. This runs in O(V + E) time for V courses and E prerequisite links.</li>
+<li id="course-advisor-source-p20">Honest results when no order exists:  </li>
+<li id="course-advisor-source-p21">The result says whether the order is complete. A course whose prerequisite is not in the catalog is never placed, so missing data cannot turn into a schedule that looks complete.</li>
+<li id="course-advisor-source-p22">Cycle members versus blocked courses:</li>
+<li id="course-advisor-source-p23">When courses are left over, Tarjan&#x27;s strongly connected components algorithm runs over only those courses. A group of two or more courses, or a course that requires itself, is a cycle. Every other leftover course is reported as blocked, along with whether it waits on a cycle, on a missing prerequisite, or both. </li>
+<li id="course-advisor-source-p24">This keeps a course that merely sits downstream of a cycle from being blamed as part of it. The traversal is iterative, so a long prerequisite chain cannot overflow the call stack.</li>
+<li id="course-advisor-source-p25">Visible in the Qt dashboard:</li>
+<li id="course-advisor-source-p26">After every load, a line under the search box says whether every course can be taken, or how many can never be taken. </li>
+<li id="course-advisor-source-p27">Those courses are marked in the list: red for courses in a circular requirement, yellow for courses stopped by one of those or by a missing prerequisite. </li>
+<li id="course-advisor-source-p28">The Show Course Order button opens the full order when one exists; otherwise it lists the courses that can be taken, in order, and for each one that cannot, the course that stops it. Load warnings appear beside the order, so data the loader skipped is never hidden.</li>
+<li id="course-advisor-source-p29">The same answer in the console:</li>
+<li id="course-advisor-source-p30">A new menu option, 5, prints the same result. The plain-language reasons come from one function in the shared core, reasonsCannotBeTaken, so both programs explain a problem in the same words.</li>
+<li id="course-advisor-source-p31">Loading is unchanged: </li>
+<li id="course-advisor-source-p32">A catalog with a cycle still loads and can be browsed, as I decided in my plan. The order view reports the problem instead of rejecting the file.</li>
+<li id="course-advisor-source-p33">Tests:</li>
+<li id="course-advisor-source-p34">schedule_tests has 16 examples. It covers each example from my plan: a chain, a branching graph, independent courses, a self-cycle, a two-course cycle with courses downstream of it, and an unknown prerequisite.  </li>
+<li id="course-advisor-source-p35">It adds examples that decide which courses are on a cycle (a missing prerequisite upstream of a cycle, a course between two cycles, and a cycle with a cross link and its mirror image), a course blocked for both reasons, a malformed prerequisite, an empty file, the wording of the reasons, and the provided catalog. </li>
+<li id="course-advisor-source-p36">Every example that expects a complete order checks it against the property itself, so every course must appear exactly once and after all of its prerequisites.</li>
+<li id="course-advisor-source-p39">The components that best show my skills:</li>
+<li id="course-advisor-source-p40">Are the choice of graph representation (adjacency lists with in-degree counts instead of repeated scans of the catalog), the use of two classic algorithms where each fits (Kahn&#x27;s algorithm for ordering, strongly connected components for diagnosis), and the decision to keep the analysis in the shared core so the user interface only presents it. </li>
+</ul>
+<p id="course-advisor-source-p41">The work was done on GitHub its own branches, linked to issues, and reviewed through pull requests.</p>
+<h3 id="course-advisor-source-p42">Course Outcomes</h3>
+<p id="course-advisor-source-p43">In Module One I planned for this enhancement to show algorithmic reasoning and design trade-offs, appropriate engineering tools, and a security mindset about data, with professional communication through the documentation. I believe I met each of them.</p>
+<ul>
+<li id="course-advisor-source-p44">Algorithms and trade-offs:</li>
+<li id="course-advisor-source-p45">Kahn&#x27;s algorithm gives a linear-time order and detects that a cycle exists, but on its own it cannot say which leftover courses are on the cycle.</li>
+<li id="course-advisor-source-p46"> A simpler approach would label every leftover course a cycle member, which is wrong for courses that only depend on one. </li>
+<li id="course-advisor-source-p47">I added a strongly connected components pass over the leftover courses only, which keeps the whole analysis O(V + E). I also chose a FIFO queue seeded in sorted order over a priority queue: the order stays deterministic without the extra log factor.</li>
+<li id="course-advisor-source-p48">Engineering tools:</li>
+<li id="course-advisor-source-p49">I used CMake targets to keep the algorithm in a library separate from the interfaces, CTest for the examples, compiler warnings (-Wall -Wextra) with a clean build, and an out-of-tree build after removing generated build files from version control.</li>
+<li id="course-advisor-source-p50">Security mindset:</li>
+<li id="course-advisor-source-p51">I treated incomplete data as a risk to the user. </li>
+<li id="course-advisor-source-p52">A schedule built from a catalog with a missing or dropped prerequisite could tell a student to take a course they are not ready for. So a missing prerequisite always blocks its course, and load warnings are shown beside the order.</li>
+<li id="course-advisor-source-p53">Communication:</li>
+<li id="course-advisor-source-p54">The README shows the result with screenshots of both programs, a user guide explains how to use them, and a design document explains the data structures, the algorithm, its complexity, and its limits. Both programs state in plain words why a course can never be taken.</li>
+</ul>
+<p id="course-advisor-source-p56">My outcome plan has not changed. The outcome on collaborative environments is not the focus of this artifact. I plan to show it through my code review and the issue and pull request workflow in my ePortfolio.</p>
+<h3 id="course-advisor-source-p57">Reflection</h3>
+<p id="course-advisor-source-p58">The biggest lesson I learned was that detecting a problem and explaining it are two different things. Kahn&#x27;s algorithm can quickly determine that a complete course order is not possible, but it does not necessarily tell you why. One of my tests demonstrated this using a two-course cycle with other courses that depended on it. Those other courses were not actually part of the cycle; they simply could not move forward because of it. To make that distinction, I added a second algorithm that runs only on the remaining courses, while maintaining linear time complexity.</p>
+<p id="course-advisor-source-p59">I also took a test-first approach to developing this enhancement. I started by declaring buildSchedule with an empty body, writing my tests, and verifying that they failed for the expected reasons. Once I implemented the algorithm, I ran those same tests without modifying them. I then intentionally introduced six realistic defects into the implementation to see whether my tests could detect them. These included ignoring a missing prerequisite, incorrectly identifying every remaining course as part of a cycle, overlooking a course that requires itself, and releasing a course before all its prerequisites were satisfied. The tests successfully caught each of these defects.</p>
+<p id="course-advisor-source-p60">An independent review of my pull request helped me identify two additional problems. The first was that opening a catalog through the command line discarded warnings from the loader. This meant that a catalog with skipped prerequisites could appear to have a valid course order without notifying the user. I fixed this by having every way of opening a catalog use the same loading function. The review also revealed that some of my original tests could not distinguish a correct cycle detector from two incorrect implementations. I added three more tests to address this. Both experiences reinforced an important lesson for me: passing tests does not necessarily mean the implementation is correct. The tests themselves need to be capable of detecting incorrect behavior.</p>
+<p id="course-advisor-source-p61">Another lesson I learned was that even a technically correct result is not particularly useful if the user cannot easily find or understand it. In my initial demonstration, the course order was hidden behind a menu, and the dialog used technical terms such as &quot;cycle members&quot; and &quot;blocked.&quot; Someone opening a catalog with prerequisite problems would not immediately notice anything different from the original program. I moved the results into the main window, rewrote the messages in plain language, identified the specific courses preventing others from moving forward, and made the same functionality available through the console menu.</p>
+<p id="course-advisor-source-p62">There were also several challenges throughout development. Tarjan&#x27;s algorithm is typically implemented recursively, but I used an explicit stack to prevent a long chain of prerequisites from causing a stack overflow. I also had to decide how to handle missing prerequisites and chose to treat them as requirements that prevent a course from being scheduled rather than simply ignoring them. Before implementing the enhancement, I removed hundreds of generated build files that were being tracked in the repository, making the actual code changes easier to review.</p>
+<p id="course-advisor-source-p63">Although the enhancement is functional, there are still areas that could be improved. The loader currently skips malformed prerequisite tokens and generates a warning rather than preserving them as unresolved requirements. The interface does not yet display the exact path of a cycle, and the repository does not have continuous integration in place.</p>
+<p id="course-advisor-source-p64">Overall, this enhancement helped me better understand the importance of algorithm design, test effectiveness, independent review, and usability. It also reinforced that developing reliable software involves more than getting an implementation to work. It requires verifying that it behaves correctly, communicating its results clearly, and recognizing its limitations.</p>
+<p id="course-advisor-source-p65">My next step is to incorporate your feedback and if needed, refine the enhancement before publishing it in my ePortfolio.</p>
+</section>
+</div><aside class="case-aside" aria-label="On this page"><h2>In this case study</h2><a href="#overview">The problem</a><a href="#example">A worked example</a><a href="#changes">What changed</a>
+<a href="#evidence">Evidence and limits</a><a href="#source">Original and enhanced code</a><a href="#learning">Learning and outcomes</a><a href="#narrative">Full narrative</a>
+<div class="aside-group"><p>Submission material</p><a href="downloads/course-advisor-source.zip" download>Source package</a><a href="downloads/course-advisor-narrative.docx" download>Word narrative</a></div></aside></div></main>
+<footer class="footer"><div><strong>Justin Guida</strong><p>Computer Science ePortfolio</p>
+<p>CS 499 capstone</p></div><div><a href="aboutme.html">About</a><br>
+<a href="contact.html">Contact</a><br><a href="https://github.com/jguida941">GitHub profile</a></div>
+<div><p>Original work. Documented growth.</p><a href="downloads.html">Submission materials</a></div></footer>
+</div></body></html>

@@ -1,0 +1,212 @@
+{
+  "design_revision": "408f29c8c42243cd9402339de15aaf2d37915a9d",
+  "submission_status": "draft",
+  "private_video_preview": false,
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "aboutme.html",
+      "bytes": 6382,
+      "sha256": "20c44e3868be5367f45f2bbe4af22897ae86c40e25d8e211257c4e128aa19719"
+    },
+    {
+      "path": "app.js",
+      "bytes": 12687,
+      "sha256": "cafafb8f3eedbb55bbacd3000fb17c8462c853dcf063b3ccee6efbca6cedce1f"
+    },
+    {
+      "path": "assets/images/course-advisor-before-after.png",
+      "bytes": 242478,
+      "sha256": "8f791e5d8f85531d604dec26805eb4823568bbd062a56257cecfecf1a0068dcf"
+    },
+    {
+      "path": "assets/images/course-advisor-catalog-problems.png",
+      "bytes": 96703,
+      "sha256": "d2fc83dd685827b9a6c33073840617c52bed4d834707be87b92d8d8723bf4510"
+    },
+    {
+      "path": "assets/images/course-advisor-console-lookup.png",
+      "bytes": 86541,
+      "sha256": "f00f636f0f714901eae4387fb298d0e1b966b60353278d3d49c56b50fa7f6cf8"
+    },
+    {
+      "path": "assets/images/course-advisor-console-order.png",
+      "bytes": 129407,
+      "sha256": "f46414c57d9351595a9fcd4098ccadad27eba0e6aebe610764cc50a4cde7068d"
+    },
+    {
+      "path": "assets/images/course-advisor-console-problems.png",
+      "bytes": 160467,
+      "sha256": "ebf90fee903ebbdb935dc68e71587a6aa678058b3bf4a60d7cd371b1f4918e18"
+    },
+    {
+      "path": "assets/images/course-advisor-course-order-problems.png",
+      "bytes": 136658,
+      "sha256": "34c43176fa73a950ebf10e3d811a8261eabdacbb4845df0a297fe737619f12bd"
+    },
+    {
+      "path": "assets/images/course-advisor-course-order.png",
+      "bytes": 104978,
+      "sha256": "39534e076053937b1270763b8719c8d78ca45a2c77ffd0e354235c901b98b3c2"
+    },
+    {
+      "path": "assets/images/course-advisor-main-window.png",
+      "bytes": 88431,
+      "sha256": "8b6ffc7f6c05ed3e3bdcdf376326775ed16a92275808135ff07ceba6fbd8ad71"
+    },
+    {
+      "path": "assets/images/mongodb-filtered.png",
+      "bytes": 511333,
+      "sha256": "d68ebe32b3b58ae0d4c6c9bdaebdaa3fdad86e502167104b5f2f9774bb8cdf8a"
+    },
+    {
+      "path": "assets/images/mongodb-invalid-location.png",
+      "bytes": 160549,
+      "sha256": "5b6087734b5cc6375b6f23a03f88e6cc6d0149cfe7c22fa471cd8a38b9bf64a0"
+    },
+    {
+      "path": "assets/images/mongodb-paged.png",
+      "bytes": 410763,
+      "sha256": "817a2cdb3e3a512652f28dc3b4526d812dffb735405adbf115bfa082f0ce7f47"
+    },
+    {
+      "path": "assets/images/mongodb-unavailable.png",
+      "bytes": 63640,
+      "sha256": "db5e3ed22a404e2f0c5a127343d5843d400fd563827bd2b26e490a397c9c3535"
+    },
+    {
+      "path": "assets/images/more-work/dijkstra-directed.png",
+      "bytes": 534269,
+      "sha256": "b664996ca0e0bdae9123e3d3460678158d556452283bdccbebe0001ec9b648d1"
+    },
+    {
+      "path": "assets/images/more-work/dijkstra-undirected.png",
+      "bytes": 449458,
+      "sha256": "3bd4cf784814594151bcbf50fb04926653fe442fb82cf95282b0779bebe3a89e"
+    },
+    {
+      "path": "assets/images/more-work/gitui-theme.png",
+      "bytes": 403832,
+      "sha256": "b4dbcc179a7bd8f1504f4d15dca8cb67bdefd2412a91216f0ce1509436b19385"
+    },
+    {
+      "path": "assets/images/more-work/opengl-hourglass.png",
+      "bytes": 27835,
+      "sha256": "3122af0089f19969b3233088049e2a7c51642c0d8c8eb3b2e15827f12c0a84e9"
+    },
+    {
+      "path": "assets/portfolio.css",
+      "bytes": 21225,
+      "sha256": "98d589001285679c0c6fdec0e0beb6da0f6df3d7b7bbab4dfd0bd223d008d475"
+    },
+    {
+      "path": "assets/portfolio.js",
+      "bytes": 3924,
+      "sha256": "183577ef31fe2a5363150ac433907f7dbd098b42afab32d073ef63a8ddf6d41f"
+    },
+    {
+      "path": "assets/theme.css",
+      "bytes": 828,
+      "sha256": "27a5aab0b786b1c980a3f8881caec2780e9a93119f8c7b454c7529f407bba78b"
+    },
+    {
+      "path": "code-review.html",
+      "bytes": 4058,
+      "sha256": "6a73deefe32a17e5ee49b8d7842755e23f735b9dd8645477f5bd690c621d62ca"
+    },
+    {
+      "path": "contact-service.html",
+      "bytes": 45601,
+      "sha256": "2aef9b39582e5b84b3f0dec71bece372f575aa297ccafc21a5fb88ab0d7e8242"
+    },
+    {
+      "path": "contact.html",
+      "bytes": 5017,
+      "sha256": "5f5120c26d6fc01e268a9f9e73214c95621b073a8cfcc952774f9fec2496e758"
+    },
+    {
+      "path": "course-advisor.html",
+      "bytes": 61748,
+      "sha256": "60d3b460592a6af88f4bb8ebc75bb47a62e62dc319ba581884c0d3017e40b7a9"
+    },
+    {
+      "path": "downloads/code-review-journal.docx",
+      "bytes": 33025,
+      "sha256": "7cfe76c4c19d4377c3d06375461bd98a0e955444eba134060494f8fc5b1687fe"
+    },
+    {
+      "path": "downloads/contact-service-narrative.docx",
+      "bytes": 18789,
+      "sha256": "b95e0098b587bb4e2e628bd8bbddaf32e7084b8c6c051310baca376049f16e14"
+    },
+    {
+      "path": "downloads/contact-service-source.zip",
+      "bytes": 294517,
+      "sha256": "c00ec8f21425082c58f99c26e02526a22f09e8c30a3e47baeb0064b6f9b8eae9"
+    },
+    {
+      "path": "downloads/course-advisor-narrative.docx",
+      "bytes": 21634,
+      "sha256": "0efc24eb65633703d7475eb244d072a3b399e32cc82bbafb8a27a3eb36eafb39"
+    },
+    {
+      "path": "downloads/course-advisor-source.zip",
+      "bytes": 795532,
+      "sha256": "7f4a1b63c6bf15efb352647f1588036e480e2746fe7ac57725a7e889afd0d2fd"
+    },
+    {
+      "path": "downloads/enhancement-plan.docx",
+      "bytes": 17675,
+      "sha256": "9525ff10ef02bb2b3fb2c310c593b22373bfc400723956ed980c50ffe0e846db"
+    },
+    {
+      "path": "downloads/mongodb-dashboard-narrative.docx",
+      "bytes": 19542,
+      "sha256": "bc57e1203ccf25472f750af524f0853ee3b534344069fdb284fb7255fcdbd7ff"
+    },
+    {
+      "path": "downloads/mongodb-dashboard-source.zip",
+      "bytes": 2619034,
+      "sha256": "9c13c754bcaf908c846a1492cabf19926f06c608e7773bd1f1f462d29728683c"
+    },
+    {
+      "path": "downloads.html",
+      "bytes": 4493,
+      "sha256": "944899ca080449d24f9fcaf1526d9dcbc41e69a18a6bfa4b45f85d60c9c63013"
+    },
+    {
+      "path": "index.html",
+      "bytes": 7745,
+      "sha256": "333a022e51bf5b722564f3b355acec6630485ee222968f83025817b36dbb5000"
+    },
+    {
+      "path": "mongodb-dashboard.html",
+      "bytes": 46381,
+      "sha256": "69d1d8556f611d0f85fe354b9bf57a548fd0e416b3a27c8c731e08751d4dad9e"
+    },
+    {
+      "path": "outcomes.html",
+      "bytes": 4871,
+      "sha256": "7f18cb8d025269686c73f612819dd21be5b5715807ae4387154d80b6f86cc3f9"
+    },
+    {
+      "path": "projects.html",
+      "bytes": 21244,
+      "sha256": "3e8d18a3f830b10ff0ff32827b07b9db644fc3e17bc9ae2ac1b7c4cea367847c"
+    },
+    {
+      "path": "projects.js",
+      "bytes": 10562,
+      "sha256": "cec536e62a004f50a76212bba8db06192744cfb985f73db9981bebc11d11bbf8"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 21538,
+      "sha256": "6b8e68b5ba5183072da7bdf5f16e90e8d09e0b7cfdd8218be4d697c89154dac4"
+    }
+  ]
+}
