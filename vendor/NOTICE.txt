@@ -1,0 +1,17 @@
+Third-party and separately licensed software in this folder
+
+These files run a desktop application inside the page when a visitor asks for it.
+
+Browser runtime: pyodide-with-pyqt6 0.29.3.0 (Qt 6.10.2, PyQt6 6.10.2, Python 3.13.2)
+  Obtained from https://github.com/JarrettSJohnson/pyodide-with-pyqt6/releases/download/v0.29.3.0/pyodide-qt-0.29.3.0.zip
+  It bundles Pyodide (MPL 2.0), CPython (PSF License), Qt 6 and PyQt6 (GPL v3).
+  Source for each is available from its project; the build recipe is in the repository above.
+
+Application: dijkstra-dashboard
+  Source: https://github.com/jguida941/dijkstra-dashboard.git at commit 0fa994dd316005787349234df930d4e100af98d4, under that repository's license,
+  with a small adaptation for running inside a page. The adapted source is inside app.zip.
+
+Fonts: DejaVu Sans and DejaVu Sans Mono, under the DejaVu Fonts License, inside app.zip.
+
+Because PyQt6 is distributed under the GNU General Public License version 3, the combined
+application in this folder is offered under the same license: https://www.gnu.org/licenses/gpl-3.0.html

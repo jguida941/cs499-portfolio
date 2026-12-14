@@ -29,6 +29,11 @@
       "sha256": "fd635a1f3a6bbc1829e4f7b72eaf43002c7fdfaacf64ac7c795fd46274347de7"
     },
     {
+      "path": "assets/css/live-app.css",
+      "bytes": 1425,
+      "sha256": "c4241e0a043b3992c38423247d600c1ad6fc9ed01efcbfaf57a48c8f18eafae2"
+    },
+    {
       "path": "assets/css/portfolio.css",
       "bytes": 39203,
       "sha256": "202b7b8f51b912d6c79e609c6b489b3a72fa0cf7b72edafb90e09e0a6ffd9cfd"
@@ -229,6 +234,11 @@
       "sha256": "2deb419d89dee3cab03da76485c1df9c3429bd0ba6b0a8c125efa510b3360846"
     },
     {
+      "path": "assets/js/live-app.js",
+      "bytes": 2685,
+      "sha256": "f025682bc4bc05a876a241c844e6b77353a99fffd2a39dc08812805ef411a0ba"
+    },
+    {
       "path": "assets/js/portfolio.js",
       "bytes": 8737,
       "sha256": "b0af0084d711139a3b2ae042ccd9e68d482907af8ce4aedd536c08e6c118b9ae"
@@ -375,8 +385,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 24081,
-      "sha256": "815641981b40bd7ff1c9f95776c1358cb04bf917c111eb70f648440809ce9f56"
+      "bytes": 25270,
+      "sha256": "88c9589dcaac7f7b7ccdcb6d907866d14d237c816a6117b221d03842588b8e27"
     },
     {
       "path": "pages/aboutme.html",

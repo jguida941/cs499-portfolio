@@ -1,0 +1,13 @@
+/* A panel that can run a desktop application in place of its resting content. See live-app.js. */
+[data-live-stage] { display: none; position: relative; overflow: hidden; height: var(--live-stage-height, 400px); background: #101114; }
+[data-live-app]:is([data-live-state="loading"], [data-live-state="running"]) [data-live-stage] { display: block; }
+[data-live-app]:is([data-live-state="loading"], [data-live-state="running"]) [data-live-rest] { display: none; }
+[data-live-app][data-live-state="loading"] [data-live-stage] { background: #101114 radial-gradient(#303138 0.85px, transparent 1px) center / 16px 16px; }
+[data-live-status] { margin: 0; color: #acadba; font-size: .875rem; }
+[data-live-status]:empty { display: none; }
+:is([data-live-start], [data-live-back]) { min-height: var(--control); padding: 0 14px; border: 1px solid #3b628d; border-radius: 9px; background: #233e5e; color: #b1d6ff; font: inherit; font-weight: 600; cursor: pointer; }
+:is([data-live-start], [data-live-back]):hover { background: #2b4a70; }
+:is([data-live-start], [data-live-back]):focus-visible { outline: 2px solid #81bbff; outline-offset: 2px; }
+[data-live-start] small { font-weight: 400; color: #acadba; margin-left: 6px; }
+[data-live-back] { background: transparent; border-color: #303238; color: #acadba; font-weight: 500; }
+@media (forced-colors: active) { :is([data-live-start], [data-live-back]) { border-color: ButtonText; } }
