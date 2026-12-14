@@ -2,6 +2,8 @@
 
 # CS 499 Computer Science ePortfolio
 
+Link: https://jguida941.github.io/portfolio/
+
 This repo brings together previous academic projects, independently developed software, open-source contributions, and engineering case studies.
 
 Includes code reviews, architectural analysis, interactive demonstrations, and testing to showcase how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs.
