@@ -1,12 +1,10 @@
 # Portfolio
 
-# CS 499 Computer Science ePortfolio
-
 Link: https://jguida941.github.io/portfolio/
 
 This repo brings together previous academic projects, independently developed software, open-source contributions, and engineering case studies.
 
-Includes code reviews, architectural analysis, interactive demonstrations, and testing to showcase how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs.
+Includes code reviews, architectural analysis, interactive demonstrations, and testing to showcase how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs. 
 
 This reflects my broader approach to software engineering: understanding systems at their source, investigating how failures propagate across components, and developing solutions that improve correctness, reliability, performance, and maintainability.
 
@@ -14,7 +12,7 @@ In an era of AI-assisted development, I believe this approach is more important 
 
 Not every aspect of software behavior can be exhaustively tested. Semantic defects can remain undetected even when code compiles, tests pass, and CI reports success. A passing test does not necessarily mean the software behaves as intended or that the test itself adequately verifies the intended behavior.
 
-These challenges are a driving force behind my work at SemVerity Labs, where I am developing software and exploring new approaches to defect discovery, architectural evaluation, software correctness, and evidence-driven verification.
+These challenges are how I go about solving problems at SemVerity Labs, where I am developing software and exploring new approaches to defect discovery, architectural evaluation, software correctness, and evidence-driven verification.
 I will continue updating this with selected projects, investigations, architectural decisions, and examples of how I go about and solve software engineering problems.
 
 This repository contains only the generated static website. The authoritative source, content, build tools, and publication process are maintained in the private `portfolio-private` repository.
