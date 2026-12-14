@@ -1,6 +1,7 @@
 # Portfolio
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-View_Website-0969da?style=flat-square&logo=githubpages&logoColor=white)](https://jguida941.github.io/portfolio/)
+![PyQt6 WebAssembly](https://img.shields.io/badge/PyQt6-Pyodide%20%2B%20WebAssembly-FFD43B?style=flat-square&logo=python&logoColor=FFD43B&labelColor=3776AB)
 ![GitHub Pages](https://img.shields.io/badge/Hosted_on-GitHub_Pages-30363d?style=flat-square&logo=github)
 ![Software Engineering](https://img.shields.io/badge/Focus-Software_Engineering-475569?style=flat-square)
 ![Software Assurance](https://img.shields.io/badge/Focus-Software_Assurance-475569?style=flat-square)
