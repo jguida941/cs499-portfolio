@@ -1,13 +1,60 @@
-/* A panel that can run a desktop application in place of its resting content. See live-app.js. */
-[data-live-stage] { display: none; position: relative; overflow: hidden; height: var(--live-stage-height, 400px); background: #101114; }
-[data-live-app]:is([data-live-state="loading"], [data-live-state="running"]) [data-live-stage] { display: block; }
+/* Reserve the same space for the working Qt window and its lightweight illustration. */
+[data-live-app] .live-viewport { position: relative; overflow: clip; }
+/* Qt can still paint a pending frame after pause. Keep a nonzero off-flow
+   surface while the illustration is visible, including on a narrow resize. */
+[data-live-stage] { visibility: hidden; position: absolute; inset: 0; min-width: 100%; overflow: hidden; height: 400px; background: #101114; }
+[data-live-enabled] .route-illustration { display: grid; min-height: 400px; grid-template-rows: auto 1fr auto; }
+[data-live-enabled] .route-choice { width: 100%; }
+[data-live-enabled] .route-map { height: 252px; align-self: center; }
+[data-live-enabled] .route-bottom { border: 0; }
+[data-live-app]:is([data-live-state="loading"], [data-live-state="running"]) [data-live-stage] { visibility: visible; position: relative; }
 [data-live-app]:is([data-live-state="loading"], [data-live-state="running"]) [data-live-rest] { display: none; }
-[data-live-app][data-live-state="loading"] [data-live-stage] { background: #101114 radial-gradient(#303138 0.85px, transparent 1px) center / 16px 16px; }
-[data-live-status] { margin: 0; color: #acadba; font-size: .875rem; }
+[data-live-app] figcaption a { color: var(--ink-strong); text-decoration: none; font-size: 1.125rem; letter-spacing: -.02em; font-weight: 600; }
+[data-live-app] figcaption a:hover { text-decoration: underline; }
+[data-live-app] figcaption span[data-live-when="running"] { display: inline-flex; align-items: center; gap: 8px; color: #c6e3ff; }
+[data-live-app] figcaption span[data-live-when="running"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ffd343; }
+
+[data-live-wait] { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #101114 radial-gradient(#303138 .85px, transparent 1px) center / 16px 16px; }
+[data-live-wait] span { width: 36px; height: 36px; border: 3px solid #345779; border-top-color: #ffda52; border-radius: 100%; }
+[data-live-progress] { font-size: 1rem; background: #101114; padding: 3px 10px; }
+[data-live-tools] { padding: 0 12px 0 20px; border-top: 1px solid #303238; font-size: var(--type-label); }
+.live-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding-block: 8px; min-height: 60px; }
+.live-info { flex: 1 1 152px; min-width: 0; }
+.live-switch { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+[data-live-help] { flex-shrink: 0; }
+[data-live-state="running"] .live-info { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+[data-live-status] { color: var(--ink-strong); line-height: 1.4; overflow-wrap: anywhere; }
 [data-live-status]:empty { display: none; }
-:is([data-live-start], [data-live-back]) { min-height: var(--control); padding: 0 14px; border: 1px solid #3b628d; border-radius: 9px; background: #233e5e; color: #b1d6ff; font: inherit; font-weight: 600; cursor: pointer; }
-:is([data-live-start], [data-live-back]):hover { background: #2b4a70; }
-:is([data-live-start], [data-live-back]):focus-visible { outline: 2px solid #81bbff; outline-offset: 2px; }
-[data-live-start] small { font-weight: 400; color: #acadba; margin-left: 6px; }
-[data-live-back] { background: transparent; border-color: #303238; color: #acadba; font-weight: 500; }
-@media (forced-colors: active) { :is([data-live-start], [data-live-back]) { border-color: ButtonText; } }
+[data-live-tools] button { font: inherit; font-weight: 600; cursor: pointer; min-height: var(--control); }
+[data-live-help] { display: inline-flex; gap: 10px; align-items: center; padding: 0 2px; border: 0; color: var(--ink); background: none; }
+[data-live-help]:hover { color: white; }
+[data-live-help] span { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+[data-live-help][aria-expanded="true"] span { transform: translateY(2px) rotate(225deg); }
+#route-help { border-top: 1px solid var(--hairline); padding: 18px 0 22px; line-height: 1.6; }
+#route-help p + p { margin-top: 12px; }
+.live-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.live-keys button { padding: 5px 12px; background: var(--surface); color: var(--ink-strong); border: 1px solid #51535b; border-radius: 10px; }
+.live-keys button:hover { background: var(--surface-raised); }
+/* Match the footer's unboxed icon treatment. The hit area stays 44px high. */
+:is([data-live-start], [data-live-back]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--ink-strong);
+  background: transparent;
+}
+:is([data-live-start], [data-live-back]):is(:hover, :focus-visible) { background: #252830; }
+:is([data-live-start], [data-live-back]):active { background: #30343d; }
+[data-live-tools] button:focus-visible { outline: 2px solid #ffda52; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-live-wait] span { animation: live-progress 1s linear infinite; }
+  [data-live-tools] button { transition: background-color var(--motion-fast), color var(--motion-fast); }
+  [data-live-help] span { transition: transform var(--motion-fast); }
+  [data-live-state="running"] [data-live-stage], #route-help { animation: live-reveal var(--motion-fast) ease-out; }
+}
+@keyframes live-progress { to { transform: rotate(1turn); } }
+@keyframes live-reveal { from { opacity: .3; } }
+@media (forced-colors: active) { [data-live-tools] button { border: 1px solid ButtonText; } }

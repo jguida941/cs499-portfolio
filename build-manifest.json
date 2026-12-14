@@ -20,8 +20,8 @@
     },
     {
       "path": "assets/css/home.css",
-      "bytes": 15944,
-      "sha256": "98b437127390a94d8cee740e64e47c16e970f1c00bb5c1ec1298acd3a722ea74"
+      "bytes": 15973,
+      "sha256": "379967fa4ee13498059b12a9eb28d8b210d2e99443d62f30742bd92f5fd23310"
     },
     {
       "path": "assets/css/investigation.css",
@@ -30,8 +30,8 @@
     },
     {
       "path": "assets/css/live-app.css",
-      "bytes": 1425,
-      "sha256": "c4241e0a043b3992c38423247d600c1ad6fc9ed01efcbfaf57a48c8f18eafae2"
+      "bytes": 4715,
+      "sha256": "328494af90f222ccd1cdf4c3cd541138c8eee3542ce2b3eecfc67d403fa48360"
     },
     {
       "path": "assets/css/portfolio.css",
@@ -235,8 +235,8 @@
     },
     {
       "path": "assets/js/live-app.js",
-      "bytes": 2685,
-      "sha256": "f025682bc4bc05a876a241c844e6b77353a99fffd2a39dc08812805ef411a0ba"
+      "bytes": 4721,
+      "sha256": "38f05e31a5101aa836cf630506ca2548b679a9d09b4727a727513caea87bcfd7"
     },
     {
       "path": "assets/js/portfolio.js",
@@ -385,8 +385,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25270,
-      "sha256": "88c9589dcaac7f7b7ccdcb6d907866d14d237c816a6117b221d03842588b8e27"
+      "bytes": 29551,
+      "sha256": "f4ae36b82a003fc753b39c8dbc8b0bd9f2536374994f4c0a3f6b555905ef385a"
     },
     {
       "path": "pages/aboutme.html",
