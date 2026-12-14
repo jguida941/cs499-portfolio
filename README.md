@@ -17,8 +17,7 @@ Not every aspect of software behavior can be exhaustively tested. Semantic defec
 These challenges are a driving force behind my work at SemVerity Labs, where I am developing software and exploring new approaches to defect discovery, architectural evaluation, software correctness, and evidence-driven verification.
 I will continue updating this with selected projects, investigations, architectural decisions, and examples of how I go about and solve software engineering problems.
 
-This repository holds only the generated static site. Every link is relative, so
-the site also works when opened from a local copy. The pages are generated.The private repo generates the source
+This repository contains only the generated static website. The authoritative source, content, build tools, and publication process are maintained in the private `portfolio-private` repository.
 
 | Path | Contents |
 |---|---|
