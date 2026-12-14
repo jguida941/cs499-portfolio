@@ -14,9 +14,19 @@
       "sha256": "987ffdb076700ba9824c41214d6edfc1963350aaafe5867283c1718410cf7666"
     },
     {
+      "path": "assets/css/delivery-trace.css",
+      "bytes": 7191,
+      "sha256": "ec030fce76b08c1e767d644df1d94f6d01943b7a0653d1a5db5a1b54ba28bdf0"
+    },
+    {
       "path": "assets/css/home.css",
       "bytes": 15944,
       "sha256": "98b437127390a94d8cee740e64e47c16e970f1c00bb5c1ec1298acd3a722ea74"
+    },
+    {
+      "path": "assets/css/investigation.css",
+      "bytes": 223,
+      "sha256": "fd635a1f3a6bbc1829e4f7b72eaf43002c7fdfaacf64ac7c795fd46274347de7"
     },
     {
       "path": "assets/css/portfolio.css",
@@ -204,6 +214,11 @@
       "sha256": "fcfa347b0d8d1398b398c4a414e8315a3f6906f6720253ed180932df95857d52"
     },
     {
+      "path": "assets/js/delivery-trace.js",
+      "bytes": 1478,
+      "sha256": "17ace00559ad4baa5812f3bab6a827b664b6db86c09adc81dba9eb3b7ee1ce2e"
+    },
+    {
       "path": "assets/js/gallery-filter.js",
       "bytes": 543,
       "sha256": "a6fc47a51caad7e6c4be5a8e30829765eb3c30c1432fff78cde1ea0c6471c0ca"
@@ -370,13 +385,13 @@
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 69964,
-      "sha256": "596993b59e2d8dea147bb8de6f6ad87b3a518346f3e829c57305d1c844f63737"
+      "bytes": 71010,
+      "sha256": "f7cc2e024fec48db69376015283ee478c3d837b1ad4b3dab5602a92228f49237"
     },
     {
       "path": "pages/contact-service.html",
-      "bytes": 65635,
-      "sha256": "8f9c324571f3da423b8efa00a88f9dfd6b9b96025e4144d6f2aae3cd4df970e4"
+      "bytes": 65147,
+      "sha256": "050b1fb672c3c110cfc4fa7002f188e6aa7b32755d8e93c1a79bbf63b1e959e7"
     },
     {
       "path": "pages/contact.html",
@@ -405,8 +420,13 @@
     },
     {
       "path": "pages/projects.html",
-      "bytes": 30873,
-      "sha256": "37ef0de64decfd35c1617eba32ffaf44cbfa73eb6687c20fba6e44abaa4e503b"
+      "bytes": 31000,
+      "sha256": "1e4341e376eaa4036947fbb9f85976d5acef2f54fd7f091a6b919d99a380c6b6"
+    },
+    {
+      "path": "pages/voiceterm-delivery.html",
+      "bytes": 17006,
+      "sha256": "dbecc7d6fbbe61c8993699ae41bd5848b260c3c6130d950b97e34cb15494071f"
     }
   ]
 }

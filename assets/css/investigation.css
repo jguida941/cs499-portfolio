@@ -1,0 +1,3 @@
+/* Shared by every investigation page. The page shape itself reuses the case-study styles. */
+.investigation { font-size: 1rem; line-height: 1.52; }
+.investigation > .case-section > .section-kicker { margin-bottom: 10px; }
