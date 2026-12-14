@@ -355,8 +355,8 @@
     },
     {
       "path": "pages/mongodb-dashboard.html",
-      "bytes": 47167,
-      "sha256": "cee982f52d53c467447123e40814ecc474c53b3ea9b394b1d735d3684c4a9158"
+      "bytes": 46780,
+      "sha256": "1aa9b501ac5c6851791a8e02d82065236251d4b93342acae338e61b69f7a2935"
     },
     {
       "path": "pages/outcomes.html",
