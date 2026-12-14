@@ -25,11 +25,19 @@
     const filters = document.querySelector(".project-filter");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    const demos = filters.querySelector(".demo-filter");
+    const empty = document.querySelector(".empty-filter");
+
     function filterProjects(animate = false) {
         const selected = category.value;
+        const onlyDemos = demos.getAttribute("aria-pressed") === "true";
         let shown = 0;
+        let recorded = 0;
         cards.forEach((card) => {
-            const visible = selected === "all" || card.dataset.category === selected;
+            const inArea = window.GalleryFilter.matches(card.dataset.category, selected);
+            const hasDemo = Boolean(card.querySelector(".has-recording"));
+            if (inArea && hasDemo) recorded++;
+            const visible = inArea && (!onlyDemos || hasDemo);
             card.hidden = !visible;
             if (!visible) return;
             shown += 1;
@@ -39,22 +47,40 @@
                     { opacity: 1, transform: "translateY(0)" }], { duration: 150, easing: "ease-out" });
             }
         });
+        demos.querySelector("span").textContent = recorded;
+        empty.hidden = shown !== 0;
         const label = category.selectedOptions[0].textContent;
-        count.textContent = selected === "all" ? `${shown} projects`
-            : `${shown} of ${cards.length} projects · ${label}`;
+        count.textContent = shown === cards.length ? `${shown} projects`
+            : `${shown} of ${cards.length} projects · ${label}` + (onlyDemos ? " · Demos only" : "");
     }
 
-    if (category && count && filters) {
-        const requested = new URL(window.location.href).searchParams.get("focus");
-        if (Array.from(category.options).some((option) => option.value === requested)) category.value = requested;
-        filterProjects();
+    if (category && count && filters && window.GalleryFilter) {
+        const options = Array.from(category.options, option => option.value);
+        function restoreCategory() {
+            category.value = window.GalleryFilter.read(window.location.href, options);
+            demos.setAttribute("aria-pressed", String(new URL(location.href).searchParams.get("demos") === "1"));
+            filterProjects();
+        }
+        restoreCategory();
         filters.hidden = false;
-        category.addEventListener("change", () => {
+        if (location.protocol !== "file:") window.addEventListener("popstate", restoreCategory);
+        function updateFilters() {
             filterProjects(true);
-            const address = new URL(window.location.href);
-            if (category.value === "all") address.searchParams.delete("focus");
-            else address.searchParams.set("focus", category.value);
-            window.history.replaceState(null, "", address);
+            const address = window.GalleryFilter.write(window.location.href, category.value);
+            if (demos.getAttribute("aria-pressed") === "true") address.searchParams.set("demos", "1");
+            else address.searchParams.delete("demos");
+            if (location.protocol !== "file:") window.history.replaceState(null, "", address);
+        }
+        category.addEventListener("change", updateFilters);
+        demos.addEventListener("click", () => {
+            demos.setAttribute("aria-pressed", String(demos.getAttribute("aria-pressed") !== "true"));
+            updateFilters();
+        });
+        empty.querySelector("button").addEventListener("click", () => {
+            category.value = "all";
+            demos.setAttribute("aria-pressed", "false");
+            updateFilters();
+            category.focus();
         });
     }
 
@@ -68,8 +94,13 @@
             event.preventDefault();
             openModal(key, 0, opener);
         });
-        const image = opener.querySelector("img");
+        const preview = opener.closest(".project-preview");
+        const image = preview.querySelector("img");
         const unavailable = () => {
+            if (preview !== opener) {
+                image.alt = "Screenshot unavailable. Open the viewer to retry.";
+                return;
+            }
             opener.classList.add("is-unavailable");
             opener.querySelector(".preview-note").textContent = "Screenshot unavailable. Open the viewer to retry.";
         };
@@ -169,10 +200,13 @@
     function closeModal() {
         if (modal.overlay.open) {
             modal.overlay.close();
+            // Restore focus now. A queued close event must not steal a later keystroke.
+            finishClose();
         }
     }
 
     function finishClose() {
+        if (!currentProject || modal.overlay.open) return;
         document.body.style.overflow = previousBodyOverflow;
         currentProject = null;
 

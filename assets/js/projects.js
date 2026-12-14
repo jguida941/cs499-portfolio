@@ -249,36 +249,72 @@ window.PROJECT_DATA = {
       "repo_url": "https://github.com/jguida941/pycaesar",
       "title": "Caesar Cipher Learning Pack",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "Explore this project in its public repository."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-pycaesar-frame",
+            "url": "../assets/images/more-work/pycaesar-frame.png",
+            "type": "image",
+            "alt": "PyCaesar shows the shift between the original and substituted alphabet.",
+            "caption": "Frame from the project recording. PyCaesar shows the shift between the original and substituted alphabet.",
+            "width": 1152,
+            "height": 896
+          }
+        ]
       }
     },
     "jguida941/csv-map-parser": {
       "repo_url": "https://github.com/jguida941/csv-map-parser",
       "title": "Hash Table Bid System",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "Explore this project in its public repository."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-csv-map-parser-frame",
+            "url": "../assets/images/more-work/csv-map-parser-frame.png",
+            "type": "image",
+            "alt": "Terminal lookup showing bid 98223 in the CSV bid manager.",
+            "caption": "Frame from the project recording. Terminal lookup showing bid 98223 in the CSV bid manager.",
+            "width": 1040,
+            "height": 990
+          }
+        ]
       }
     },
     "jguida941/vector-sort": {
       "repo_url": "https://github.com/jguida941/vector-sort",
       "title": "Vector Sort",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "Explore this project in its public repository."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-vector-sort-frame",
+            "url": "../assets/images/more-work/vector-sort-frame.png",
+            "type": "image",
+            "alt": "Selection sort timing from a recorded run of the vector dashboard.",
+            "caption": "Frame from the project recording. Selection sort timing from a recorded run of the vector dashboard.",
+            "width": 1152,
+            "height": 966
+          }
+        ]
       }
     },
     "jguida941/linked-list": {
       "repo_url": "https://github.com/jguida941/linked-list",
       "title": "Linked List Bid Manager",
       "media": {
-        "status": "not-curated",
-        "items": [],
-        "message": "Explore this project in its public repository."
+        "status": "available",
+        "items": [
+          {
+            "id": "project-linked-list-frame",
+            "url": "../assets/images/more-work/linked-list-frame.png",
+            "type": "image",
+            "alt": "The bid menu reappears below the sample title, fund and amount.",
+            "caption": "Frame from the project recording. The bid manager confirms a new test bid with ID 1234.",
+            "width": 970,
+            "height": 876
+          }
+        ]
       }
     }
   }

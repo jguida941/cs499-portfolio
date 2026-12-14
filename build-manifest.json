@@ -15,13 +15,18 @@
     },
     {
       "path": "assets/css/home.css",
-      "bytes": 16158,
-      "sha256": "2622af065e9c5f72b6b151a7a55e67c324861ed6664efcaca2143ea033db1890"
+      "bytes": 16326,
+      "sha256": "159a84ad201258cb4b96494d6a026cfb5397875808dbec89cf84eb735451fbc7"
     },
     {
       "path": "assets/css/portfolio.css",
       "bytes": 38516,
       "sha256": "bece77ac822b5fe35a9ceca3a7fcea95c18bdec506f0c5fd9846f97a7c13c7bf"
+    },
+    {
+      "path": "assets/css/previews.css",
+      "bytes": 5854,
+      "sha256": "9614473f111d12a3a944dbdc725a1eabb87d37672c681975cc3610f14b2c6632"
     },
     {
       "path": "assets/css/styles.css",
@@ -104,6 +109,11 @@
       "sha256": "ea7a0ce7a296d38d5ac6aca0e0ac42a7522f1679ebfc5f7e5e2e689ee3efaa65"
     },
     {
+      "path": "assets/images/more-work/csv-map-parser-frame.png",
+      "bytes": 187042,
+      "sha256": "aad98e434fe9eff258bf2f3254e4d8b4c776fe3d6d3779cdca3d73c7a09e12a6"
+    },
+    {
       "path": "assets/images/more-work/dijkstra-dashboard-1.png",
       "bytes": 81993,
       "sha256": "3679e5e896c377e80e6bd2b704bd71d492998124bbc89a758f115ad48762682c"
@@ -112,6 +122,11 @@
       "path": "assets/images/more-work/dijkstra-dashboard-2.png",
       "bytes": 152283,
       "sha256": "2232fecd4ef55716dcf7da3bb45834cdf9f8fe052b896e146d0198b2d316f773"
+    },
+    {
+      "path": "assets/images/more-work/linked-list-frame.png",
+      "bytes": 148140,
+      "sha256": "dba93bb8b6e4a17b63c69010767586070fa177bfd2f1f501ec38e1c1d201b2b7"
     },
     {
       "path": "assets/images/more-work/memlite-1.png",
@@ -134,6 +149,11 @@
       "sha256": "cf26a3d9211091b61dc162a2cf75dbc238700992141635f8a95c95896488d82d"
     },
     {
+      "path": "assets/images/more-work/pycaesar-frame.png",
+      "bytes": 1389600,
+      "sha256": "94b44fc1e95d589523884855113f2bbc2d884a760254839f81315397451c0d8c"
+    },
+    {
       "path": "assets/images/more-work/pysort-visualizer-1.png",
       "bytes": 62256,
       "sha256": "7f9c40b3cd519422865bd72c794b26f7dc2ecfb8f751ad1333aac7ccdcc13de6"
@@ -142,6 +162,11 @@
       "path": "assets/images/more-work/pysort-visualizer-2.png",
       "bytes": 116557,
       "sha256": "071795a1bc7f224bbc62fd5147d40e9ac7c1916a18364f6ce06145caa8589590"
+    },
+    {
+      "path": "assets/images/more-work/vector-sort-frame.png",
+      "bytes": 231391,
+      "sha256": "6733da06e28102f92e0a926a680ae4d97247aa0b218e2164d283a4212663c36b"
     },
     {
       "path": "assets/images/more-work/voiceterm-1.png",
@@ -165,8 +190,8 @@
     },
     {
       "path": "assets/js/app.js",
-      "bytes": 12990,
-      "sha256": "4105823b301a89a437e732616706a2fdf0a25c1f32fcc2dc51f729ef7b1cd605"
+      "bytes": 14755,
+      "sha256": "35de120f9dfc4b9f16b9d44f77d23af50ced315bfc6ff496e372903053aeb5e6"
     },
     {
       "path": "assets/js/assurance.js",
@@ -179,6 +204,11 @@
       "sha256": "fcfa347b0d8d1398b398c4a414e8315a3f6906f6720253ed180932df95857d52"
     },
     {
+      "path": "assets/js/gallery-filter.js",
+      "bytes": 543,
+      "sha256": "a6fc47a51caad7e6c4be5a8e30829765eb3c30c1432fff78cde1ea0c6471c0ca"
+    },
+    {
       "path": "assets/js/home.js",
       "bytes": 6119,
       "sha256": "2deb419d89dee3cab03da76485c1df9c3429bd0ba6b0a8c125efa510b3360846"
@@ -189,14 +219,59 @@
       "sha256": "b0af0084d711139a3b2ae042ccd9e68d482907af8ce4aedd536c08e6c118b9ae"
     },
     {
+      "path": "assets/js/project-previews.js",
+      "bytes": 7606,
+      "sha256": "8c84f2b5371a4c15ef0af774db3fcec5dc23a38693c76279faff4b424fd849e2"
+    },
+    {
       "path": "assets/js/projects.js",
-      "bytes": 10720,
-      "sha256": "fc8e071b3ae3c9df121a0aa1427b94d20877046c2b88254e791909a04591c93b"
+      "bytes": 12207,
+      "sha256": "c1166be8c73cf62455ca5cee23e83189ffa520240ac91934146bd190bc9fce08"
     },
     {
       "path": "assets/js/workbench.js",
       "bytes": 11879,
       "sha256": "db8ce0f16d3aaf24353fbcd762925919b5562cb8f9eb822d2a40aa49830f29f3"
+    },
+    {
+      "path": "assets/previews/csv-map-parser.webm",
+      "bytes": 341013,
+      "sha256": "c76cf0028a5cf395d79f6b3ffd5043eb31fff4929c8f01b6fc01cf8f868489f6"
+    },
+    {
+      "path": "assets/previews/dijkstra-dashboard.webm",
+      "bytes": 440862,
+      "sha256": "4dfac8324695ccf55b7de76128262ec0fc7de0b864a4a78e405beb58df5b07e4"
+    },
+    {
+      "path": "assets/previews/linked-list.webm",
+      "bytes": 214511,
+      "sha256": "dadf4f7de55745d89c030f7fa82010b7d4ec0a7d03071320703665e995b9d295"
+    },
+    {
+      "path": "assets/previews/nodepad.webm",
+      "bytes": 645858,
+      "sha256": "a3020f606bdb94f22dce516d98e698e702f5f86ca6665094b11d051ba0dcddaa"
+    },
+    {
+      "path": "assets/previews/pycaesar.webm",
+      "bytes": 647061,
+      "sha256": "038cf847df3b513f424c097c2d43cc4ea2a5db2e757de838a0f0d84138c462ef"
+    },
+    {
+      "path": "assets/previews/pysort-visualizer.webm",
+      "bytes": 394707,
+      "sha256": "4e67217d35dc77656d7b0d39d49310c8d7ae28595d27a02e72dafa73c3374498"
+    },
+    {
+      "path": "assets/previews/vector-sort.webm",
+      "bytes": 230521,
+      "sha256": "9da3dd14f32e57675c5278456d262def85b71bb6794ea20a3382af8f92cf11dd"
+    },
+    {
+      "path": "assets/previews/voiceterm.webm",
+      "bytes": 230001,
+      "sha256": "0371b155ee1e7ed91e49eefe6a4947834a5ba7ddeb259e5efb40379a1eef0055"
     },
     {
       "path": "downloads/documents/code-review-journal.docx",
@@ -246,7 +321,7 @@
     {
       "path": "index.html",
       "bytes": 21866,
-      "sha256": "cef3752add2a4b9c6df1fcac172b66ccff3353420ef9c2297d35574a25f68b37"
+      "sha256": "9ca14eb117111fab29b1d10eb48aeed40f27690392bb3a781a8f610ad5e8a482"
     },
     {
       "path": "pages/aboutme.html",
@@ -290,8 +365,8 @@
     },
     {
       "path": "pages/projects.html",
-      "bytes": 21794,
-      "sha256": "5ff205d6956d9808f75b6fa570096b0e8d7818e6980792455da4bb3fd48249bc"
+      "bytes": 28212,
+      "sha256": "ec3c16612215b85b8a4d6ae71c8490f7e86deeaf8bcdc44ec14d12a13f4c96c6"
     }
   ]
 }
