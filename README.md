@@ -6,12 +6,17 @@ This repo brings together previous academic projects, independently developed so
 
 Includes code reviews, architectural analysis, interactive demonstrations, and testing to showcase how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs.
 
-The portfolio reflects my broader approach to software engineering. Understanding systems at their source, investigating how failures affect other components, and developing solutions that improve correctness, reliability, performance, and maintainability.
+This reflects my broader approach to software engineering: understanding systems at their source, investigating how failures propagate across components, and developing solutions that improve correctness, reliability, performance, and maintainability.
 
-I will continue updating this portfolio with selected engineering projects, technical investigations, architectural decisions, and examples of how I approach and solve software engineering problems.
-This repository holds the generated static site. Every link is relative, so
-the site also works when opened from a local copy. The pages are generated;
-changes made here are replaced by the next publication.
+In an era of AI-assisted development, I believe this approach is more important than ever. The ability to generate code does not replace the need to understand its behavior, evaluate the architectural decisions behind it, and verify that the resulting software is reliable.
+
+Not every aspect of software behavior can be exhaustively tested. Semantic defects can remain undetected even when code compiles, tests pass, and CI reports success. A passing test does not necessarily mean the software behaves as intended or that the test itself adequately verifies the intended behavior.
+
+These challenges are a driving force behind my work at SemVerity Labs, where I am developing software and exploring new approaches to defect discovery, architectural evaluation, software correctness, and evidence-driven verification.
+I will continue updating this with selected projects, investigations, architectural decisions, and examples of how I go about and solve software engineering problems.
+
+This repository holds only the generated static site. Every link is relative, so
+the site also works when opened from a local copy. The pages are generated.The private repo generates the source
 
 | Path | Contents |
 |---|---|
