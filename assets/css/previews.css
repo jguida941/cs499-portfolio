@@ -1,72 +1,328 @@
 /* Gallery enhancements only. The other nine course routes keep their original styles. */
-.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-.gallery-toolbar { flex-wrap: wrap; align-items: center; }
-.project-filter { flex: 0 1 425px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.gallery-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.project-filter {
+  flex: 0 1 425px;
+}
 .project-preview:hover .preview-note .clip-action,
-.project-preview:hover .preview-note .clip-action span { text-decoration: none; }
-.preview-help { margin: 0 0 16px; color: var(--ink-dim); font-size: .9375rem; }
-.project-browser:has(.empty-filter:not([hidden])) .preview-help { display: none; }
-.project-filter { display: flex; gap: 12px; min-width: 0; flex-wrap: wrap; }
-.demo-filter { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--control); padding: 8px 14px; color: var(--ink); background: transparent; border: 1px solid var(--hairline); border-radius: 8px; font-size: .9375rem; }
-.demo-filter span { font-variant-numeric: tabular-nums; color: var(--ink-dim); }
-.demo-filter::before, .clip-toggle::before { content: ""; width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid currentColor; border-right: 0; }
-.demo-filter[aria-pressed="true"], .demo-filter:hover { color: var(--accent); border-color: currentColor; }
-.demo-filter[aria-pressed="true"] { background: var(--surface); }
-.filter-control { position: relative; flex: 1 1 204px; min-width: 0; }
-.empty-filter { padding: 36px 0; text-align: center; }
-.filter-control select { appearance: none; width: 100%; min-height: var(--control); padding: 10px 44px 10px 14px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); color: var(--ink-strong); font: inherit; font-size: .9375rem; cursor: pointer; }
-.filter-control span { pointer-events: none; position: absolute; top: 17px; right: 17px; width: 9px; height: 9px; border-right: 2px solid var(--ink-dim); border-bottom: 2px solid var(--ink-dim); transform: rotate(45deg); }
-.filter-control select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.preview-screen { min-height: 0; display: block; position: relative; color: var(--ink-strong); }
-.preview-screen img, .preview-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.preview-screen .hover-preview, .preview-screen video { opacity: 0; background: var(--backdrop); pointer-events: none; }
-.is-playing .preview-screen video, .is-playing .preview-screen .hover-preview { opacity: 1; }
-@keyframes clip-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.is-playing .preview-screen:has(.hover-preview)::after { animation: clip-progress var(--clip-duration) linear forwards; }
-.is-playing .preview-screen::after { content: ""; position: absolute; bottom: -4px; height: 2px; inset-inline: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--played, 0)); }
-.expand-clip { position: absolute; right: 6px; top: 6px; width: 32px; text-align: center; line-height: 32px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; font-size: 1.25rem; opacity: 0; }
-.preview-screen:is(:hover,:focus-visible) .expand-clip { opacity: 1; }
-.preview-note { display: flex; justify-content: space-between; gap: 6px; align-items: center; padding: 5px 0; font-size: .9375rem; line-height: 1.35; }
-.preview-note > a, .preview-note > span:not(.clip-action) { color: var(--ink-strong); min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
-.preview-note a:hover, a.project-preview:hover .preview-note span { text-decoration: underline; text-underline-offset: .2em; }
-.clip-action, .clip-toggle { display: inline-flex; align-items: center; gap: 9px; }
-.clip-time { color: var(--ink-dim); font-variant-numeric: tabular-nums; font-size: .875rem; }
-.clip-toggle { min-height: 44px; color: var(--accent); border: 0; font-weight: 500; background: none; padding: 0 2px; }
-.clip-toggle:hover { color: var(--ink-strong); }
-.has-player .clip-toggle::before { width: 10px; height: 10px; background: currentColor; border: 0; border-radius: 2px; }
-.project-preview:focus-visible { outline-offset: -4px; border-radius: var(--radius-panel); }
-.clip-dialog { color: var(--ink); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-panel); width: min(1160px, 96vw); padding: clamp(12px, 2vw, 24px); }
-.clip-dialog::backdrop { background: rgb(0 0 0 / .82); }
-body:has(.clip-dialog[open]) { overflow: hidden; }
-.clip-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.clip-dialog h2 { font-size: 1.25rem; }
-.clip-dialog p { margin: 8px 0 16px; }
-.clip-dialog video { width: 100%; max-height: 68dvh; display: block; background: var(--backdrop); }
+.project-preview:hover .preview-note .clip-action span {
+  text-decoration: none;
+}
+.preview-help {
+  margin: 0 0 16px;
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+}
+.project-browser:has(.empty-filter:not([hidden])) .preview-help {
+  display: none;
+}
+.project-filter {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.demo-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 8px 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+.demo-filter span {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+.demo-filter::before,
+.clip-toggle::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 10px solid currentColor;
+  border-right: 0;
+}
+.demo-filter[aria-pressed="true"],
+.demo-filter:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.demo-filter[aria-pressed="true"] {
+  background: var(--surface);
+}
+.filter-control {
+  position: relative;
+  flex: 1 1 204px;
+  min-width: 0;
+}
+.empty-filter {
+  padding: 36px 0;
+  text-align: center;
+}
+.filter-control select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--control);
+  padding: 10px 44px 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.filter-control span {
+  pointer-events: none;
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ink-dim);
+  border-bottom: 2px solid var(--ink-dim);
+  transform: rotate(45deg);
+}
+.filter-control select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.preview-screen {
+  min-height: 0;
+  display: block;
+  position: relative;
+  color: var(--ink-strong);
+}
+.preview-screen img,
+.preview-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.preview-screen .hover-preview,
+.preview-screen video {
+  opacity: 0;
+  background: var(--backdrop);
+  pointer-events: none;
+}
+.is-playing .preview-screen video,
+.is-playing .preview-screen .hover-preview {
+  opacity: 1;
+}
+@keyframes clip-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.is-playing .preview-screen:has(.hover-preview)::after {
+  animation: clip-progress var(--clip-duration) linear forwards;
+}
+.is-playing .preview-screen::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  height: 2px;
+  inset-inline: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--played, 0));
+}
+.expand-clip {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 32px;
+  text-align: center;
+  line-height: 32px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 1.25rem;
+  opacity: 0;
+}
+.preview-screen:is(:hover, :focus-visible) .expand-clip {
+  opacity: 1;
+}
+.preview-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.preview-note > a,
+.preview-note > span:not(.clip-action) {
+  color: var(--ink-strong);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.preview-note a:hover,
+a.project-preview:hover .preview-note span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.clip-action,
+.clip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.clip-time {
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+.clip-toggle {
+  min-height: 44px;
+  color: var(--accent);
+  border: 0;
+  font-weight: 500;
+  background: none;
+  padding: 0 2px;
+}
+.clip-toggle:hover {
+  color: var(--ink-strong);
+}
+.has-player .clip-toggle::before {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  border: 0;
+  border-radius: 2px;
+}
+.project-preview:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-panel);
+}
+.clip-dialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  width: min(1160px, 96vw);
+  padding: clamp(12px, 2vw, 24px);
+}
+.clip-dialog::backdrop {
+  background: rgb(0 0 0 / 0.82);
+}
+body:has(.clip-dialog[open]) {
+  overflow: hidden;
+}
+.clip-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.clip-dialog h2 {
+  font-size: 1.25rem;
+}
+.clip-dialog p {
+  margin: 8px 0 16px;
+}
+.clip-dialog video {
+  width: 100%;
+  max-height: 68dvh;
+  display: block;
+  background: var(--backdrop);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .preview-screen video, .hover-preview, .expand-clip { transition: opacity 160ms ease-out; }
-  .is-playing .preview-screen::after { transition: transform 240ms linear; }
+  .preview-screen video,
+  .hover-preview,
+  .expand-clip {
+    transition: opacity 160ms ease-out;
+  }
+  .is-playing .preview-screen::after {
+    transition: transform 240ms linear;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-playing .preview-screen::after { display: none; }
+  .is-playing .preview-screen::after {
+    display: none;
+  }
 }
 @media (min-width: 701px) and (max-width: 860px) {
-  .gallery-toolbar { flex-wrap: wrap; }
-  .project-filter { flex: 1 0 100%; }
+  .gallery-toolbar {
+    flex-wrap: wrap;
+  }
+  .project-filter {
+    flex: 1 0 100%;
+  }
 }
 @media (max-width: 900px) {
-  .project-card--lead { display: flex; grid-column: auto; }
-  .project-card--lead .project-preview { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--hairline); border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
-  .project-card--lead h2 { font-size: 1.75rem; }
+  .project-card--lead {
+    display: flex;
+    grid-column: auto;
+  }
+  .project-card--lead .project-preview {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  }
+  .project-card--lead h2 {
+    font-size: 1.75rem;
+  }
 }
 @media (max-width: 700px) {
-  .project-grid { grid-template-columns: minmax(0, 1fr); }
-  .gallery-toolbar { min-height: auto; flex-direction: column; align-items: stretch; gap: 16px; }
-  .project-filter { gap: 8px; }
-  .demo-filter { flex: 1 0 auto; }
-  .preview-note { font-size: .875rem; }
-  .clip-action, .clip-toggle { gap: 6px; }
-  .project-dialog { padding: 16px; }
-  .gallery-dialog-header { align-items: start; }
-  .project-preview { padding: 12px 12px 0; }
-  .gallery-dialog-controls .button { padding: 9px 12px; }
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery-toolbar {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .project-filter {
+    gap: 8px;
+  }
+  .demo-filter {
+    flex: 1 0 auto;
+  }
+  .preview-note {
+    font-size: 0.875rem;
+  }
+  .clip-action,
+  .clip-toggle {
+    gap: 6px;
+  }
+  .project-dialog {
+    padding: 16px;
+  }
+  .gallery-dialog-header {
+    align-items: start;
+  }
+  .project-preview {
+    padding: 12px 12px 0;
+  }
+  .gallery-dialog-controls .button {
+    padding: 9px 12px;
+  }
 }

@@ -1,78 +1,2024 @@
 <!doctype html>
 <html lang="en" data-theme="apple-dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore Contact Service source, compare revisions, and try a rejected update. Includes the CS 499 review and enhancement plan."><meta name="color-scheme" content="dark">
-<title>Code review | Justin Guida</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=27a5aab0b786"><link rel="stylesheet" href="../assets/css/portfolio.css?v=202b7b8f51b9">
-<script src="../assets/js/portfolio.js?v=b0af0084d711" defer></script><link rel="stylesheet" href="../assets/css/workbench.css?v=a222f20cc914"><script src="../assets/js/contact-model.js?v=fcfa347b0d8d" defer></script><script src="../assets/js/workbench.js?v=db8ce0f16d3a" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
-<header class="topbar"><a class="wordmark" href="../index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="../index.html">Portfolio</a><a href="code-review.html" aria-current="page">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><header class="wb-intro"><div><h1>Engineering workbench</h1><p>I changed a test to catch a mistake its original inputs could hide.</p></div>
-<a href="#milestone">Code review video <svg aria-hidden="true" class="wb-icon wb-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></header>
-<div id="workbench"><div class="wb" role="region" aria-label="Contact Service workbench">
-<div class="wb-toolbar"><strong><svg aria-hidden="true" class="wb-icon wb-package" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.5 7.5v10L12 23l9.5-5.5v-10L12 2ZM3 7.5l9 5 9-5M12 13v9M7.5 5l9 5"/></svg>Contact Service</strong><span class="wb-language">Java</span>
-<a href="contact-service.html">Case study <svg aria-hidden="true" class="wb-icon wb-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<button type="button" data-expand hidden aria-label="Expand workbench" title="Expand workbench"><svg aria-hidden="true" class="wb-icon wb-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><svg aria-hidden="true" class="wb-icon wb-restore" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button></div>
-<div class="wb-body"><nav class="wb-sidebar" aria-label="Workbench views" hidden>
-<p>Review</p><a href="#lab" data-view><svg aria-hidden="true" class="wb-icon wb-lab" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg><span>Assurance lab</span></a><a href="#compare" data-view><svg aria-hidden="true" class="wb-icon wb-compare" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4m6-18h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M12 2v20M6 9h3m6 5h3m-1.5-1.5v3"/></svg><span>Compare revisions</span></a><a href="#java-evidence" data-view><svg aria-hidden="true" class="wb-icon wb-evidence" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 14l3 3 5-6"/></svg><span>Java evidence</span></a>
-<p>Source files</p><a href="#contact" data-view><svg aria-hidden="true" class="wb-icon wb-file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2"/></svg><span>Contact.java</span></a><a href="#service" data-view><svg aria-hidden="true" class="wb-icon wb-file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2"/></svg><span>ContactService.java</span></a><a href="#tests" data-view><svg aria-hidden="true" class="wb-icon wb-file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2"/></svg><span>ContactTest.java</span></a>
-<a href="../downloads/source/contact-service-source.zip" download><svg aria-hidden="true" class="wb-icon wb-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Source ZIP</a></nav>
-<div class="wb-main"><p class="wb-fallback">The interactive views need JavaScript. Read the recorded results here or <a href="contact-service.html#source">open the case source</a>.</p>
-<article id="lab" hidden aria-labelledby="lab-title">
-<div class="wb-heading"><h2 id="lab-title">Can a passing test hide a bug?</h2><span><svg aria-hidden="true" class="wb-icon wb-brackets" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> JavaScript model</span></div>
-<p id="wb-rule">A blank address should cancel the entire edit. Even the first name should stay the same.</p>
-<form class="wb-controls" autocomplete="off"><label for="trial-name">Proposed first name</label>
-<div class="wb-fields"><input id="trial-name" type="text" spellcheck="false" dir="auto" aria-describedby="wb-rule">
-<button class="button primary" type="submit"><svg aria-hidden="true" class="wb-icon wb-run" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>Run comparison</button>
-<button type="button" class="wb-quiet" data-try></button>
-<button type="reset" class="wb-quiet"><svg aria-hidden="true" class="wb-icon wb-reset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.25 8.25 0 1 1 1.7 7M4 4v6h6"/></svg> Reset</button></div></form>
-<div class="wb-flow" role="group" aria-label="Stored first name after rejection">
-<div class="wb-start"><svg aria-hidden="true" class="wb-icon wb-person" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg><div><span>Stored name</span><strong>Alex</strong></div></div>
-<svg class="wb-wires" viewBox="0 0 180 200" preserveAspectRatio="none" aria-hidden="true">
-<path d="M34 100C90 100 74 45 132 45H180"/><path d="M34 100C90 100 74 155 132 155H180"/>
-<path d="M0 100H34"/><circle cx="34" cy="100" r="5"/><circle cx="171" cy="45" r="4"/><circle cx="171" cy="155" r="4"/></svg>
-<div class="wb-outputs"><div class="wb-result" data-result="correct">
-<div><span>Submitted logic</span><strong><bdi data-name></bdi></strong></div>
-<span class="wb-verdict"><svg aria-hidden="true" class="wb-icon wb-pass" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><svg aria-hidden="true" class="wb-icon wb-fail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6"/></svg><span data-verdict></span></span></div><div class="wb-result" data-result="incorrect">
-<div><span>Faulty example</span><strong><bdi data-name></bdi></strong></div>
-<span class="wb-verdict"><svg aria-hidden="true" class="wb-icon wb-pass" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><svg aria-hidden="true" class="wb-icon wb-fail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6"/></svg><span data-verdict></span></span></div></div></div>
-<p class="wb-lesson" role="status" aria-atomic="true"></p>
-<div class="wb-links"><a href="#contact" data-view>Inspect update() <svg aria-hidden="true" class="wb-icon wb-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<a href="#java-evidence" data-view>Check Java evidence <svg aria-hidden="true" class="wb-icon wb-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-</article>
-<article id="compare" hidden aria-labelledby="diff-title"><div class="wb-heading"><h2 id="diff-title">Compare revisions</h2>
-<select aria-label="File to compare"><option value="contact">Contact.java</option><option value="service">ContactService.java</option><option value="tests">ContactTest.java</option></select></div>
-<p class="wb-note"></p><div class="wb-diff" tabindex="0" role="region" aria-label="Original and enhanced lines"></div>
-<div class="wb-diff-footer"><div class="wb-pager"><button type="button" data-step="-1">Previous</button><span role="status"></span><button type="button" data-step="1">Next</button></div>
-<a class="wb-open" data-view href="#service">Open source</a></div></article>
-<article class="wb-evidence" id="java-evidence" aria-labelledby="java-title">
-<p class="wb-kicker">Recorded Java execution</p><h2 id="java-title">Which inputs caught the mistake?</h2>
-<p>A Java driver ran the submitted update and a deliberately faulty version with the inputs from two tests. Each check required the expected rejection and an unchanged record.</p>
-<table><thead><tr><th scope="col">Test inputs</th><th scope="col">Submitted update</th><th scope="col">Faulty example</th></tr></thead>
-<tbody><tr><th scope="row">Earlier test inputs</th><td data-checks="pass">4 of 4 passed</td><td data-checks="pass">4 of 4 passed</td></tr><tr><th scope="row">Strengthened test inputs</th><td data-checks="pass">3 of 3 passed</td><td data-checks="miss">0 of 3 passed</td></tr></tbody></table>
-<p><strong>The submitted update already met the rule. The stronger test exposed the faulty version by changing valid fields before the invalid one.</strong></p><p>These results cover the recorded inputs only. Editing a name in the lab runs a separate JavaScript model and leaves this record unchanged.</p>
-<div class="wb-links"><a href="#tests" data-view hidden>Inspect the test</a>
-<a href="contact-service.html#contact-technical-evidence">Full Java record <svg aria-hidden="true" class="wb-icon wb-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
-<article class="wb-source" hidden aria-labelledby="file-title"><span id="contact"></span><span id="service"></span><span id="tests"></span>
-<div class="wb-heading"><h2 id="file-title">Source</h2><select aria-label="Source revision"></select></div>
-<p class="wb-path"></p><p class="wb-note"></p>
-<div class="wb-code" tabindex="0" role="region" aria-label="Java source"></div>
-<div class="wb-links"><button type="button" data-jump>Jump to annotation</button><a href="#compare" data-view>Compare revisions <svg aria-hidden="true" class="wb-icon wb-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
-</div></div></div></div>
-<dialog class="wb-dialog" aria-label="Expanded engineering workbench"></dialog>
-<script type="application/json" id="wb-data">{"files":[{"id":"contact","path":"src/main/java/contactapp/Contact.java","symbol":"update","original":[102,110],"enhanced":[120,128],"note":"Both revisions check every field before writing the first one. If the address fails, execution never reaches the assignments. The faulty example in the lab was made for comparison.","source":{"original":"package contactapp;\n\n/**\n * Contact domain object.\n *\n * Enforces all field constraints from the requirements:\n * - contactId: non-null, length 1-10, not updatable\n * - firstName/lastName: non-null, length 1-10\n * - phone: non-null, exactly 10 numeric digits\n * - address: non-null, length 1-30\n *\n * All violations result in {@link IllegalArgumentException} being thrown\n * by the underlying {@link Validation} helper.\n */\npublic class Contact {\n    private static final int MIN_LENGTH = 1;\n    private static final int ID_MAX_LENGTH = 10;\n    private static final int NAME_MAX_LENGTH = 10;\n    private static final int ADDRESS_MAX_LENGTH = 30;\n    private static final int PHONE_LENGTH = 10;\n\n    private final String contactId;\n    private String firstName;\n    private String lastName;\n    private String phone;\n    private String address;\n\n    /**\n     * Creates a new Contact with the given values.\n     *\n     * @throws IllegalArgumentException if any field violates the Contact constraints\n     */\n    public Contact(\n            final String contactId,\n            final String firstName,\n            final String lastName,\n            final String phone,\n            final String address) {\n\n        // Use Validation utility for constructor field checks\n        Validation.validateLength(contactId, \"contactId\", MIN_LENGTH, ID_MAX_LENGTH);\n        this.contactId = contactId.trim(); // normalize ID by trimming whitespace\n\n        // Reuse setter validation for the mutable fields\n        setFirstName(firstName);\n        setLastName(lastName);\n        setPhone(phone);\n        setAddress(address);\n    }\n\n    // Getters\n    public String getContactId() {\n        return contactId;\n    }\n\n    public String getFirstName() {\n        return firstName;\n    }\n\n    public String getLastName() {\n        return lastName;\n    }\n\n    public String getPhone() {\n        return phone;\n    }\n\n    public String getAddress() {\n        return address;\n    }\n\n    // Setters\n    public void setFirstName(final String firstName) {\n        this.firstName = validateAndTrimText(firstName, \"firstName\", NAME_MAX_LENGTH);\n    }\n\n    public void setLastName(final String lastName) {\n        this.lastName = validateAndTrimText(lastName, \"lastName\", NAME_MAX_LENGTH);\n    }\n\n    public void setPhone(final String phone) {\n        this.phone = validatePhoneNumber(phone);\n    }\n\n    public void setAddress(final String address) {\n        this.address = validateAndTrimText(address, \"address\", ADDRESS_MAX_LENGTH);\n    }\n\n    /**\n     * Updates all mutable fields after validating every new value first.\n     * If any value fails validation, nothing is changed, so callers never\n     * see a partially updated contact. (Atomic update behavior.)\n     *\n     * @throws IllegalArgumentException if any new value violates the Contact constraints\n     */\n    public void update(\n            final String newFirstName,\n            final String newLastName,\n            final String newPhone,\n            final String newAddress) {\n        // Validate all incoming values before mutating state so the update is all-or-nothing\n        final String validatedFirst = validateAndTrimText(newFirstName, \"firstName\", NAME_MAX_LENGTH);\n        final String validatedLast = validateAndTrimText(newLastName, \"lastName\", NAME_MAX_LENGTH);\n        final String validatedPhone = validatePhoneNumber(newPhone);\n        final String validatedAddress = validateAndTrimText(newAddress, \"address\", ADDRESS_MAX_LENGTH);\n\n        this.firstName = validatedFirst;\n        this.lastName = validatedLast;\n        this.phone = validatedPhone;\n        this.address = validatedAddress;\n    }\n\n    /**\n     * Validates min/max length for a text field and returns the trimmed value.\n     */\n    private static String validateAndTrimText(\n            final String value,\n            final String label,\n            final int maxLength) {\n        Validation.validateLength(value, label, MIN_LENGTH, maxLength);\n        return value.trim();\n    }\n\n    /**\n     * Validates a phone entry (digits only, required length) and returns it unchanged.\n     */\n    private static String validatePhoneNumber(final String phone) {\n        Validation.validateNumeric10(phone, \"phone\", PHONE_LENGTH);\n        return phone;\n    }\n}\n","enhanced":"package contactapp;\n\n/**\n * Contact domain object.\n *\n * Enforces all field constraints from the requirements:\n * - contactId: non-null, length 1-10, not updatable\n * - firstName/lastName: non-null, length 1-10\n * - phone: non-null, exactly 10 numeric digits\n * - address: non-null, length 1-30\n *\n * All violations result in {@link IllegalArgumentException} being thrown\n * by the underlying {@link Validation} helper.\n */\npublic class Contact {\n    private static final int MIN_LENGTH = 1;\n    private static final int ID_MAX_LENGTH = 10;\n    private static final int NAME_MAX_LENGTH = 10;\n    private static final int ADDRESS_MAX_LENGTH = 30;\n    private static final int PHONE_LENGTH = 10;\n\n    private final String contactId;\n    private String firstName;\n    private String lastName;\n    private String phone;\n    private String address;\n\n    /**\n     * Creates a new Contact with the given values.\n     *\n     * @throws IllegalArgumentException if any field violates the Contact constraints\n     */\n    public Contact(\n            final String contactId,\n            final String firstName,\n            final String lastName,\n            final String phone,\n            final String address) {\n\n        // Use Validation utility for constructor field checks\n        Validation.validateLength(contactId, \"contactId\", MIN_LENGTH, ID_MAX_LENGTH);\n        this.contactId = contactId.trim(); // normalize ID by trimming whitespace\n\n        // Reuse setter validation for the mutable fields\n        setFirstName(firstName);\n        setLastName(lastName);\n        setPhone(phone);\n        setAddress(address);\n    }\n\n    /**\n     * Creates a separate copy of another contact with the same ID and field values.\n     *\n     * ContactService uses this so the service and its callers never share one\n     * Contact object. The main constructor validates the copied values again.\n     *\n     * @param other the contact to copy; must not be {@code null}\n     * @throws IllegalArgumentException if {@code other} is {@code null}\n     */\n    public Contact(final Contact other) {\n        this(requireContact(other).getContactId(),\n                other.getFirstName(),\n                other.getLastName(),\n                other.getPhone(),\n                other.getAddress());\n    }\n\n    // Getters\n    public String getContactId() {\n        return contactId;\n    }\n\n    public String getFirstName() {\n        return firstName;\n    }\n\n    public String getLastName() {\n        return lastName;\n    }\n\n    public String getPhone() {\n        return phone;\n    }\n\n    public String getAddress() {\n        return address;\n    }\n\n    // Setters\n    public void setFirstName(final String firstName) {\n        this.firstName = validateAndTrimText(firstName, \"firstName\", NAME_MAX_LENGTH);\n    }\n\n    public void setLastName(final String lastName) {\n        this.lastName = validateAndTrimText(lastName, \"lastName\", NAME_MAX_LENGTH);\n    }\n\n    public void setPhone(final String phone) {\n        this.phone = validatePhoneNumber(phone);\n    }\n\n    public void setAddress(final String address) {\n        this.address = validateAndTrimText(address, \"address\", ADDRESS_MAX_LENGTH);\n    }\n\n    /**\n     * Updates all mutable fields after validating every new value first.\n     * If any value fails validation, the method throws before assigning\n     * anything, so failed validation leaves the record unchanged. This is\n     * not synchronization: separate threads calling it are not coordinated.\n     *\n     * @throws IllegalArgumentException if any new value violates the Contact constraints\n     */\n    public void update(\n            final String newFirstName,\n            final String newLastName,\n            final String newPhone,\n            final String newAddress) {\n        // Validate every incoming value before assigning any field\n        final String validatedFirst = validateAndTrimText(newFirstName, \"firstName\", NAME_MAX_LENGTH);\n        final String validatedLast = validateAndTrimText(newLastName, \"lastName\", NAME_MAX_LENGTH);\n        final String validatedPhone = validatePhoneNumber(newPhone);\n        final String validatedAddress = validateAndTrimText(newAddress, \"address\", ADDRESS_MAX_LENGTH);\n\n        this.firstName = validatedFirst;\n        this.lastName = validatedLast;\n        this.phone = validatedPhone;\n        this.address = validatedAddress;\n    }\n\n    /**\n     * Returns the contact, or throws if it is {@code null}, so the copy constructor\n     * reports a missing contact the same way as other invalid input.\n     */\n    private static Contact requireContact(final Contact contact) {\n        if (contact == null) {\n            throw new IllegalArgumentException(\"contact must not be null\");\n        }\n        return contact;\n    }\n\n    /**\n     * Validates min/max length for a text field and returns the trimmed value.\n     */\n    private static String validateAndTrimText(\n            final String value,\n            final String label,\n            final int maxLength) {\n        Validation.validateLength(value, label, MIN_LENGTH, maxLength);\n        return value.trim();\n    }\n\n    /**\n     * Validates a phone entry (digits only, required length) and returns it unchanged.\n     */\n    private static String validatePhoneNumber(final String phone) {\n        Validation.validateNumeric10(phone, \"phone\", PHONE_LENGTH);\n        return phone;\n    }\n}\n"},"hunks":[[["equal",48,50,48,50],["insert",50,50,50,67],["equal",50,52,67,69]],[["equal",88,90,105,107],["replace",90,92,107,110],["equal",92,94,110,112]],[["equal",98,100,116,118],["replace",100,101,118,119],["equal",101,103,119,121]],[["equal",108,110,126,128],["insert",110,110,128,139],["equal",110,112,139,141]]]},{"id":"service","path":"src/main/java/contactapp/ContactService.java","symbol":"addContact","original":[83,83],"enhanced":[87,88],"note":"The original service stored the caller\u2019s object. Now it stores its own copy, so an edit to the caller\u2019s contact cannot change the saved record. Returning copies also costs time and memory.","source":{"original":"package contactapp;\n\nimport edu.umd.cs.findbugs.annotations.SuppressFBWarnings;\nimport java.util.Map;\nimport java.util.concurrent.ConcurrentHashMap;\n\n/**\n * Service responsible for managing {@link Contact} instances.\n *\n * It owns the in-memory storage for contacts and\n * exposes operations to add, update, and delete them.\n *\n * Implemented as a singleton so the application uses a single shared\n * instance, obtained through {@link #getInstance()}.\n */\npublic final class ContactService {\n\n    /**\n     * Singleton instance, created lazily on first access.\n     */\n    private static ContactService instance;\n\n    /**\n     * In-memory storage for contacts keyed by contactId.\n     * Kept as an instance field so ContactService owns its own state.\n     *\n     * In this project we use a single shared instance via getInstance().\n     * Because the state lives on the instance (not static), the class could be\n     * refactored later to support multiple instances if requirements change.\n     *\n     * ConcurrentHashMap gives O(1) average time for add, lookup, update,\n     * and delete, and is safe for concurrent access.\n     */\n    private final Map\u003cString, Contact> database = new ConcurrentHashMap\u003c>();\n\n    /**\n     * Private constructor to prevent direct instantiation.\n     * Future initialization logic for the in-memory store can go here.\n     */\n    private ContactService() {\n        // Future placeholder for initialization logic\n    }\n\n    /**\n     * Returns the global {@code ContactService} instance.\n     *\n     * The method is synchronized so that only one instance is created\n     * even if multiple threads call it at the same time.\n     *\n     * SpotBugs warning MS_EXPOSE_REP is suppressed on purpose because this\n     * method must return the shared instance. The internal {@code database}\n     * map remains private and is never exposed directly.\n     *\n     * @return the singleton {@code ContactService} instance\n     */\n    @SuppressFBWarnings(\n            value = \"MS_EXPOSE_REP\",\n            justification = \"Singleton intentionally exposes shared instance for application use\")\n    public static synchronized ContactService getInstance() {\n        if (instance == null) {\n            instance = new ContactService();\n        }\n        return instance;\n\n    }\n\n    /**\n     * Adds a contact if the contactId is not already present.\n     *\n     * Using {@link java.util.concurrent.ConcurrentHashMap#putIfAbsent(Object, Object)}\n     * makes the uniqueness check and insert a single atomic operation on the\n     * underlying ConcurrentHashMap. This avoids the race condition you would get\n     * with a separate containsKey(...) check followed by put(...).\n     *\n     * @param contact the contact to add; must not be {@code null}\n     * @return {@code true} if the contact was added, {@code false} if the id already exists\n     * @throws IllegalArgumentException if {@code contact} is {@code null}\n     */\n    public boolean addContact(final Contact contact) {\n        if (contact == null) {\n            throw new IllegalArgumentException(\"contact must not be null\");\n        }\n        return database.putIfAbsent(contact.getContactId(), contact) == null;\n    }\n\n    /**\n     * Deletes a contact by id.\n     *\n     * The provided id is validated and trimmed before removal so callers can pass\n     * values like \" 123 \" and still target the stored entry for \"123\".\n     *\n     * @param contactId the id of the contact to remove; must not be null or blank\n     * @return true if a contact was removed, false if no contact existed\n     * @throws IllegalArgumentException if contactId is null or blank\n     */\n    public boolean deleteContact(final String contactId) {\n        Validation.validateNotBlank(contactId, \"contactId\");\n        return database.remove(contactId.trim()) != null;\n    }\n\n    /**\n     * Updates an existing contact's mutable fields by id.\n     *\n     * @param contactId the id of the contact to update\n     * @param firstName new first name\n     * @param lastName  new last name\n     * @param phone     new phone number\n     * @param address   new address\n     * @return true if the contact exists and was updated, false if no contact with that id exists\n     *\n     * Additional implementation notes:\n     *  - The contactId is validated and trimmed before lookup, keeping behavior\n     *    consistent with {@link #deleteContact(String)}.\n     *  - If any value is invalid, {@link Contact#update(String, String, String, String)} throws before\n     *    the contact is changed, so callers never see a half-updated record (atomic update behavior).\n     *\n     * @throws IllegalArgumentException if any new field value is invalid\n     *                                  (propagated from {@code Contact#update(String, String, String, String)})\n     */\n    public boolean updateContact(\n            final String contactId,\n            final String firstName,\n            final String lastName,\n            final String phone,\n            final String address) {\n        Validation.validateNotBlank(contactId, \"contactId\");\n        final String normalizedId = contactId.trim();\n        final Contact contact = database.get(normalizedId);\n        if (contact == null) {\n            return false;\n        }\n\n        // Delegate to Contact so validation happens once and the change is atomic\n        contact.update(firstName, lastName, phone, address);\n        return true;\n    }\n\n    /**\n     * Returns a read-only snapshot of the contact store (contacts keyed by contactId).\n     *\n     * Tests use this to confirm add, delete, and update methods mutate state as expected.\n     * The snapshot is created with {@link Map#copyOf(Map)} so callers cannot modify the\n     * internal {@link ConcurrentHashMap} backing the service.\n     *\n     * In production code we would usually expose behaviors rather than the raw map,\n     * but exposing the snapshot keeps the test suite simple for this milestone.\n     */\n    public Map\u003cString, Contact> getDatabase() {\n        return Map.copyOf(database);\n    }\n\n    /**\n     * Removes every contact from the in-memory store.\n     * Tests call this to start with a clean slate.\n     */\n    public void clearAllContacts() {\n        database.clear(); // reset the shared map\n    }\n}\n","enhanced":"package contactapp;\n\nimport edu.umd.cs.findbugs.annotations.SuppressFBWarnings;\nimport java.util.Map;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.stream.Collectors;\n\n/**\n * Service responsible for managing {@link Contact} instances.\n *\n * It owns the in-memory storage for contacts and\n * exposes operations to add, update, and delete them.\n *\n * Implemented as a singleton so the application uses a single shared\n * instance, obtained through {@link #getInstance()}.\n */\npublic final class ContactService {\n\n    /**\n     * Singleton instance, created lazily on first access.\n     */\n    private static ContactService instance;\n\n    /**\n     * In-memory storage for contacts keyed by contactId.\n     * Kept as an instance field so ContactService owns its own state.\n     *\n     * In this project we use a single shared instance via getInstance().\n     * Because the state lives on the instance (not static), the class could be\n     * refactored later to support multiple instances if requirements change.\n     *\n     * ConcurrentHashMap gives O(1) average time for add, lookup, update,\n     * and delete, and is safe for concurrent access.\n     */\n    private final Map\u003cString, Contact> database = new ConcurrentHashMap\u003c>();\n\n    /**\n     * Private constructor to prevent direct instantiation.\n     * Future initialization logic for the in-memory store can go here.\n     */\n    private ContactService() {\n        // Future placeholder for initialization logic\n    }\n\n    /**\n     * Returns the global {@code ContactService} instance.\n     *\n     * The method is synchronized so that only one instance is created\n     * even if multiple threads call it at the same time.\n     *\n     * SpotBugs warning MS_EXPOSE_REP is suppressed on purpose because this\n     * method must return the shared instance. The internal {@code database}\n     * map remains private and is never exposed directly.\n     *\n     * @return the singleton {@code ContactService} instance\n     */\n    @SuppressFBWarnings(\n            value = \"MS_EXPOSE_REP\",\n            justification = \"Singleton intentionally exposes shared instance for application use\")\n    public static synchronized ContactService getInstance() {\n        if (instance == null) {\n            instance = new ContactService();\n        }\n        return instance;\n\n    }\n\n    /**\n     * Adds a copy of the contact if the contactId is not already present.\n     *\n     * The service stores its own copy, so changing the caller's object afterward\n     * does not change the stored contact.\n     *\n     * Using {@link java.util.concurrent.ConcurrentHashMap#putIfAbsent(Object, Object)}\n     * makes the uniqueness check and insert a single atomic operation on the\n     * underlying ConcurrentHashMap. This avoids the race condition you would get\n     * with a separate containsKey(...) check followed by put(...).\n     *\n     * @param contact the contact to add; must not be {@code null}\n     * @return {@code true} if the contact was added, {@code false} if the id already exists\n     * @throws IllegalArgumentException if {@code contact} is {@code null}\n     */\n    public boolean addContact(final Contact contact) {\n        if (contact == null) {\n            throw new IllegalArgumentException(\"contact must not be null\");\n        }\n        final Contact stored = new Contact(contact);\n        return database.putIfAbsent(stored.getContactId(), stored) == null;\n    }\n\n    /**\n     * Deletes a contact by id.\n     *\n     * The provided id is validated and trimmed before removal so callers can pass\n     * values like \" 123 \" and still target the stored entry for \"123\".\n     *\n     * @param contactId the id of the contact to remove; must not be null or blank\n     * @return true if a contact was removed, false if no contact existed\n     * @throws IllegalArgumentException if contactId is null or blank\n     */\n    public boolean deleteContact(final String contactId) {\n        Validation.validateNotBlank(contactId, \"contactId\");\n        return database.remove(contactId.trim()) != null;\n    }\n\n    /**\n     * Updates an existing contact's mutable fields by id.\n     *\n     * @param contactId the id of the contact to update\n     * @param firstName new first name\n     * @param lastName  new last name\n     * @param phone     new phone number\n     * @param address   new address\n     * @return true if the contact exists and was updated, false if no contact with that id exists\n     *\n     * Additional implementation notes:\n     *  - The contactId is validated and trimmed before lookup, keeping behavior\n     *    consistent with {@link #deleteContact(String)}.\n     *  - If any value is invalid, {@link Contact#update(String, String, String, String)} throws before\n     *    assigning anything, so failed validation leaves the stored record unchanged.\n     *\n     * @throws IllegalArgumentException if any new field value is invalid\n     *                                  (propagated from {@code Contact#update(String, String, String, String)})\n     */\n    public boolean updateContact(\n            final String contactId,\n            final String firstName,\n            final String lastName,\n            final String phone,\n            final String address) {\n        Validation.validateNotBlank(contactId, \"contactId\");\n        final String normalizedId = contactId.trim();\n        final Contact contact = database.get(normalizedId);\n        if (contact == null) {\n            return false;\n        }\n\n        // Delegate to Contact so validation happens once and failed validation changes nothing\n        contact.update(firstName, lastName, phone, address);\n        return true;\n    }\n\n    /**\n     * Returns an unmodifiable snapshot of the contact store (contacts keyed by contactId).\n     *\n     * Each value is a copy of the stored contact, so changing a returned contact does\n     * not change the service's data, and the returned map refuses structural changes.\n     * Use {@link #updateContact(String, String, String, String, String)} to change a\n     * stored contact. Building the copies takes time and memory proportional to the\n     * number of contacts.\n     *\n     * Tests use this to confirm add, delete, and update methods change state as expected.\n     * In production code we would usually expose behaviors rather than the raw map,\n     * but exposing the snapshot keeps the test suite simple for this milestone.\n     */\n    public Map\u003cString, Contact> getDatabase() {\n        return database.entrySet().stream()\n                .collect(Collectors.toUnmodifiableMap(\n                        Map.Entry::getKey,\n                        entry -> new Contact(entry.getValue())));\n    }\n\n    /**\n     * Removes every contact from the in-memory store.\n     * Tests and examples in this package call this to start with a clean slate.\n     * It is package-private so code outside the package cannot erase the store.\n     */\n    void clearAllContacts() {\n        database.clear(); // reset the shared map\n    }\n}\n"},"hunks":[[["equal",3,5,3,5],["insert",5,5,5,6],["equal",5,7,6,8]],[["equal",65,67,66,68],["replace",67,68,68,72],["equal",68,70,72,74]],[["equal",80,82,84,86],["replace",82,83,86,88],["equal",83,85,88,90]],[["equal",112,114,117,119],["replace",114,115,119,120],["equal",115,117,120,122]],[["equal",130,132,135,137],["replace",132,133,137,138],["equal",133,135,138,140]],[["equal",136,138,141,143],["replace",138,139,143,144],["equal",139,140,144,145],["replace",140,143,145,150],["equal",143,144,150,151],["insert",144,144,151,152],["equal",144,148,152,156],["replace",148,149,156,160],["equal",149,153,160,164],["replace",153,154,164,166],["equal",154,155,166,167],["replace",155,156,167,168],["equal",156,158,168,170]]]},{"id":"tests","path":"src/test/java/contactapp/ContactTest.java","symbol":"test inputs","original":[176,183],"enhanced":[213,219],"note":"The original cases reuse stored values before the invalid field. I kept them and added cases with different earlier values. A premature write now leaves a visible change.","source":{"original":"package contactapp;\n\nimport java.util.stream.Stream;\n\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.Arguments;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport org.junit.jupiter.params.provider.MethodSource;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\n\n/**\n * Tests the Contact class.\n * Verifies:\n * - successful creation with valid data,\n * - updates via setters with valid data,\n * - and that invalid inputs cause the constructor/setters to throw IllegalArgumentException\n * with the specific validation messages emitted by the Validation helper.\n */\npublic class ContactTest {\n\n    /**\n     * Verifies the constructor stores every field when valid data is supplied.\n     */\n    @Test\n    void testSuccessfulCreation() {\n        Contact contact = new Contact(\n                \"1\",\n                \"firstName\",\n                \"lastName\",\n                \"1234567890\",\n                \"7622 Main Street\"\n        );\n\n        // Check that each field has the expected value for the contact object\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Ensures setters accept valid data and mutate the stored state accordingly.\n     */\n    @Test\n    void testValidSetters() {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n        contact.setFirstName(\"Justin\");\n        contact.setLastName(\"Guida\");\n        contact.setPhone(\"0987654321\");\n        contact.setAddress(\"1234 Taro Street\");\n\n        // Check that each field has the updated value for the contact object\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"Justin\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"Guida\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"0987654321\")\n                .hasFieldOrPropertyWithValue(\"address\", \"1234 Taro Street\");\n    }\n\n    /**\n     * Confirms the constructor trims text inputs before persisting them.\n     */\n    @Test\n    void testConstructorTrimsStoredValues() {\n        Contact contact = new Contact(\n                \" 100 \",\n                \"  Alice \",\n                \"  Smith  \",\n                \"1234567890\",\n                \" 742 Evergreen Terrace  \"\n        );\n\n        assertThat(contact.getContactId()).isEqualTo(\"100\");\n        assertThat(contact.getFirstName()).isEqualTo(\"Alice\");\n        assertThat(contact.getLastName()).isEqualTo(\"Smith\");\n        assertThat(contact.getAddress()).isEqualTo(\"742 Evergreen Terrace\");\n    }\n\n    /**\n     * Enumerates invalid constructor inputs (id, names, phone, address).\n     */\n    @CsvSource(\n            value = {\n                    // contactId validation\n                    \"' ', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"'', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"null, firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"12345678901, firstName, lastName, 1234567890, '7622 Main Street', 'contactId length must be between 1 and 10'\"\n\n                    // firstName validation\n                    , \"1, ' ', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, '', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, null, lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, 'TooLongFirstName', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"\n\n                    // lastName validation\n                    , \"1, firstName, ' ' , 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, '', 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, null, 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, 'TooLongLastName', 1234567890, '7622 Main Street', 'lastName length must be between 1 and 10'\"\n                    , \"1, ' firstNameWithSpaces ', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"\n\n                    // phone validation\n                    , \"1, firstName, lastName, ' ' , '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, '', '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, null, '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, 123456789, '7622 Main Street', 'phone must be exactly 10 digits'\"\n                    , \"1, firstName, lastName, 12345678901, '7622 Main Street', 'phone must be exactly 10 digits'\"\n                    , \"1, firstName, lastName, 12345abcde, '7622 Main Street', 'phone must only contain digits 0-9'\"\n                    , \"1, firstName, lastName, 123-456-7890, '7622 Main Street', 'phone must only contain digits 0-9'\"\n                    , \"1, firstName, lastName, 123 555 7855, '7622 Main Street', 'phone must only contain digits 0-9'\"\n\n                    // address validation\n                    , \"1, firstName, lastName, 1234567890, ' ', 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, '', 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, null, 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, 'This address is way too long to be valid', 'address length must be between 1 and 30'\"\n            },\n\n            // Specify that the string \"null\" should be treated as a null value\n            nullValues = \"null\"\n    )\n    /**\n     * Verifies the constructor rejects each invalid input combination defined above.\n     */\n    @ParameterizedTest\n    void testFailedCreation(\n            String contactId,\n            String firstName,\n            String lastName,\n            String phone,\n            String address,\n            String expectedMessage // expected exception message\n    ) {\n\n        // Check that creating a Contact with invalid inputs throws an exception with the expected message\n        assertThatThrownBy(() -> new Contact(contactId, firstName, lastName, phone, address))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n    }\n\n    /**\n     * Drives invalid first-name values for the setter validation test.\n     */\n    @CsvSource(\n            value = {\n                    \"' ', 'firstName must not be null or blank'\"\n                    , \"'', 'firstName must not be null or blank'\"\n                    , \"null, 'firstName must not be null or blank'\"\n                    , \"TooLongFirstName, 'firstName length must be between 1 and 10'\"\n            },\n            nullValues = \"null\"\n    )\n\n    /**\n     * Ensures {@link Contact#setFirstName(String)} throws for blank/null/too-long names.\n     */\n    @ParameterizedTest\n    void testFailedSetFirstName(String invalidFirstName, String expectedMessage) {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        // Check that invalid firstName updates throw the proper exception message\n        assertThatThrownBy(() -> contact.setFirstName(invalidFirstName))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n    }\n\n    /**\n     * Supplies invalid arguments to {@link #testUpdateRejectsInvalidValuesAtomically(String, String, String, String, String)}.\n     */\n    private static Stream\u003cArguments> invalidUpdateValues() {\n        return Stream.of(\n                Arguments.of(\" \", \"lastName\", \"1234567890\", \"7622 Main Street\", \"firstName must not be null or blank\"),\n                Arguments.of(\"firstName\", \" \", \"1234567890\", \"7622 Main Street\", \"lastName must not be null or blank\"),\n                Arguments.of(\"firstName\", \"lastName\", \"12345abcde\", \"7622 Main Street\", \"phone must only contain digits 0-9\"),\n                Arguments.of(\"firstName\", \"lastName\", \"1234567890\", \" \", \"address must not be null or blank\")\n        );\n    }\n\n    /**\n     * Ensures {@link Contact#update(String, String, String, String)} rejects invalid data and leaves state unchanged.\n     */\n    @ParameterizedTest\n    @MethodSource(\"invalidUpdateValues\")\n    void testUpdateRejectsInvalidValuesAtomically(\n            String newFirst,\n            String newLast,\n            String newPhone,\n            String newAddress,\n            String expectedMessage) {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n}\n","enhanced":"package contactapp;\n\nimport java.util.stream.Stream;\n\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.Arguments;\nimport org.junit.jupiter.params.provider.CsvSource;\nimport org.junit.jupiter.params.provider.MethodSource;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\n\n/**\n * Tests the Contact class.\n * Verifies:\n * - successful creation with valid data,\n * - updates via setters with valid data,\n * - and that invalid inputs cause the constructor/setters to throw IllegalArgumentException\n * with the specific validation messages emitted by the Validation helper.\n */\npublic class ContactTest {\n\n    /**\n     * Verifies the constructor stores every field when valid data is supplied.\n     */\n    @Test\n    void testSuccessfulCreation() {\n        Contact contact = new Contact(\n                \"1\",\n                \"firstName\",\n                \"lastName\",\n                \"1234567890\",\n                \"7622 Main Street\"\n        );\n\n        // Check that each field has the expected value for the contact object\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Ensures setters accept valid data and mutate the stored state accordingly.\n     */\n    @Test\n    void testValidSetters() {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n        contact.setFirstName(\"Justin\");\n        contact.setLastName(\"Guida\");\n        contact.setPhone(\"0987654321\");\n        contact.setAddress(\"1234 Taro Street\");\n\n        // Check that each field has the updated value for the contact object\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"Justin\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"Guida\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"0987654321\")\n                .hasFieldOrPropertyWithValue(\"address\", \"1234 Taro Street\");\n    }\n\n    /**\n     * Confirms the constructor trims text inputs before persisting them.\n     */\n    @Test\n    void testConstructorTrimsStoredValues() {\n        Contact contact = new Contact(\n                \" 100 \",\n                \"  Alice \",\n                \"  Smith  \",\n                \"1234567890\",\n                \" 742 Evergreen Terrace  \"\n        );\n\n        assertThat(contact.getContactId()).isEqualTo(\"100\");\n        assertThat(contact.getFirstName()).isEqualTo(\"Alice\");\n        assertThat(contact.getLastName()).isEqualTo(\"Smith\");\n        assertThat(contact.getAddress()).isEqualTo(\"742 Evergreen Terrace\");\n    }\n\n    /**\n     * Enumerates invalid constructor inputs (id, names, phone, address).\n     */\n    @CsvSource(\n            value = {\n                    // contactId validation\n                    \"' ', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"'', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"null, firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"\n                    , \"12345678901, firstName, lastName, 1234567890, '7622 Main Street', 'contactId length must be between 1 and 10'\"\n\n                    // firstName validation\n                    , \"1, ' ', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, '', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, null, lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"\n                    , \"1, 'TooLongFirstName', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"\n\n                    // lastName validation\n                    , \"1, firstName, ' ' , 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, '', 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, null, 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"\n                    , \"1, firstName, 'TooLongLastName', 1234567890, '7622 Main Street', 'lastName length must be between 1 and 10'\"\n                    , \"1, ' firstNameWithSpaces ', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"\n\n                    // phone validation\n                    , \"1, firstName, lastName, ' ' , '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, '', '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, null, '7622 Main Street', 'phone must not be null or blank'\"\n                    , \"1, firstName, lastName, 123456789, '7622 Main Street', 'phone must be exactly 10 digits'\"\n                    , \"1, firstName, lastName, 12345678901, '7622 Main Street', 'phone must be exactly 10 digits'\"\n                    , \"1, firstName, lastName, 12345abcde, '7622 Main Street', 'phone must only contain digits 0-9'\"\n                    , \"1, firstName, lastName, 123-456-7890, '7622 Main Street', 'phone must only contain digits 0-9'\"\n                    , \"1, firstName, lastName, 123 555 7855, '7622 Main Street', 'phone must only contain digits 0-9'\"\n\n                    // address validation\n                    , \"1, firstName, lastName, 1234567890, ' ', 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, '', 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, null, 'address must not be null or blank'\"\n                    , \"1, firstName, lastName, 1234567890, 'This address is way too long to be valid', 'address length must be between 1 and 30'\"\n            },\n\n            // Specify that the string \"null\" should be treated as a null value\n            nullValues = \"null\"\n    )\n    /**\n     * Verifies the constructor rejects each invalid input combination defined above.\n     */\n    @ParameterizedTest\n    void testFailedCreation(\n            String contactId,\n            String firstName,\n            String lastName,\n            String phone,\n            String address,\n            String expectedMessage // expected exception message\n    ) {\n\n        // Check that creating a Contact with invalid inputs throws an exception with the expected message\n        assertThatThrownBy(() -> new Contact(contactId, firstName, lastName, phone, address))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n    }\n\n    /**\n     * Drives invalid first-name values for the setter validation test.\n     */\n    @CsvSource(\n            value = {\n                    \"' ', 'firstName must not be null or blank'\"\n                    , \"'', 'firstName must not be null or blank'\"\n                    , \"null, 'firstName must not be null or blank'\"\n                    , \"TooLongFirstName, 'firstName length must be between 1 and 10'\"\n            },\n            nullValues = \"null\"\n    )\n\n    /**\n     * Ensures {@link Contact#setFirstName(String)} throws for blank/null/too-long names.\n     */\n    @ParameterizedTest\n    void testFailedSetFirstName(String invalidFirstName, String expectedMessage) {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        // Check that invalid firstName updates throw the proper exception message\n        assertThatThrownBy(() -> contact.setFirstName(invalidFirstName))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n    }\n\n    /**\n     * Supplies invalid arguments to {@link #testUpdateRejectsInvalidValuesAtomically(String, String, String, String, String)}.\n     */\n    private static Stream\u003cArguments> invalidUpdateValues() {\n        return Stream.of(\n                Arguments.of(\" \", \"lastName\", \"1234567890\", \"7622 Main Street\", \"firstName must not be null or blank\"),\n                Arguments.of(\"firstName\", \" \", \"1234567890\", \"7622 Main Street\", \"lastName must not be null or blank\"),\n                Arguments.of(\"firstName\", \"lastName\", \"12345abcde\", \"7622 Main Street\", \"phone must only contain digits 0-9\"),\n                Arguments.of(\"firstName\", \"lastName\", \"1234567890\", \" \", \"address must not be null or blank\")\n        );\n    }\n\n    /**\n     * Ensures {@link Contact#update(String, String, String, String)} rejects invalid data and leaves state unchanged.\n     */\n    @ParameterizedTest\n    @MethodSource(\"invalidUpdateValues\")\n    void testUpdateRejectsInvalidValuesAtomically(\n            String newFirst,\n            String newLast,\n            String newPhone,\n            String newAddress,\n            String expectedMessage) {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Supplies updates whose earlier values are valid and different from the stored ones,\n     * followed by one invalid later value.\n     */\n    private static Stream\u003cArguments> invalidLaterUpdateValues() {\n        return Stream.of(\n                Arguments.of(\"Alice\", \" \", \"0987654321\", \"1 Other Road\", \"lastName must not be null or blank\"),\n                Arguments.of(\"Alice\", \"Smith\", \"12345abcde\", \"1 Other Road\", \"phone must only contain digits 0-9\"),\n                Arguments.of(\"Alice\", \"Smith\", \"0987654321\", \" \", \"address must not be null or blank\")\n        );\n    }\n\n    /**\n     * Ensures a rejected update does not assign earlier valid values before failing on a later one.\n     * The earlier values differ from the stored ones, so a partial update would be visible.\n     */\n    @ParameterizedTest\n    @MethodSource(\"invalidLaterUpdateValues\")\n    void testRejectedUpdateDoesNotAssignEarlierValues(\n            String newFirst,\n            String newLast,\n            String newPhone,\n            String newAddress,\n            String expectedMessage) {\n        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(expectedMessage);\n\n        assertThat(contact)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Ensures the copy constructor creates a separate contact with the same values.\n     */\n    @Test\n    void testCopyConstructorCopiesEveryField() {\n        Contact original = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n\n        Contact copy = new Contact(original);\n\n        assertThat(copy)\n                .isNotSameAs(original)\n                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Ensures changing a copy leaves the original contact unchanged.\n     */\n    @Test\n    void testCopyIsIndependentOfOriginal() {\n        Contact original = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");\n        Contact copy = new Contact(original);\n\n        copy.update(\"Alice\", \"Smith\", \"0987654321\", \"1 Other Road\");\n\n        assertThat(original)\n                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")\n                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")\n                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")\n                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");\n    }\n\n    /**\n     * Ensures the copy constructor rejects a null contact with the service's message.\n     */\n    @Test\n    void testCopyConstructorRejectsNull() {\n        assertThatThrownBy(() -> new Contact((Contact) null))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"contact must not be null\");\n    }\n}\n"},"hunks":[[["equal",205,207,205,207],["insert",207,207,207,289],["equal",207,208,289,290]]]}],"demo":{"title":"Can a passing test hide a bug?","intro":"Change a contact. If any new value is invalid, the whole update should be rejected. Nothing in the original contact should change.","initial":{"firstName":"Alex","lastName":"Morgan","phone":"1234567890","address":"7622 Main Street"},"fields":[{"key":"firstName","label":"First name"},{"key":"lastName","label":"Last name"},{"key":"phone","label":"Phone"},{"key":"address","label":"Address"}],"defaultPreset":"reveal","presets":[{"id":"reveal","label":"Reveal the bug","hint":"A different first name and a blank address. Will the old name survive?","values":{"firstName":"Jordan","lastName":"Morgan","phone":"1234567890","address":""}},{"id":"earlier","label":"Test that misses it","hint":"The same name and a blank address. An early change can hide in plain sight.","values":{"firstName":"Alex","lastName":"Morgan","phone":"1234567890","address":""}},{"id":"valid","label":"A valid update","hint":"Every value is valid. Both versions should save the whole update.","values":{"firstName":"Jordan","lastName":"Lee","phone":"0987654321","address":"1 Other Road"}}]},"revisions":{"original":"25f2b2d","enhanced":"20f5392"}}</script>
-<section class="section" id="investigations" aria-labelledby="investigations-title"><div class="section-heading"><p class="section-kicker">Engineering investigations</p><h2 id="investigations-title">One question, followed to its evidence.</h2></div><p class="reading">An investigation takes one behavior in a project, shows what the software did beside what it reported, and gives the change and the tests that tell the two apart.</p><ul class="resource-list"><li><div><strong>Should typing a prompt say the assistant is responding?</strong><span class="minor">VoiceTerm &middot; Recorded from native tests</span><p>VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision reported “responding” after an insert that submitted nothing. The repair is one condition, and the existing test could not see the difference.</p></div><a class="button" href="voiceterm-delivery.html" aria-label="Open investigation: Should typing a prompt say the assistant is responding?">Open investigation</a></li></ul></section>
-<section class="section" id="milestone" aria-labelledby="milestone-title"><div class="section-heading"><p class="section-kicker">CS 499 · Milestone One</p><h2 id="milestone-title">Review before revision.</h2></div>
-<p class="reading">In my original review I walked through how these three projects worked, analyzed the code and planned an improvement for each. The case studies show what changed afterward.</p>
-<details class="review-recording"><summary>Play the code review here · 26 min 38 sec</summary><iframe title="CS 499 code review by Justin Guida" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;display:block" src="https://www.youtube-nocookie.com/embed/KoeVCYkqfKg" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></details><div class="actions"><a class="button primary" href="https://youtu.be/KoeVCYkqfKg">Watch on YouTube</a></div>
-<div class="review-projects"><ul class="resource-list"><li><div><strong>Contact Service</strong><span class="minor">Software design and engineering &middot; CS 320</span><p>Defensive copies protect stored contacts from changes through shared references. The update implementation was already correct; its regression test now detects an incorrect partial update that earlier inputs could hide.</p></div><a class="button" href="contact-service.html" aria-label="View case study: Contact Service">View case study</a></li><li><div><strong>Course Advisor</strong><span class="minor">Algorithms and data structures &middot; CS 300</span><p>Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them.</p></div><a class="button" href="course-advisor.html" aria-label="View case study: Course Advisor">View case study</a></li><li><div><strong>Rescue Animal Dashboard</strong><span class="minor">Databases &middot; CS 340</span><p>Database paging reduces data sent to the browser. Breed counts cover all matches, the map follows record identity, and database failures get an explicit message.</p></div><a class="button" href="mongodb-dashboard.html" aria-label="View case study: Rescue Animal Dashboard">View case study</a></li></ul></div></section>
-<section class="section"><div class="section-heading"><p class="section-kicker">Related documents</p><h2>The journal and the plan.</h2></div>
-<ul class="resource-list"><li><div><strong>Enhancement plan</strong><span class="minor">Word, 17 KB. Unchanged submitted document.</span></div><a class="button" href="../downloads/documents/enhancement-plan.docx" download aria-label="Download Word: Enhancement plan">Download Word</a></li><li><div><strong>Code review journal</strong><span class="minor">Word, 32 KB. Unchanged submitted document.</span></div><a class="button" href="../downloads/documents/code-review-journal.docx" download aria-label="Download Word: Code review journal">Download Word</a></li></ul>
-<p class="notice">The journal describes how I prepared for the review and what I planned to cover.</p></section></main>
-<footer class="footer">
-<a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
-<nav aria-label="Footer"><a href="aboutme.html">About</a><a href="contact.html">Contact</a>
-<a href="downloads.html">Downloads</a>
-<a class="github-link" href="https://github.com/jguida941" aria-label="GitHub profile" title="GitHub profile"><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Contact Service source, compare revisions, and try a rejected update. Includes the CS 499 review and enhancement plan."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Code review | Justin Guida</title>
+    <link rel="stylesheet" href="../assets/css/theme.css?v=738f62763af0" />
+    <link rel="stylesheet" href="../assets/css/portfolio.css?v=a0d3c297e242" />
+    <script src="../assets/js/portfolio.js?v=6b31bd3a5a86" defer></script>
+    <link rel="stylesheet" href="../assets/css/workbench.css?v=47ae88028b3e" />
+    <script src="../assets/js/contact-model.js?v=edb760dce6a7" defer></script>
+    <script src="../assets/js/workbench.js?v=4964b4337b13" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="../index.html">Justin Guida</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../index.html">Portfolio</a>
+          <a href="code-review.html" aria-current="page">Code review</a>
+          <a href="outcomes.html">Outcomes</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="projects.html">More work</a>
+        </nav>
+      </header>
+      <main id="main">
+        <header class="wb-intro">
+          <div>
+            <h1>Engineering workbench</h1>
+            <p>I changed a test to catch a mistake its original inputs could hide.</p>
+          </div>
+          <a href="#milestone"
+            >Code review video
+            <svg
+              aria-hidden="true"
+              class="wb-icon wb-down"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 4v16m-6-6 6 6 6-6" /></svg
+          ></a>
+        </header>
+        <div id="workbench">
+          <div class="wb" role="region" aria-label="Contact Service workbench">
+            <div class="wb-toolbar">
+              <strong
+                ><svg
+                  aria-hidden="true"
+                  class="wb-icon wb-package"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2 2.5 7.5v10L12 23l9.5-5.5v-10L12 2ZM3 7.5l9 5 9-5M12 13v9M7.5 5l9 5" /></svg
+                >Contact Service</strong
+              ><span class="wb-language">Java</span>
+              <a href="contact-service.html"
+                >Case study
+                <svg
+                  aria-hidden="true"
+                  class="wb-icon wb-arrow"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+              ></a>
+              <button type="button" data-expand hidden aria-label="Expand workbench" title="Expand workbench">
+                <svg
+                  aria-hidden="true"
+                  class="wb-icon wb-expand"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+                ><svg
+                  aria-hidden="true"
+                  class="wb-icon wb-restore"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" />
+                </svg>
+              </button>
+            </div>
+            <div class="wb-body">
+              <nav class="wb-sidebar" aria-label="Workbench views" hidden>
+                <p>Review</p>
+                <a href="#lab" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-lab"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8" /></svg
+                  ><span>Assurance lab</span></a
+                ><a href="#compare" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-compare"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4m6-18h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M12 2v20M6 9h3m6 5h3m-1.5-1.5v3"
+                    /></svg
+                  ><span>Compare revisions</span></a
+                ><a href="#java-evidence" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-evidence"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 14l3 3 5-6"
+                    /></svg
+                  ><span>Java evidence</span></a
+                >
+                <p>Source files</p>
+                <a href="#contact" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-file"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2" /></svg
+                  ><span>Contact.java</span></a
+                ><a href="#service" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-file"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2" /></svg
+                  ><span>ContactService.java</span></a
+                ><a href="#tests" data-view
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-file"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H5v20h14V7l-5-5v5h5M10 12l-2 2 2 2m4-4 2 2-2 2" /></svg
+                  ><span>ContactTest.java</span></a
+                >
+                <a href="../downloads/source/contact-service-source.zip" download
+                  ><svg
+                    aria-hidden="true"
+                    class="wb-icon wb-download"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+                  >Source ZIP</a
+                >
+              </nav>
+              <div class="wb-main">
+                <p class="wb-fallback">
+                  The interactive views need JavaScript. Read the recorded results here or
+                  <a href="contact-service.html#source">open the case source</a>.
+                </p>
+                <article id="lab" hidden aria-labelledby="lab-title">
+                  <div class="wb-heading">
+                    <h2 id="lab-title">Can a passing test hide a bug?</h2>
+                    <span
+                      ><svg
+                        aria-hidden="true"
+                        class="wb-icon wb-brackets"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+                      </svg>
+                      JavaScript model</span
+                    >
+                  </div>
+                  <p id="wb-rule">
+                    A blank address should cancel the entire edit. Even the first name should stay the same.
+                  </p>
+                  <form class="wb-controls" autocomplete="off">
+                    <label for="trial-name">Proposed first name</label>
+                    <div class="wb-fields">
+                      <input
+                        id="trial-name"
+                        type="text"
+                        spellcheck="false"
+                        dir="auto"
+                        aria-describedby="wb-rule"
+                      />
+                      <button class="button primary" type="submit">
+                        <svg
+                          aria-hidden="true"
+                          class="wb-icon wb-run"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M6 4v16l13-8Z" /></svg
+                        >Run comparison
+                      </button>
+                      <button type="button" class="wb-quiet" data-try></button>
+                      <button type="reset" class="wb-quiet">
+                        <svg
+                          aria-hidden="true"
+                          class="wb-icon wb-reset"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M4 10a8.25 8.25 0 1 1 1.7 7M4 4v6h6" />
+                        </svg>
+                        Reset
+                      </button>
+                    </div>
+                  </form>
+                  <div class="wb-flow" role="group" aria-label="Stored first name after rejection">
+                    <div class="wb-start">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-person"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0" />
+                      </svg>
+                      <div><span>Stored name</span><strong>Alex</strong></div>
+                    </div>
+                    <svg class="wb-wires" viewBox="0 0 180 200" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M34 100C90 100 74 45 132 45H180" />
+                      <path d="M34 100C90 100 74 155 132 155H180" />
+                      <path d="M0 100H34" />
+                      <circle cx="34" cy="100" r="5" />
+                      <circle cx="171" cy="45" r="4" />
+                      <circle cx="171" cy="155" r="4" />
+                    </svg>
+                    <div class="wb-outputs">
+                      <div class="wb-result" data-result="correct">
+                        <div>
+                          <span>Submitted logic</span><strong><bdi data-name></bdi></strong>
+                        </div>
+                        <span class="wb-verdict"
+                          ><svg
+                            aria-hidden="true"
+                            class="wb-icon wb-pass"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6" /></svg
+                          ><svg
+                            aria-hidden="true"
+                            class="wb-icon wb-fail"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6" /></svg
+                          ><span data-verdict></span
+                        ></span>
+                      </div>
+                      <div class="wb-result" data-result="incorrect">
+                        <div>
+                          <span>Faulty example</span><strong><bdi data-name></bdi></strong>
+                        </div>
+                        <span class="wb-verdict"
+                          ><svg
+                            aria-hidden="true"
+                            class="wb-icon wb-pass"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6" /></svg
+                          ><svg
+                            aria-hidden="true"
+                            class="wb-icon wb-fail"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6" /></svg
+                          ><span data-verdict></span
+                        ></span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="wb-lesson" role="status" aria-atomic="true"></p>
+                  <div class="wb-links">
+                    <a href="#contact" data-view
+                      >Inspect update()
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-arrow"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                    ></a>
+                    <a href="#java-evidence" data-view
+                      >Check Java evidence
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-arrow"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                    ></a>
+                  </div>
+                </article>
+                <article id="compare" hidden aria-labelledby="diff-title">
+                  <div class="wb-heading">
+                    <h2 id="diff-title">Compare revisions</h2>
+                    <select aria-label="File to compare">
+                      <option value="contact">Contact.java</option>
+                      <option value="service">ContactService.java</option>
+                      <option value="tests">ContactTest.java</option>
+                    </select>
+                  </div>
+                  <p class="wb-note"></p>
+                  <div
+                    class="wb-diff"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Original and enhanced lines"
+                  ></div>
+                  <div class="wb-diff-footer">
+                    <div class="wb-pager">
+                      <button type="button" data-step="-1">Previous</button><span role="status"></span
+                      ><button type="button" data-step="1">Next</button>
+                    </div>
+                    <a class="wb-open" data-view href="#service">Open source</a>
+                  </div>
+                </article>
+                <article class="wb-evidence" id="java-evidence" aria-labelledby="java-title">
+                  <p class="wb-kicker">Recorded Java execution</p>
+                  <h2 id="java-title">Which inputs caught the mistake?</h2>
+                  <p>
+                    A Java driver ran the submitted update and a deliberately faulty version with the inputs
+                    from two tests. Each check required the expected rejection and an unchanged record.
+                  </p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Test inputs</th>
+                        <th scope="col">Submitted update</th>
+                        <th scope="col">Faulty example</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Earlier test inputs</th>
+                        <td data-checks="pass">4 of 4 passed</td>
+                        <td data-checks="pass">4 of 4 passed</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Strengthened test inputs</th>
+                        <td data-checks="pass">3 of 3 passed</td>
+                        <td data-checks="miss">0 of 3 passed</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong
+                      >The submitted update already met the rule. The stronger test exposed the faulty version
+                      by changing valid fields before the invalid one.</strong
+                    >
+                  </p>
+                  <p>
+                    These results cover the recorded inputs only. Editing a name in the lab runs a separate
+                    JavaScript model and leaves this record unchanged.
+                  </p>
+                  <div class="wb-links">
+                    <a href="#tests" data-view hidden>Inspect the test</a>
+                    <a href="contact-service.html#contact-technical-evidence"
+                      >Full Java record
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-arrow"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                    ></a>
+                  </div>
+                </article>
+                <article class="wb-source" hidden aria-labelledby="file-title">
+                  <span id="contact"></span><span id="service"></span><span id="tests"></span>
+                  <div class="wb-heading">
+                    <h2 id="file-title">Source</h2>
+                    <select aria-label="Source revision"></select>
+                  </div>
+                  <p class="wb-path"></p>
+                  <p class="wb-note"></p>
+                  <div class="wb-code" tabindex="0" role="region" aria-label="Java source"></div>
+                  <div class="wb-links">
+                    <button type="button" data-jump>Jump to annotation</button
+                    ><a href="#compare" data-view
+                      >Compare revisions
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-arrow"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                    ></a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <dialog class="wb-dialog" aria-label="Expanded engineering workbench"></dialog>
+        <script type="application/json" id="wb-data">
+          {
+            "files": [
+              {
+                "id": "contact",
+                "path": "src/main/java/contactapp/Contact.java",
+                "symbol": "update",
+                "original": [102, 110],
+                "enhanced": [120, 128],
+                "note": "Both revisions check every field before writing the first one. If the address fails, execution never reaches the assignments. The faulty example in the lab was made for comparison.",
+                "source": {
+                  "original": [
+                    "package contactapp;",
+                    "",
+                    "/**",
+                    " * Contact domain object.",
+                    " *",
+                    " * Enforces all field constraints from the requirements:",
+                    " * - contactId: non-null, length 1-10, not updatable",
+                    " * - firstName/lastName: non-null, length 1-10",
+                    " * - phone: non-null, exactly 10 numeric digits",
+                    " * - address: non-null, length 1-30",
+                    " *",
+                    " * All violations result in {@link IllegalArgumentException} being thrown",
+                    " * by the underlying {@link Validation} helper.",
+                    " */",
+                    "public class Contact {",
+                    "    private static final int MIN_LENGTH = 1;",
+                    "    private static final int ID_MAX_LENGTH = 10;",
+                    "    private static final int NAME_MAX_LENGTH = 10;",
+                    "    private static final int ADDRESS_MAX_LENGTH = 30;",
+                    "    private static final int PHONE_LENGTH = 10;",
+                    "",
+                    "    private final String contactId;",
+                    "    private String firstName;",
+                    "    private String lastName;",
+                    "    private String phone;",
+                    "    private String address;",
+                    "",
+                    "    /**",
+                    "     * Creates a new Contact with the given values.",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any field violates the Contact constraints",
+                    "     */",
+                    "    public Contact(",
+                    "            final String contactId,",
+                    "            final String firstName,",
+                    "            final String lastName,",
+                    "            final String phone,",
+                    "            final String address) {",
+                    "",
+                    "        // Use Validation utility for constructor field checks",
+                    "        Validation.validateLength(contactId, \"contactId\", MIN_LENGTH, ID_MAX_LENGTH);",
+                    "        this.contactId = contactId.trim(); // normalize ID by trimming whitespace",
+                    "",
+                    "        // Reuse setter validation for the mutable fields",
+                    "        setFirstName(firstName);",
+                    "        setLastName(lastName);",
+                    "        setPhone(phone);",
+                    "        setAddress(address);",
+                    "    }",
+                    "",
+                    "    // Getters",
+                    "    public String getContactId() {",
+                    "        return contactId;",
+                    "    }",
+                    "",
+                    "    public String getFirstName() {",
+                    "        return firstName;",
+                    "    }",
+                    "",
+                    "    public String getLastName() {",
+                    "        return lastName;",
+                    "    }",
+                    "",
+                    "    public String getPhone() {",
+                    "        return phone;",
+                    "    }",
+                    "",
+                    "    public String getAddress() {",
+                    "        return address;",
+                    "    }",
+                    "",
+                    "    // Setters",
+                    "    public void setFirstName(final String firstName) {",
+                    "        this.firstName = validateAndTrimText(firstName, \"firstName\", NAME_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    public void setLastName(final String lastName) {",
+                    "        this.lastName = validateAndTrimText(lastName, \"lastName\", NAME_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    public void setPhone(final String phone) {",
+                    "        this.phone = validatePhoneNumber(phone);",
+                    "    }",
+                    "",
+                    "    public void setAddress(final String address) {",
+                    "        this.address = validateAndTrimText(address, \"address\", ADDRESS_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Updates all mutable fields after validating every new value first.",
+                    "     * If any value fails validation, nothing is changed, so callers never",
+                    "     * see a partially updated contact. (Atomic update behavior.)",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any new value violates the Contact constraints",
+                    "     */",
+                    "    public void update(",
+                    "            final String newFirstName,",
+                    "            final String newLastName,",
+                    "            final String newPhone,",
+                    "            final String newAddress) {",
+                    "        // Validate all incoming values before mutating state so the update is all-or-nothing",
+                    "        final String validatedFirst = validateAndTrimText(newFirstName, \"firstName\", NAME_MAX_LENGTH);",
+                    "        final String validatedLast = validateAndTrimText(newLastName, \"lastName\", NAME_MAX_LENGTH);",
+                    "        final String validatedPhone = validatePhoneNumber(newPhone);",
+                    "        final String validatedAddress = validateAndTrimText(newAddress, \"address\", ADDRESS_MAX_LENGTH);",
+                    "",
+                    "        this.firstName = validatedFirst;",
+                    "        this.lastName = validatedLast;",
+                    "        this.phone = validatedPhone;",
+                    "        this.address = validatedAddress;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Validates min/max length for a text field and returns the trimmed value.",
+                    "     */",
+                    "    private static String validateAndTrimText(",
+                    "            final String value,",
+                    "            final String label,",
+                    "            final int maxLength) {",
+                    "        Validation.validateLength(value, label, MIN_LENGTH, maxLength);",
+                    "        return value.trim();",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Validates a phone entry (digits only, required length) and returns it unchanged.",
+                    "     */",
+                    "    private static String validatePhoneNumber(final String phone) {",
+                    "        Validation.validateNumeric10(phone, \"phone\", PHONE_LENGTH);",
+                    "        return phone;",
+                    "    }",
+                    "}",
+                    ""
+                  ],
+                  "enhanced": [
+                    "package contactapp;",
+                    "",
+                    "/**",
+                    " * Contact domain object.",
+                    " *",
+                    " * Enforces all field constraints from the requirements:",
+                    " * - contactId: non-null, length 1-10, not updatable",
+                    " * - firstName/lastName: non-null, length 1-10",
+                    " * - phone: non-null, exactly 10 numeric digits",
+                    " * - address: non-null, length 1-30",
+                    " *",
+                    " * All violations result in {@link IllegalArgumentException} being thrown",
+                    " * by the underlying {@link Validation} helper.",
+                    " */",
+                    "public class Contact {",
+                    "    private static final int MIN_LENGTH = 1;",
+                    "    private static final int ID_MAX_LENGTH = 10;",
+                    "    private static final int NAME_MAX_LENGTH = 10;",
+                    "    private static final int ADDRESS_MAX_LENGTH = 30;",
+                    "    private static final int PHONE_LENGTH = 10;",
+                    "",
+                    "    private final String contactId;",
+                    "    private String firstName;",
+                    "    private String lastName;",
+                    "    private String phone;",
+                    "    private String address;",
+                    "",
+                    "    /**",
+                    "     * Creates a new Contact with the given values.",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any field violates the Contact constraints",
+                    "     */",
+                    "    public Contact(",
+                    "            final String contactId,",
+                    "            final String firstName,",
+                    "            final String lastName,",
+                    "            final String phone,",
+                    "            final String address) {",
+                    "",
+                    "        // Use Validation utility for constructor field checks",
+                    "        Validation.validateLength(contactId, \"contactId\", MIN_LENGTH, ID_MAX_LENGTH);",
+                    "        this.contactId = contactId.trim(); // normalize ID by trimming whitespace",
+                    "",
+                    "        // Reuse setter validation for the mutable fields",
+                    "        setFirstName(firstName);",
+                    "        setLastName(lastName);",
+                    "        setPhone(phone);",
+                    "        setAddress(address);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Creates a separate copy of another contact with the same ID and field values.",
+                    "     *",
+                    "     * ContactService uses this so the service and its callers never share one",
+                    "     * Contact object. The main constructor validates the copied values again.",
+                    "     *",
+                    "     * @param other the contact to copy; must not be {@code null}",
+                    "     * @throws IllegalArgumentException if {@code other} is {@code null}",
+                    "     */",
+                    "    public Contact(final Contact other) {",
+                    "        this(requireContact(other).getContactId(),",
+                    "                other.getFirstName(),",
+                    "                other.getLastName(),",
+                    "                other.getPhone(),",
+                    "                other.getAddress());",
+                    "    }",
+                    "",
+                    "    // Getters",
+                    "    public String getContactId() {",
+                    "        return contactId;",
+                    "    }",
+                    "",
+                    "    public String getFirstName() {",
+                    "        return firstName;",
+                    "    }",
+                    "",
+                    "    public String getLastName() {",
+                    "        return lastName;",
+                    "    }",
+                    "",
+                    "    public String getPhone() {",
+                    "        return phone;",
+                    "    }",
+                    "",
+                    "    public String getAddress() {",
+                    "        return address;",
+                    "    }",
+                    "",
+                    "    // Setters",
+                    "    public void setFirstName(final String firstName) {",
+                    "        this.firstName = validateAndTrimText(firstName, \"firstName\", NAME_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    public void setLastName(final String lastName) {",
+                    "        this.lastName = validateAndTrimText(lastName, \"lastName\", NAME_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    public void setPhone(final String phone) {",
+                    "        this.phone = validatePhoneNumber(phone);",
+                    "    }",
+                    "",
+                    "    public void setAddress(final String address) {",
+                    "        this.address = validateAndTrimText(address, \"address\", ADDRESS_MAX_LENGTH);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Updates all mutable fields after validating every new value first.",
+                    "     * If any value fails validation, the method throws before assigning",
+                    "     * anything, so failed validation leaves the record unchanged. This is",
+                    "     * not synchronization: separate threads calling it are not coordinated.",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any new value violates the Contact constraints",
+                    "     */",
+                    "    public void update(",
+                    "            final String newFirstName,",
+                    "            final String newLastName,",
+                    "            final String newPhone,",
+                    "            final String newAddress) {",
+                    "        // Validate every incoming value before assigning any field",
+                    "        final String validatedFirst = validateAndTrimText(newFirstName, \"firstName\", NAME_MAX_LENGTH);",
+                    "        final String validatedLast = validateAndTrimText(newLastName, \"lastName\", NAME_MAX_LENGTH);",
+                    "        final String validatedPhone = validatePhoneNumber(newPhone);",
+                    "        final String validatedAddress = validateAndTrimText(newAddress, \"address\", ADDRESS_MAX_LENGTH);",
+                    "",
+                    "        this.firstName = validatedFirst;",
+                    "        this.lastName = validatedLast;",
+                    "        this.phone = validatedPhone;",
+                    "        this.address = validatedAddress;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Returns the contact, or throws if it is {@code null}, so the copy constructor",
+                    "     * reports a missing contact the same way as other invalid input.",
+                    "     */",
+                    "    private static Contact requireContact(final Contact contact) {",
+                    "        if (contact == null) {",
+                    "            throw new IllegalArgumentException(\"contact must not be null\");",
+                    "        }",
+                    "        return contact;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Validates min/max length for a text field and returns the trimmed value.",
+                    "     */",
+                    "    private static String validateAndTrimText(",
+                    "            final String value,",
+                    "            final String label,",
+                    "            final int maxLength) {",
+                    "        Validation.validateLength(value, label, MIN_LENGTH, maxLength);",
+                    "        return value.trim();",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Validates a phone entry (digits only, required length) and returns it unchanged.",
+                    "     */",
+                    "    private static String validatePhoneNumber(final String phone) {",
+                    "        Validation.validateNumeric10(phone, \"phone\", PHONE_LENGTH);",
+                    "        return phone;",
+                    "    }",
+                    "}",
+                    ""
+                  ]
+                },
+                "hunks": [
+                  [
+                    ["equal", 48, 50, 48, 50],
+                    ["insert", 50, 50, 50, 67],
+                    ["equal", 50, 52, 67, 69]
+                  ],
+                  [
+                    ["equal", 88, 90, 105, 107],
+                    ["replace", 90, 92, 107, 110],
+                    ["equal", 92, 94, 110, 112]
+                  ],
+                  [
+                    ["equal", 98, 100, 116, 118],
+                    ["replace", 100, 101, 118, 119],
+                    ["equal", 101, 103, 119, 121]
+                  ],
+                  [
+                    ["equal", 108, 110, 126, 128],
+                    ["insert", 110, 110, 128, 139],
+                    ["equal", 110, 112, 139, 141]
+                  ]
+                ]
+              },
+              {
+                "id": "service",
+                "path": "src/main/java/contactapp/ContactService.java",
+                "symbol": "addContact",
+                "original": [83, 83],
+                "enhanced": [87, 88],
+                "note": "The original service stored the caller\u2019s object. Now it stores its own copy, so an edit to the caller\u2019s contact cannot change the saved record. Returning copies also costs time and memory.",
+                "source": {
+                  "original": [
+                    "package contactapp;",
+                    "",
+                    "import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;",
+                    "import java.util.Map;",
+                    "import java.util.concurrent.ConcurrentHashMap;",
+                    "",
+                    "/**",
+                    " * Service responsible for managing {@link Contact} instances.",
+                    " *",
+                    " * It owns the in-memory storage for contacts and",
+                    " * exposes operations to add, update, and delete them.",
+                    " *",
+                    " * Implemented as a singleton so the application uses a single shared",
+                    " * instance, obtained through {@link #getInstance()}.",
+                    " */",
+                    "public final class ContactService {",
+                    "",
+                    "    /**",
+                    "     * Singleton instance, created lazily on first access.",
+                    "     */",
+                    "    private static ContactService instance;",
+                    "",
+                    "    /**",
+                    "     * In-memory storage for contacts keyed by contactId.",
+                    "     * Kept as an instance field so ContactService owns its own state.",
+                    "     *",
+                    "     * In this project we use a single shared instance via getInstance().",
+                    "     * Because the state lives on the instance (not static), the class could be",
+                    "     * refactored later to support multiple instances if requirements change.",
+                    "     *",
+                    "     * ConcurrentHashMap gives O(1) average time for add, lookup, update,",
+                    "     * and delete, and is safe for concurrent access.",
+                    "     */",
+                    "    private final Map\u003cString, Contact> database = new ConcurrentHashMap\u003c>();",
+                    "",
+                    "    /**",
+                    "     * Private constructor to prevent direct instantiation.",
+                    "     * Future initialization logic for the in-memory store can go here.",
+                    "     */",
+                    "    private ContactService() {",
+                    "        // Future placeholder for initialization logic",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Returns the global {@code ContactService} instance.",
+                    "     *",
+                    "     * The method is synchronized so that only one instance is created",
+                    "     * even if multiple threads call it at the same time.",
+                    "     *",
+                    "     * SpotBugs warning MS_EXPOSE_REP is suppressed on purpose because this",
+                    "     * method must return the shared instance. The internal {@code database}",
+                    "     * map remains private and is never exposed directly.",
+                    "     *",
+                    "     * @return the singleton {@code ContactService} instance",
+                    "     */",
+                    "    @SuppressFBWarnings(",
+                    "            value = \"MS_EXPOSE_REP\",",
+                    "            justification = \"Singleton intentionally exposes shared instance for application use\")",
+                    "    public static synchronized ContactService getInstance() {",
+                    "        if (instance == null) {",
+                    "            instance = new ContactService();",
+                    "        }",
+                    "        return instance;",
+                    "",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Adds a contact if the contactId is not already present.",
+                    "     *",
+                    "     * Using {@link java.util.concurrent.ConcurrentHashMap#putIfAbsent(Object, Object)}",
+                    "     * makes the uniqueness check and insert a single atomic operation on the",
+                    "     * underlying ConcurrentHashMap. This avoids the race condition you would get",
+                    "     * with a separate containsKey(...) check followed by put(...).",
+                    "     *",
+                    "     * @param contact the contact to add; must not be {@code null}",
+                    "     * @return {@code true} if the contact was added, {@code false} if the id already exists",
+                    "     * @throws IllegalArgumentException if {@code contact} is {@code null}",
+                    "     */",
+                    "    public boolean addContact(final Contact contact) {",
+                    "        if (contact == null) {",
+                    "            throw new IllegalArgumentException(\"contact must not be null\");",
+                    "        }",
+                    "        return database.putIfAbsent(contact.getContactId(), contact) == null;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Deletes a contact by id.",
+                    "     *",
+                    "     * The provided id is validated and trimmed before removal so callers can pass",
+                    "     * values like \" 123 \" and still target the stored entry for \"123\".",
+                    "     *",
+                    "     * @param contactId the id of the contact to remove; must not be null or blank",
+                    "     * @return true if a contact was removed, false if no contact existed",
+                    "     * @throws IllegalArgumentException if contactId is null or blank",
+                    "     */",
+                    "    public boolean deleteContact(final String contactId) {",
+                    "        Validation.validateNotBlank(contactId, \"contactId\");",
+                    "        return database.remove(contactId.trim()) != null;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Updates an existing contact's mutable fields by id.",
+                    "     *",
+                    "     * @param contactId the id of the contact to update",
+                    "     * @param firstName new first name",
+                    "     * @param lastName  new last name",
+                    "     * @param phone     new phone number",
+                    "     * @param address   new address",
+                    "     * @return true if the contact exists and was updated, false if no contact with that id exists",
+                    "     *",
+                    "     * Additional implementation notes:",
+                    "     *  - The contactId is validated and trimmed before lookup, keeping behavior",
+                    "     *    consistent with {@link #deleteContact(String)}.",
+                    "     *  - If any value is invalid, {@link Contact#update(String, String, String, String)} throws before",
+                    "     *    the contact is changed, so callers never see a half-updated record (atomic update behavior).",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any new field value is invalid",
+                    "     *                                  (propagated from {@code Contact#update(String, String, String, String)})",
+                    "     */",
+                    "    public boolean updateContact(",
+                    "            final String contactId,",
+                    "            final String firstName,",
+                    "            final String lastName,",
+                    "            final String phone,",
+                    "            final String address) {",
+                    "        Validation.validateNotBlank(contactId, \"contactId\");",
+                    "        final String normalizedId = contactId.trim();",
+                    "        final Contact contact = database.get(normalizedId);",
+                    "        if (contact == null) {",
+                    "            return false;",
+                    "        }",
+                    "",
+                    "        // Delegate to Contact so validation happens once and the change is atomic",
+                    "        contact.update(firstName, lastName, phone, address);",
+                    "        return true;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Returns a read-only snapshot of the contact store (contacts keyed by contactId).",
+                    "     *",
+                    "     * Tests use this to confirm add, delete, and update methods mutate state as expected.",
+                    "     * The snapshot is created with {@link Map#copyOf(Map)} so callers cannot modify the",
+                    "     * internal {@link ConcurrentHashMap} backing the service.",
+                    "     *",
+                    "     * In production code we would usually expose behaviors rather than the raw map,",
+                    "     * but exposing the snapshot keeps the test suite simple for this milestone.",
+                    "     */",
+                    "    public Map\u003cString, Contact> getDatabase() {",
+                    "        return Map.copyOf(database);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Removes every contact from the in-memory store.",
+                    "     * Tests call this to start with a clean slate.",
+                    "     */",
+                    "    public void clearAllContacts() {",
+                    "        database.clear(); // reset the shared map",
+                    "    }",
+                    "}",
+                    ""
+                  ],
+                  "enhanced": [
+                    "package contactapp;",
+                    "",
+                    "import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;",
+                    "import java.util.Map;",
+                    "import java.util.concurrent.ConcurrentHashMap;",
+                    "import java.util.stream.Collectors;",
+                    "",
+                    "/**",
+                    " * Service responsible for managing {@link Contact} instances.",
+                    " *",
+                    " * It owns the in-memory storage for contacts and",
+                    " * exposes operations to add, update, and delete them.",
+                    " *",
+                    " * Implemented as a singleton so the application uses a single shared",
+                    " * instance, obtained through {@link #getInstance()}.",
+                    " */",
+                    "public final class ContactService {",
+                    "",
+                    "    /**",
+                    "     * Singleton instance, created lazily on first access.",
+                    "     */",
+                    "    private static ContactService instance;",
+                    "",
+                    "    /**",
+                    "     * In-memory storage for contacts keyed by contactId.",
+                    "     * Kept as an instance field so ContactService owns its own state.",
+                    "     *",
+                    "     * In this project we use a single shared instance via getInstance().",
+                    "     * Because the state lives on the instance (not static), the class could be",
+                    "     * refactored later to support multiple instances if requirements change.",
+                    "     *",
+                    "     * ConcurrentHashMap gives O(1) average time for add, lookup, update,",
+                    "     * and delete, and is safe for concurrent access.",
+                    "     */",
+                    "    private final Map\u003cString, Contact> database = new ConcurrentHashMap\u003c>();",
+                    "",
+                    "    /**",
+                    "     * Private constructor to prevent direct instantiation.",
+                    "     * Future initialization logic for the in-memory store can go here.",
+                    "     */",
+                    "    private ContactService() {",
+                    "        // Future placeholder for initialization logic",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Returns the global {@code ContactService} instance.",
+                    "     *",
+                    "     * The method is synchronized so that only one instance is created",
+                    "     * even if multiple threads call it at the same time.",
+                    "     *",
+                    "     * SpotBugs warning MS_EXPOSE_REP is suppressed on purpose because this",
+                    "     * method must return the shared instance. The internal {@code database}",
+                    "     * map remains private and is never exposed directly.",
+                    "     *",
+                    "     * @return the singleton {@code ContactService} instance",
+                    "     */",
+                    "    @SuppressFBWarnings(",
+                    "            value = \"MS_EXPOSE_REP\",",
+                    "            justification = \"Singleton intentionally exposes shared instance for application use\")",
+                    "    public static synchronized ContactService getInstance() {",
+                    "        if (instance == null) {",
+                    "            instance = new ContactService();",
+                    "        }",
+                    "        return instance;",
+                    "",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Adds a copy of the contact if the contactId is not already present.",
+                    "     *",
+                    "     * The service stores its own copy, so changing the caller's object afterward",
+                    "     * does not change the stored contact.",
+                    "     *",
+                    "     * Using {@link java.util.concurrent.ConcurrentHashMap#putIfAbsent(Object, Object)}",
+                    "     * makes the uniqueness check and insert a single atomic operation on the",
+                    "     * underlying ConcurrentHashMap. This avoids the race condition you would get",
+                    "     * with a separate containsKey(...) check followed by put(...).",
+                    "     *",
+                    "     * @param contact the contact to add; must not be {@code null}",
+                    "     * @return {@code true} if the contact was added, {@code false} if the id already exists",
+                    "     * @throws IllegalArgumentException if {@code contact} is {@code null}",
+                    "     */",
+                    "    public boolean addContact(final Contact contact) {",
+                    "        if (contact == null) {",
+                    "            throw new IllegalArgumentException(\"contact must not be null\");",
+                    "        }",
+                    "        final Contact stored = new Contact(contact);",
+                    "        return database.putIfAbsent(stored.getContactId(), stored) == null;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Deletes a contact by id.",
+                    "     *",
+                    "     * The provided id is validated and trimmed before removal so callers can pass",
+                    "     * values like \" 123 \" and still target the stored entry for \"123\".",
+                    "     *",
+                    "     * @param contactId the id of the contact to remove; must not be null or blank",
+                    "     * @return true if a contact was removed, false if no contact existed",
+                    "     * @throws IllegalArgumentException if contactId is null or blank",
+                    "     */",
+                    "    public boolean deleteContact(final String contactId) {",
+                    "        Validation.validateNotBlank(contactId, \"contactId\");",
+                    "        return database.remove(contactId.trim()) != null;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Updates an existing contact's mutable fields by id.",
+                    "     *",
+                    "     * @param contactId the id of the contact to update",
+                    "     * @param firstName new first name",
+                    "     * @param lastName  new last name",
+                    "     * @param phone     new phone number",
+                    "     * @param address   new address",
+                    "     * @return true if the contact exists and was updated, false if no contact with that id exists",
+                    "     *",
+                    "     * Additional implementation notes:",
+                    "     *  - The contactId is validated and trimmed before lookup, keeping behavior",
+                    "     *    consistent with {@link #deleteContact(String)}.",
+                    "     *  - If any value is invalid, {@link Contact#update(String, String, String, String)} throws before",
+                    "     *    assigning anything, so failed validation leaves the stored record unchanged.",
+                    "     *",
+                    "     * @throws IllegalArgumentException if any new field value is invalid",
+                    "     *                                  (propagated from {@code Contact#update(String, String, String, String)})",
+                    "     */",
+                    "    public boolean updateContact(",
+                    "            final String contactId,",
+                    "            final String firstName,",
+                    "            final String lastName,",
+                    "            final String phone,",
+                    "            final String address) {",
+                    "        Validation.validateNotBlank(contactId, \"contactId\");",
+                    "        final String normalizedId = contactId.trim();",
+                    "        final Contact contact = database.get(normalizedId);",
+                    "        if (contact == null) {",
+                    "            return false;",
+                    "        }",
+                    "",
+                    "        // Delegate to Contact so validation happens once and failed validation changes nothing",
+                    "        contact.update(firstName, lastName, phone, address);",
+                    "        return true;",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Returns an unmodifiable snapshot of the contact store (contacts keyed by contactId).",
+                    "     *",
+                    "     * Each value is a copy of the stored contact, so changing a returned contact does",
+                    "     * not change the service's data, and the returned map refuses structural changes.",
+                    "     * Use {@link #updateContact(String, String, String, String, String)} to change a",
+                    "     * stored contact. Building the copies takes time and memory proportional to the",
+                    "     * number of contacts.",
+                    "     *",
+                    "     * Tests use this to confirm add, delete, and update methods change state as expected.",
+                    "     * In production code we would usually expose behaviors rather than the raw map,",
+                    "     * but exposing the snapshot keeps the test suite simple for this milestone.",
+                    "     */",
+                    "    public Map\u003cString, Contact> getDatabase() {",
+                    "        return database.entrySet().stream()",
+                    "                .collect(Collectors.toUnmodifiableMap(",
+                    "                        Map.Entry::getKey,",
+                    "                        entry -> new Contact(entry.getValue())));",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Removes every contact from the in-memory store.",
+                    "     * Tests and examples in this package call this to start with a clean slate.",
+                    "     * It is package-private so code outside the package cannot erase the store.",
+                    "     */",
+                    "    void clearAllContacts() {",
+                    "        database.clear(); // reset the shared map",
+                    "    }",
+                    "}",
+                    ""
+                  ]
+                },
+                "hunks": [
+                  [
+                    ["equal", 3, 5, 3, 5],
+                    ["insert", 5, 5, 5, 6],
+                    ["equal", 5, 7, 6, 8]
+                  ],
+                  [
+                    ["equal", 65, 67, 66, 68],
+                    ["replace", 67, 68, 68, 72],
+                    ["equal", 68, 70, 72, 74]
+                  ],
+                  [
+                    ["equal", 80, 82, 84, 86],
+                    ["replace", 82, 83, 86, 88],
+                    ["equal", 83, 85, 88, 90]
+                  ],
+                  [
+                    ["equal", 112, 114, 117, 119],
+                    ["replace", 114, 115, 119, 120],
+                    ["equal", 115, 117, 120, 122]
+                  ],
+                  [
+                    ["equal", 130, 132, 135, 137],
+                    ["replace", 132, 133, 137, 138],
+                    ["equal", 133, 135, 138, 140]
+                  ],
+                  [
+                    ["equal", 136, 138, 141, 143],
+                    ["replace", 138, 139, 143, 144],
+                    ["equal", 139, 140, 144, 145],
+                    ["replace", 140, 143, 145, 150],
+                    ["equal", 143, 144, 150, 151],
+                    ["insert", 144, 144, 151, 152],
+                    ["equal", 144, 148, 152, 156],
+                    ["replace", 148, 149, 156, 160],
+                    ["equal", 149, 153, 160, 164],
+                    ["replace", 153, 154, 164, 166],
+                    ["equal", 154, 155, 166, 167],
+                    ["replace", 155, 156, 167, 168],
+                    ["equal", 156, 158, 168, 170]
+                  ]
+                ]
+              },
+              {
+                "id": "tests",
+                "path": "src/test/java/contactapp/ContactTest.java",
+                "symbol": "test inputs",
+                "original": [176, 183],
+                "enhanced": [213, 219],
+                "note": "The original cases reuse stored values before the invalid field. I kept them and added cases with different earlier values. A premature write now leaves a visible change.",
+                "source": {
+                  "original": [
+                    "package contactapp;",
+                    "",
+                    "import java.util.stream.Stream;",
+                    "",
+                    "import org.junit.jupiter.api.Test;",
+                    "import org.junit.jupiter.params.ParameterizedTest;",
+                    "import org.junit.jupiter.params.provider.Arguments;",
+                    "import org.junit.jupiter.params.provider.CsvSource;",
+                    "import org.junit.jupiter.params.provider.MethodSource;",
+                    "",
+                    "import static org.assertj.core.api.Assertions.assertThat;",
+                    "import static org.assertj.core.api.Assertions.assertThatThrownBy;",
+                    "",
+                    "/**",
+                    " * Tests the Contact class.",
+                    " * Verifies:",
+                    " * - successful creation with valid data,",
+                    " * - updates via setters with valid data,",
+                    " * - and that invalid inputs cause the constructor/setters to throw IllegalArgumentException",
+                    " * with the specific validation messages emitted by the Validation helper.",
+                    " */",
+                    "public class ContactTest {",
+                    "",
+                    "    /**",
+                    "     * Verifies the constructor stores every field when valid data is supplied.",
+                    "     */",
+                    "    @Test",
+                    "    void testSuccessfulCreation() {",
+                    "        Contact contact = new Contact(",
+                    "                \"1\",",
+                    "                \"firstName\",",
+                    "                \"lastName\",",
+                    "                \"1234567890\",",
+                    "                \"7622 Main Street\"",
+                    "        );",
+                    "",
+                    "        // Check that each field has the expected value for the contact object",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures setters accept valid data and mutate the stored state accordingly.",
+                    "     */",
+                    "    @Test",
+                    "    void testValidSetters() {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "        contact.setFirstName(\"Justin\");",
+                    "        contact.setLastName(\"Guida\");",
+                    "        contact.setPhone(\"0987654321\");",
+                    "        contact.setAddress(\"1234 Taro Street\");",
+                    "",
+                    "        // Check that each field has the updated value for the contact object",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"Justin\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"Guida\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"0987654321\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"1234 Taro Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Confirms the constructor trims text inputs before persisting them.",
+                    "     */",
+                    "    @Test",
+                    "    void testConstructorTrimsStoredValues() {",
+                    "        Contact contact = new Contact(",
+                    "                \" 100 \",",
+                    "                \"  Alice \",",
+                    "                \"  Smith  \",",
+                    "                \"1234567890\",",
+                    "                \" 742 Evergreen Terrace  \"",
+                    "        );",
+                    "",
+                    "        assertThat(contact.getContactId()).isEqualTo(\"100\");",
+                    "        assertThat(contact.getFirstName()).isEqualTo(\"Alice\");",
+                    "        assertThat(contact.getLastName()).isEqualTo(\"Smith\");",
+                    "        assertThat(contact.getAddress()).isEqualTo(\"742 Evergreen Terrace\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Enumerates invalid constructor inputs (id, names, phone, address).",
+                    "     */",
+                    "    @CsvSource(",
+                    "            value = {",
+                    "                    // contactId validation",
+                    "                    \"' ', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"'', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"null, firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"12345678901, firstName, lastName, 1234567890, '7622 Main Street', 'contactId length must be between 1 and 10'\"",
+                    "",
+                    "                    // firstName validation",
+                    "                    , \"1, ' ', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, '', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, null, lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, 'TooLongFirstName', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"",
+                    "",
+                    "                    // lastName validation",
+                    "                    , \"1, firstName, ' ' , 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, '', 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, null, 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, 'TooLongLastName', 1234567890, '7622 Main Street', 'lastName length must be between 1 and 10'\"",
+                    "                    , \"1, ' firstNameWithSpaces ', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"",
+                    "",
+                    "                    // phone validation",
+                    "                    , \"1, firstName, lastName, ' ' , '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, '', '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, null, '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 123456789, '7622 Main Street', 'phone must be exactly 10 digits'\"",
+                    "                    , \"1, firstName, lastName, 12345678901, '7622 Main Street', 'phone must be exactly 10 digits'\"",
+                    "                    , \"1, firstName, lastName, 12345abcde, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "                    , \"1, firstName, lastName, 123-456-7890, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "                    , \"1, firstName, lastName, 123 555 7855, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "",
+                    "                    // address validation",
+                    "                    , \"1, firstName, lastName, 1234567890, ' ', 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, '', 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, null, 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, 'This address is way too long to be valid', 'address length must be between 1 and 30'\"",
+                    "            },",
+                    "",
+                    "            // Specify that the string \"null\" should be treated as a null value",
+                    "            nullValues = \"null\"",
+                    "    )",
+                    "    /**",
+                    "     * Verifies the constructor rejects each invalid input combination defined above.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    void testFailedCreation(",
+                    "            String contactId,",
+                    "            String firstName,",
+                    "            String lastName,",
+                    "            String phone,",
+                    "            String address,",
+                    "            String expectedMessage // expected exception message",
+                    "    ) {",
+                    "",
+                    "        // Check that creating a Contact with invalid inputs throws an exception with the expected message",
+                    "        assertThatThrownBy(() -> new Contact(contactId, firstName, lastName, phone, address))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Drives invalid first-name values for the setter validation test.",
+                    "     */",
+                    "    @CsvSource(",
+                    "            value = {",
+                    "                    \"' ', 'firstName must not be null or blank'\"",
+                    "                    , \"'', 'firstName must not be null or blank'\"",
+                    "                    , \"null, 'firstName must not be null or blank'\"",
+                    "                    , \"TooLongFirstName, 'firstName length must be between 1 and 10'\"",
+                    "            },",
+                    "            nullValues = \"null\"",
+                    "    )",
+                    "",
+                    "    /**",
+                    "     * Ensures {@link Contact#setFirstName(String)} throws for blank/null/too-long names.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    void testFailedSetFirstName(String invalidFirstName, String expectedMessage) {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        // Check that invalid firstName updates throw the proper exception message",
+                    "        assertThatThrownBy(() -> contact.setFirstName(invalidFirstName))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Supplies invalid arguments to {@link #testUpdateRejectsInvalidValuesAtomically(String, String, String, String, String)}.",
+                    "     */",
+                    "    private static Stream\u003cArguments> invalidUpdateValues() {",
+                    "        return Stream.of(",
+                    "                Arguments.of(\" \", \"lastName\", \"1234567890\", \"7622 Main Street\", \"firstName must not be null or blank\"),",
+                    "                Arguments.of(\"firstName\", \" \", \"1234567890\", \"7622 Main Street\", \"lastName must not be null or blank\"),",
+                    "                Arguments.of(\"firstName\", \"lastName\", \"12345abcde\", \"7622 Main Street\", \"phone must only contain digits 0-9\"),",
+                    "                Arguments.of(\"firstName\", \"lastName\", \"1234567890\", \" \", \"address must not be null or blank\")",
+                    "        );",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures {@link Contact#update(String, String, String, String)} rejects invalid data and leaves state unchanged.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    @MethodSource(\"invalidUpdateValues\")",
+                    "    void testUpdateRejectsInvalidValuesAtomically(",
+                    "            String newFirst,",
+                    "            String newLast,",
+                    "            String newPhone,",
+                    "            String newAddress,",
+                    "            String expectedMessage) {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "}",
+                    ""
+                  ],
+                  "enhanced": [
+                    "package contactapp;",
+                    "",
+                    "import java.util.stream.Stream;",
+                    "",
+                    "import org.junit.jupiter.api.Test;",
+                    "import org.junit.jupiter.params.ParameterizedTest;",
+                    "import org.junit.jupiter.params.provider.Arguments;",
+                    "import org.junit.jupiter.params.provider.CsvSource;",
+                    "import org.junit.jupiter.params.provider.MethodSource;",
+                    "",
+                    "import static org.assertj.core.api.Assertions.assertThat;",
+                    "import static org.assertj.core.api.Assertions.assertThatThrownBy;",
+                    "",
+                    "/**",
+                    " * Tests the Contact class.",
+                    " * Verifies:",
+                    " * - successful creation with valid data,",
+                    " * - updates via setters with valid data,",
+                    " * - and that invalid inputs cause the constructor/setters to throw IllegalArgumentException",
+                    " * with the specific validation messages emitted by the Validation helper.",
+                    " */",
+                    "public class ContactTest {",
+                    "",
+                    "    /**",
+                    "     * Verifies the constructor stores every field when valid data is supplied.",
+                    "     */",
+                    "    @Test",
+                    "    void testSuccessfulCreation() {",
+                    "        Contact contact = new Contact(",
+                    "                \"1\",",
+                    "                \"firstName\",",
+                    "                \"lastName\",",
+                    "                \"1234567890\",",
+                    "                \"7622 Main Street\"",
+                    "        );",
+                    "",
+                    "        // Check that each field has the expected value for the contact object",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures setters accept valid data and mutate the stored state accordingly.",
+                    "     */",
+                    "    @Test",
+                    "    void testValidSetters() {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "        contact.setFirstName(\"Justin\");",
+                    "        contact.setLastName(\"Guida\");",
+                    "        contact.setPhone(\"0987654321\");",
+                    "        contact.setAddress(\"1234 Taro Street\");",
+                    "",
+                    "        // Check that each field has the updated value for the contact object",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"Justin\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"Guida\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"0987654321\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"1234 Taro Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Confirms the constructor trims text inputs before persisting them.",
+                    "     */",
+                    "    @Test",
+                    "    void testConstructorTrimsStoredValues() {",
+                    "        Contact contact = new Contact(",
+                    "                \" 100 \",",
+                    "                \"  Alice \",",
+                    "                \"  Smith  \",",
+                    "                \"1234567890\",",
+                    "                \" 742 Evergreen Terrace  \"",
+                    "        );",
+                    "",
+                    "        assertThat(contact.getContactId()).isEqualTo(\"100\");",
+                    "        assertThat(contact.getFirstName()).isEqualTo(\"Alice\");",
+                    "        assertThat(contact.getLastName()).isEqualTo(\"Smith\");",
+                    "        assertThat(contact.getAddress()).isEqualTo(\"742 Evergreen Terrace\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Enumerates invalid constructor inputs (id, names, phone, address).",
+                    "     */",
+                    "    @CsvSource(",
+                    "            value = {",
+                    "                    // contactId validation",
+                    "                    \"' ', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"'', firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"null, firstName, lastName, 1234567890, '7622 Main Street', 'contactId must not be null or blank'\"",
+                    "                    , \"12345678901, firstName, lastName, 1234567890, '7622 Main Street', 'contactId length must be between 1 and 10'\"",
+                    "",
+                    "                    // firstName validation",
+                    "                    , \"1, ' ', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, '', lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, null, lastName, 1234567890, '7622 Main Street', 'firstName must not be null or blank'\"",
+                    "                    , \"1, 'TooLongFirstName', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"",
+                    "",
+                    "                    // lastName validation",
+                    "                    , \"1, firstName, ' ' , 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, '', 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, null, 1234567890, '7622 Main Street', 'lastName must not be null or blank'\"",
+                    "                    , \"1, firstName, 'TooLongLastName', 1234567890, '7622 Main Street', 'lastName length must be between 1 and 10'\"",
+                    "                    , \"1, ' firstNameWithSpaces ', lastName, 1234567890, '7622 Main Street', 'firstName length must be between 1 and 10'\"",
+                    "",
+                    "                    // phone validation",
+                    "                    , \"1, firstName, lastName, ' ' , '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, '', '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, null, '7622 Main Street', 'phone must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 123456789, '7622 Main Street', 'phone must be exactly 10 digits'\"",
+                    "                    , \"1, firstName, lastName, 12345678901, '7622 Main Street', 'phone must be exactly 10 digits'\"",
+                    "                    , \"1, firstName, lastName, 12345abcde, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "                    , \"1, firstName, lastName, 123-456-7890, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "                    , \"1, firstName, lastName, 123 555 7855, '7622 Main Street', 'phone must only contain digits 0-9'\"",
+                    "",
+                    "                    // address validation",
+                    "                    , \"1, firstName, lastName, 1234567890, ' ', 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, '', 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, null, 'address must not be null or blank'\"",
+                    "                    , \"1, firstName, lastName, 1234567890, 'This address is way too long to be valid', 'address length must be between 1 and 30'\"",
+                    "            },",
+                    "",
+                    "            // Specify that the string \"null\" should be treated as a null value",
+                    "            nullValues = \"null\"",
+                    "    )",
+                    "    /**",
+                    "     * Verifies the constructor rejects each invalid input combination defined above.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    void testFailedCreation(",
+                    "            String contactId,",
+                    "            String firstName,",
+                    "            String lastName,",
+                    "            String phone,",
+                    "            String address,",
+                    "            String expectedMessage // expected exception message",
+                    "    ) {",
+                    "",
+                    "        // Check that creating a Contact with invalid inputs throws an exception with the expected message",
+                    "        assertThatThrownBy(() -> new Contact(contactId, firstName, lastName, phone, address))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Drives invalid first-name values for the setter validation test.",
+                    "     */",
+                    "    @CsvSource(",
+                    "            value = {",
+                    "                    \"' ', 'firstName must not be null or blank'\"",
+                    "                    , \"'', 'firstName must not be null or blank'\"",
+                    "                    , \"null, 'firstName must not be null or blank'\"",
+                    "                    , \"TooLongFirstName, 'firstName length must be between 1 and 10'\"",
+                    "            },",
+                    "            nullValues = \"null\"",
+                    "    )",
+                    "",
+                    "    /**",
+                    "     * Ensures {@link Contact#setFirstName(String)} throws for blank/null/too-long names.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    void testFailedSetFirstName(String invalidFirstName, String expectedMessage) {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        // Check that invalid firstName updates throw the proper exception message",
+                    "        assertThatThrownBy(() -> contact.setFirstName(invalidFirstName))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Supplies invalid arguments to {@link #testUpdateRejectsInvalidValuesAtomically(String, String, String, String, String)}.",
+                    "     */",
+                    "    private static Stream\u003cArguments> invalidUpdateValues() {",
+                    "        return Stream.of(",
+                    "                Arguments.of(\" \", \"lastName\", \"1234567890\", \"7622 Main Street\", \"firstName must not be null or blank\"),",
+                    "                Arguments.of(\"firstName\", \" \", \"1234567890\", \"7622 Main Street\", \"lastName must not be null or blank\"),",
+                    "                Arguments.of(\"firstName\", \"lastName\", \"12345abcde\", \"7622 Main Street\", \"phone must only contain digits 0-9\"),",
+                    "                Arguments.of(\"firstName\", \"lastName\", \"1234567890\", \" \", \"address must not be null or blank\")",
+                    "        );",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures {@link Contact#update(String, String, String, String)} rejects invalid data and leaves state unchanged.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    @MethodSource(\"invalidUpdateValues\")",
+                    "    void testUpdateRejectsInvalidValuesAtomically(",
+                    "            String newFirst,",
+                    "            String newLast,",
+                    "            String newPhone,",
+                    "            String newAddress,",
+                    "            String expectedMessage) {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Supplies updates whose earlier values are valid and different from the stored ones,",
+                    "     * followed by one invalid later value.",
+                    "     */",
+                    "    private static Stream\u003cArguments> invalidLaterUpdateValues() {",
+                    "        return Stream.of(",
+                    "                Arguments.of(\"Alice\", \" \", \"0987654321\", \"1 Other Road\", \"lastName must not be null or blank\"),",
+                    "                Arguments.of(\"Alice\", \"Smith\", \"12345abcde\", \"1 Other Road\", \"phone must only contain digits 0-9\"),",
+                    "                Arguments.of(\"Alice\", \"Smith\", \"0987654321\", \" \", \"address must not be null or blank\")",
+                    "        );",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures a rejected update does not assign earlier valid values before failing on a later one.",
+                    "     * The earlier values differ from the stored ones, so a partial update would be visible.",
+                    "     */",
+                    "    @ParameterizedTest",
+                    "    @MethodSource(\"invalidLaterUpdateValues\")",
+                    "    void testRejectedUpdateDoesNotAssignEarlierValues(",
+                    "            String newFirst,",
+                    "            String newLast,",
+                    "            String newPhone,",
+                    "            String newAddress,",
+                    "            String expectedMessage) {",
+                    "        Contact contact = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        assertThatThrownBy(() -> contact.update(newFirst, newLast, newPhone, newAddress))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(expectedMessage);",
+                    "",
+                    "        assertThat(contact)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures the copy constructor creates a separate contact with the same values.",
+                    "     */",
+                    "    @Test",
+                    "    void testCopyConstructorCopiesEveryField() {",
+                    "        Contact original = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "",
+                    "        Contact copy = new Contact(original);",
+                    "",
+                    "        assertThat(copy)",
+                    "                .isNotSameAs(original)",
+                    "                .hasFieldOrPropertyWithValue(\"contactId\", \"1\")",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures changing a copy leaves the original contact unchanged.",
+                    "     */",
+                    "    @Test",
+                    "    void testCopyIsIndependentOfOriginal() {",
+                    "        Contact original = new Contact(\"1\", \"firstName\", \"lastName\", \"1234567890\", \"7622 Main Street\");",
+                    "        Contact copy = new Contact(original);",
+                    "",
+                    "        copy.update(\"Alice\", \"Smith\", \"0987654321\", \"1 Other Road\");",
+                    "",
+                    "        assertThat(original)",
+                    "                .hasFieldOrPropertyWithValue(\"firstName\", \"firstName\")",
+                    "                .hasFieldOrPropertyWithValue(\"lastName\", \"lastName\")",
+                    "                .hasFieldOrPropertyWithValue(\"phone\", \"1234567890\")",
+                    "                .hasFieldOrPropertyWithValue(\"address\", \"7622 Main Street\");",
+                    "    }",
+                    "",
+                    "    /**",
+                    "     * Ensures the copy constructor rejects a null contact with the service's message.",
+                    "     */",
+                    "    @Test",
+                    "    void testCopyConstructorRejectsNull() {",
+                    "        assertThatThrownBy(() -> new Contact((Contact) null))",
+                    "                .isInstanceOf(IllegalArgumentException.class)",
+                    "                .hasMessage(\"contact must not be null\");",
+                    "    }",
+                    "}",
+                    ""
+                  ]
+                },
+                "hunks": [
+                  [
+                    ["equal", 205, 207, 205, 207],
+                    ["insert", 207, 207, 207, 289],
+                    ["equal", 207, 208, 289, 290]
+                  ]
+                ]
+              }
+            ],
+            "demo": {
+              "title": "Can a passing test hide a bug?",
+              "intro": "Change a contact. If any new value is invalid, the whole update should be rejected. Nothing in the original contact should change.",
+              "initial": {
+                "firstName": "Alex",
+                "lastName": "Morgan",
+                "phone": "1234567890",
+                "address": "7622 Main Street"
+              },
+              "fields": [
+                {
+                  "key": "firstName",
+                  "label": "First name"
+                },
+                {
+                  "key": "lastName",
+                  "label": "Last name"
+                },
+                {
+                  "key": "phone",
+                  "label": "Phone"
+                },
+                {
+                  "key": "address",
+                  "label": "Address"
+                }
+              ],
+              "defaultPreset": "reveal",
+              "presets": [
+                {
+                  "id": "reveal",
+                  "label": "Reveal the bug",
+                  "hint": "A different first name and a blank address. Will the old name survive?",
+                  "values": {
+                    "firstName": "Jordan",
+                    "lastName": "Morgan",
+                    "phone": "1234567890",
+                    "address": ""
+                  }
+                },
+                {
+                  "id": "earlier",
+                  "label": "Test that misses it",
+                  "hint": "The same name and a blank address. An early change can hide in plain sight.",
+                  "values": {
+                    "firstName": "Alex",
+                    "lastName": "Morgan",
+                    "phone": "1234567890",
+                    "address": ""
+                  }
+                },
+                {
+                  "id": "valid",
+                  "label": "A valid update",
+                  "hint": "Every value is valid. Both versions should save the whole update.",
+                  "values": {
+                    "firstName": "Jordan",
+                    "lastName": "Lee",
+                    "phone": "0987654321",
+                    "address": "1 Other Road"
+                  }
+                }
+              ]
+            },
+            "revisions": {
+              "original": "25f2b2d",
+              "enhanced": "20f5392"
+            }
+          }
+        </script>
+        <section class="section" id="investigations" aria-labelledby="investigations-title">
+          <div class="section-heading">
+            <p class="section-kicker">Engineering investigations</p>
+            <h2 id="investigations-title">One question, followed to its evidence.</h2>
+          </div>
+          <p class="reading">
+            An investigation takes one behavior in a project, shows what the software did beside what it
+            reported, and gives the change and the tests that tell the two apart.
+          </p>
+          <ul class="resource-list">
+            <li>
+              <div>
+                <strong>Should typing a prompt say the assistant is responding?</strong
+                ><span class="minor">VoiceTerm &middot; Recorded from native tests</span>
+                <p>
+                  VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision
+                  reported “responding” after an insert that submitted nothing. The repair is one condition,
+                  and the existing test could not see the difference.
+                </p>
+              </div>
+              <a
+                class="button"
+                href="voiceterm-delivery.html"
+                aria-label="Open investigation: Should typing a prompt say the assistant is responding?"
+                >Open investigation</a
+              >
+            </li>
+          </ul>
+        </section>
+        <section class="section" id="milestone" aria-labelledby="milestone-title">
+          <div class="section-heading">
+            <p class="section-kicker">CS 499 · Milestone One</p>
+            <h2 id="milestone-title">Review before revision.</h2>
+          </div>
+          <p class="reading">
+            In my original review I walked through how these three projects worked, analyzed the code and
+            planned an improvement for each. The case studies show what changed afterward.
+          </p>
+          <details class="review-recording">
+            <summary>Play the code review here · 26 min 38 sec</summary>
+            <iframe
+              title="CS 499 code review by Justin Guida"
+              loading="lazy"
+              style="width: 100%; aspect-ratio: 16/9; border: 0; display: block"
+              src="https://www.youtube-nocookie.com/embed/KoeVCYkqfKg"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </details>
+          <div class="actions">
+            <a class="button primary" href="https://youtu.be/KoeVCYkqfKg">Watch on YouTube</a>
+          </div>
+          <div class="review-projects">
+            <ul class="resource-list">
+              <li>
+                <div>
+                  <strong>Contact Service</strong
+                  ><span class="minor">Software design and engineering &middot; CS 320</span>
+                  <p>
+                    Defensive copies protect stored contacts from changes through shared references. The
+                    update implementation was already correct; its regression test now detects an incorrect
+                    partial update that earlier inputs could hide.
+                  </p>
+                </div>
+                <a class="button" href="contact-service.html" aria-label="View case study: Contact Service"
+                  >View case study</a
+                >
+              </li>
+              <li>
+                <div>
+                  <strong>Course Advisor</strong
+                  ><span class="minor">Algorithms and data structures &middot; CS 300</span>
+                  <p>
+                    Prerequisites become a usable study order, with clear explanations for cycles, missing
+                    requirements, and the courses blocked by them.
+                  </p>
+                </div>
+                <a class="button" href="course-advisor.html" aria-label="View case study: Course Advisor"
+                  >View case study</a
+                >
+              </li>
+              <li>
+                <div>
+                  <strong>Rescue Animal Dashboard</strong><span class="minor">Databases &middot; CS 340</span>
+                  <p>
+                    Database paging reduces data sent to the browser. Breed counts cover all matches, the map
+                    follows record identity, and database failures get an explicit message.
+                  </p>
+                </div>
+                <a
+                  class="button"
+                  href="mongodb-dashboard.html"
+                  aria-label="View case study: Rescue Animal Dashboard"
+                  >View case study</a
+                >
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-heading">
+            <p class="section-kicker">Related documents</p>
+            <h2>The journal and the plan.</h2>
+          </div>
+          <ul class="resource-list">
+            <li>
+              <div>
+                <strong>Enhancement plan</strong
+                ><span class="minor">Word, 17 KB. Unchanged submitted document.</span>
+              </div>
+              <a
+                class="button"
+                href="../downloads/documents/enhancement-plan.docx"
+                download
+                aria-label="Download Word: Enhancement plan"
+                >Download Word</a
+              >
+            </li>
+            <li>
+              <div>
+                <strong>Code review journal</strong
+                ><span class="minor">Word, 32 KB. Unchanged submitted document.</span>
+              </div>
+              <a
+                class="button"
+                href="../downloads/documents/code-review-journal.docx"
+                download
+                aria-label="Download Word: Code review journal"
+                >Download Word</a
+              >
+            </li>
+          </ul>
+          <p class="notice">
+            The journal describes how I prepared for the review and what I planned to cover.
+          </p>
+        </section>
+      </main>
+      <footer class="footer">
+        <a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
+        <nav aria-label="Footer">
+          <a href="aboutme.html">About</a><a href="contact.html">Contact</a>
+          <a href="downloads.html">Downloads</a>
+          <a
+            class="github-link"
+            href="https://github.com/jguida941"
+            aria-label="GitHub profile"
+            title="GitHub profile"
+            ><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
 MIT License
 
 Copyright (c) 2026 GitHub Inc.
@@ -94,6 +2040,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><svg fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a></nav>
-</footer>
-</div></body></html>
+--><svg
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+              /></svg
+          ></a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

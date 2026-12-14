@@ -1,35 +1,477 @@
 <!doctype html>
 <html lang="en" data-theme="apple-dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them."><meta name="color-scheme" content="dark">
-<title>Course Advisor | Justin Guida</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=27a5aab0b786"><link rel="stylesheet" href="../assets/css/portfolio.css?v=202b7b8f51b9">
-<script src="../assets/js/portfolio.js?v=b0af0084d711" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
-<header class="topbar"><a class="wordmark" href="../index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="../index.html">Portfolio</a><a href="code-review.html">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><div class="breadcrumb"><a href="../index.html#artifacts">Portfolio</a> / Course Advisor</div>
-<header class="case-hero"><p class="eyebrow"><strong>Course Advisor</strong> &middot; Algorithms and data structures &middot; CS 300</p>
-<h1>Finding a course order and explaining what blocks it.</h1><p class="lede">Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them.</p><p class="meta-line">C++20 · Qt Widgets · CMake · CTest · Graph algorithms</p>
-<div class="actions"><a class="button primary" href="#example">Explore example</a><a class="button" href="#narrative">Read narrative</a></div></header><figure class="figure case-lead"><a href="../assets/images/course-advisor-catalog-problems.png" data-image-preview aria-label="Enlarge screenshot: Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken."><img src="../assets/images/course-advisor-catalog-problems.png" alt="Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken." width="1912" height="914"></a><figcaption>Submitted desktop view: the main window makes prerequisite problems visible as soon as the catalog loads.</figcaption></figure>
-<nav class="section-nav" aria-label="Sections of this case study"><a href="#example">Example</a><a href="#overview">Problem</a><a href="#changes">Changes</a><a href="#evidence">Evidence</a><a href="#source">Source</a><a href="#learning">Learning</a><a href="#narrative">Narrative</a><a href="#resources">Resources</a></nav><section class="case-section" id="example"><h2>One catalog, three different reasons</h2><p>The submitted test catalog has seven courses and two deliberate mistakes. A plain check could only say that the order is incomplete. The enhanced core says which courses can be taken, which two form the circular requirement, and which are only waiting.</p>
-<div class="graph-scroll" role="group" aria-label="Prerequisite diagram for the example catalog" tabindex="0">
-<svg class="graph" viewBox="0 0 908 256" role="img" aria-labelledby="graph-title graph-desc">
-<title id="graph-title">Prerequisites in the example catalog</title>
-<desc id="graph-desc">CSCI100 leads to CSCI200, which leads to CSCI300. CSCI300 and CSCI350 each require the other. CSCI400 requires CSCI350. CSCI450 requires CSCI999, which the catalog does not define. MATH201 has no prerequisites.</desc>
-<defs><marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="graph-arrow" d="M0 0 10 5 0 10z"/></marker>
-<marker id="graph-arrow-cycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="graph-arrow cycle" d="M0 0 10 5 0 10z"/></marker></defs>
-<text class="graph-status" x="16" y="22">An arrow points from a prerequisite to the course that requires it.</text>
-<path class="graph-edge" d="M156 72 H196" marker-end="url(#graph-arrow)"/><path class="graph-edge" d="M340 72 H380" marker-end="url(#graph-arrow)"/><path class="graph-edge cycle" d="M496 44 Q546 4 596 44" marker-end="url(#graph-arrow-cycle)"/><path class="graph-edge cycle" d="M596 100 Q546 140 496 100" marker-end="url(#graph-arrow-cycle)"/><path class="graph-edge" d="M708 72 H748" marker-end="url(#graph-arrow)"/><path class="graph-edge" d="M524 200 H564" marker-end="url(#graph-arrow)"/><a class="graph-node ordered" href="#why-CSCI100" aria-label="CSCI100, Introduction to Computer Science: Can be taken. Go to the reported result."><rect x="16" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="30" y="68">CSCI100</text><text class="graph-status" x="30" y="87">Order: 1</text></a><a class="graph-node ordered" href="#why-MATH201" aria-label="MATH201, Discrete Mathematics: Can be taken. Go to the reported result."><rect x="16" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="30" y="196">MATH201</text><text class="graph-status" x="30" y="215">Order: 2</text></a><a class="graph-node ordered" href="#why-CSCI200" aria-label="CSCI200, Data Structures: Can be taken. Go to the reported result."><rect x="200" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="214" y="68">CSCI200</text><text class="graph-status" x="214" y="87">Order: 3</text></a><a class="graph-node cycle" href="#why-CSCI300" aria-label="CSCI300, Algorithms: In the circular requirement. Go to the reported result."><rect x="384" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="398" y="68">CSCI300</text><text class="graph-status" x="398" y="87">In the cycle</text></a><a class="graph-node cycle" href="#why-CSCI350" aria-label="CSCI350, Operating Systems: In the circular requirement. Go to the reported result."><rect x="568" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="582" y="68">CSCI350</text><text class="graph-status" x="582" y="87">In the cycle</text></a><a class="graph-node blocked" href="#why-CSCI400" aria-label="CSCI400, Capstone: Waiting on the circular requirement. Go to the reported result."><rect x="752" y="44" width="140" height="56" rx="12"/><text class="graph-id" x="766" y="68">CSCI400</text><text class="graph-status" x="766" y="87">Waits on the cycle</text></a><a class="graph-node blocked" href="#why-CSCI450" aria-label="CSCI450, Security: Waiting on a missing prerequisite. Go to the reported result."><rect x="568" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="582" y="196">CSCI450</text><text class="graph-status" x="582" y="215">Waits on CSCI999</text></a><g class="graph-node missing"><rect x="384" y="172" width="140" height="56" rx="12"/><text class="graph-id" x="398" y="196">CSCI999</text><text class="graph-status" x="398" y="215">Not in the catalog</text></g></svg></div>
-<p class="minor">Each box states its result in words. Red marks the two courses that require each other, dashed amber marks courses that are only waiting, and the dotted box is a prerequisite the catalog never defines. Select a course to go to its row below.</p>
-<table class="result-table"><caption>What the enhanced core reported for <code>data/catalog-with-prerequisite-errors.csv</code>. Reasons are the core’s own wording.</caption>
-<thead><tr><th scope="col">Course</th><th scope="col">Requires</th><th scope="col">Result</th><th scope="col">Reason reported</th></tr></thead>
-<tbody><tr id="why-CSCI100"><th scope="row">CSCI100<span>Introduction to Computer Science</span></th><td data-label="Requires"><span class="minor">None</span></td><td data-label="Result">Can be taken, position 1 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-MATH201"><th scope="row">MATH201<span>Discrete Mathematics</span></th><td data-label="Requires"><span class="minor">None</span></td><td data-label="Result">Can be taken, position 2 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-CSCI200"><th scope="row">CSCI200<span>Data Structures</span></th><td data-label="Requires">CSCI100</td><td data-label="Result">Can be taken, position 3 of 3</td><td data-label="Reason reported"><span class="minor">None needed</span></td></tr><tr id="why-CSCI300"><th scope="row">CSCI300<span>Algorithms</span></th><td data-label="Requires">CSCI200, CSCI350</td><td data-label="Result">In the circular requirement</td><td data-label="Reason reported">it requires CSCI350, which in turn depends on CSCI300 (a circular requirement)</td></tr><tr id="why-CSCI350"><th scope="row">CSCI350<span>Operating Systems</span></th><td data-label="Requires">CSCI300</td><td data-label="Result">In the circular requirement</td><td data-label="Reason reported">it requires CSCI300, which in turn depends on CSCI350 (a circular requirement)</td></tr><tr id="why-CSCI400"><th scope="row">CSCI400<span>Capstone</span></th><td data-label="Requires">CSCI350</td><td data-label="Result">Waiting on the circular requirement</td><td data-label="Reason reported">it requires CSCI350, which can never be taken</td></tr><tr id="why-CSCI450"><th scope="row">CSCI450<span>Security</span></th><td data-label="Requires">CSCI999</td><td data-label="Result">Waiting on a missing prerequisite</td><td data-label="Reason reported">it requires CSCI999, which is not in the catalog</td></tr></tbody></table>
-<p class="minor">Result of the enhanced C++ core, compiled and run natively for this portfolio on December 12, 2026. It is the same analysis the application displays, but it is not the Qt window and not a browser run.</p></section>
-<section class="case-section" id="overview"><div class="problem"><div><h2>The problem</h2><p>A C++ course-catalog application with a shared core used by a command-line menu and a Qt Widgets dashboard.</p><p>A catalog can contain every referenced prerequisite and still have no valid study order. The original existence checks did not detect circular requirements, and alphabetical display was not a prerequisite schedule.</p></div>
-<div class="guarantee"><p class="section-kicker">The intended guarantee</p><p>A complete order contains every course exactly once, after all of its prerequisites; missing prerequisites and circular requirements must remain visible as reasons an order is incomplete.</p></div></div></section>
-<section class="case-section" id="changes"><h2>What changed</h2><table class="change-table"><thead><tr><th scope="col">Area</th><th scope="col">Original</th><th scope="col">Enhanced</th></tr></thead><tbody><tr><th scope="row">Course order</th><td data-label="Original">Alphabetical listing and prerequisite lookup.</td><td data-label="Enhanced">Kahn’s algorithm produces a deterministic prerequisite order.</td></tr><tr><th scope="row">Circular requirements</th><td data-label="Original">Existing prerequisite references could hide a cycle.</td><td data-label="Enhanced">Iterative Tarjan analysis identifies actual cycle members.</td></tr><tr><th scope="row">Blocked courses</th><td data-label="Original">No distinction between a cycle and a course affected by it.</td><td data-label="Enhanced">Separately identifies courses blocked by cycles, missing prerequisites, or both.</td></tr><tr><th scope="row">Presentation</th><td data-label="Original">Qt and console interfaces lacked the shared course-order result.</td><td data-label="Enhanced">Both interfaces consume the same core result and plain-language reasons.</td></tr></tbody></table><h3>Design decisions</h3><ul><li>Keep catalog storage, scheduling, and explanations in the shared C++ core so both interfaces use the same analysis.</li><li>Represent prerequisite links with adjacency lists and in-degree counts; start the FIFO queue in sorted ID order for repeatable results.</li><li>Run strongly connected component analysis only on unplaced courses to separate actual cycle members from downstream blocked courses.</li><li>Use an explicit traversal stack to handle long prerequisite chains without recursive calls.</li><li>Keep catalogs browsable when dependencies are incomplete, and show loader warnings beside the course-order result.</li></ul><h3>Alternatives I considered</h3><ul class="alternatives"><li><strong>Priority queue for courses that are ready</strong> <span class="minor">Not chosen</span><br>A FIFO queue started in sorted ID order gives the same repeatable order without the extra log factor.</li><li><strong>Recursive strongly connected component search</strong> <span class="minor">Not chosen</span><br>An explicit stack avoids a stack overflow on a long chain of prerequisites.</li><li><strong>Reject a catalog that contains a cycle</strong> <span class="minor">Not chosen</span><br>The catalog still loads and can be browsed; the order view reports the problem.</li><li><strong>Ignore prerequisites that are not in the catalog</strong> <span class="minor">Not chosen</span><br>A missing prerequisite is treated as a requirement that prevents scheduling, so the gap stays visible.</li></ul><p>The graph-building, Kahn, and Tarjan passes are O(V + E), with O(V + E) memory. The submitted design document separately accounts for O(M log M) sorting of M missing-prerequisite messages; these bounds describe the scheduling analysis rather than every operation in the application.</p><figure class="figure"><a href="../assets/images/course-advisor-course-order-problems.png" data-image-preview aria-label="Enlarge screenshot: The Course Order window lists three available courses and explains why four other courses cannot be taken."><img src="../assets/images/course-advisor-course-order-problems.png" alt="The Course Order window lists three available courses and explains why four other courses cannot be taken." width="1472" height="1108" loading="lazy"></a><figcaption>Submitted desktop view: cycle members, downstream dependencies, and a missing prerequisite receive different explanations.</figcaption></figure><figure class="figure"><a href="../assets/images/course-advisor-before-after.png" data-image-preview aria-label="Enlarge screenshot: Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order."><img src="../assets/images/course-advisor-before-after.png" alt="Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order." width="1610" height="1238" loading="lazy"></a><figcaption>Submitted before-and-after comparison. Original application appearance is preserved; this is a recorded image, not a browser application.</figcaption></figure><p class="minor">This is a desktop Qt application. A WebAssembly port is a separate follow-up; no browser runtime is presented here.</p></section>
-<section class="case-section" id="evidence"><h2>Evidence and its limits</h2><div class="evidence"><div class="evidence-row"><strong>Recorded CTest run</strong><div>One test target passed; 16 examples, zero failed checks<p>supplied historical execution log</p></div></div><div class="evidence-row"><strong>Fresh native core check</strong><div>C++20 compilation succeeded; 16 examples, zero failed checks<p>fresh execution during portfolio audit</p><p>Direct native core build only. This does not establish Qt UI, CTest integration, or WebAssembly browser execution.</p></div></div><div class="evidence-row"><strong>Challenge testing</strong><div>The narrative reports six intentionally incorrect changes were detected<p>supplied narrative claim</p></div></div></div><h3>Limits</h3><ul><li>Malformed prerequisite tokens are skipped with a warning rather than preserved as unresolved graph requirements.</li><li>The submitted interface does not display the exact path of a cycle.</li><li>The submitted narrative records the absence of continuous integration at that revision. Later repository changes are outside this case study.</li><li>A native-core test pass does not prove that the Qt application loads inside a browser.</li></ul></section>
-<section class="case-section" id="source"><h2>Inspect the source</h2><p>Open the selected files in their original and enhanced versions. The source package under Resources holds both versions in full.</p>
-<div class="source-list"><details class="source-details"><summary>catalog.cpp <span>original</span></summary><p class="minor">original/src/catalog/catalog.cpp</p><pre tabindex="0" aria-label="original src/catalog/catalog.cpp"><code>#include &quot;catalog/catalog.hpp&quot;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Prerequisites become a usable study order, with clear explanations for cycles, missing requirements, and the courses blocked by them."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Course Advisor | Justin Guida</title>
+    <link rel="stylesheet" href="../assets/css/theme.css?v=738f62763af0" />
+    <link rel="stylesheet" href="../assets/css/portfolio.css?v=a0d3c297e242" />
+    <script src="../assets/js/portfolio.js?v=6b31bd3a5a86" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="../index.html">Justin Guida</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../index.html">Portfolio</a>
+          <a href="code-review.html">Code review</a>
+          <a href="outcomes.html">Outcomes</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="projects.html">More work</a>
+        </nav>
+      </header>
+      <main id="main">
+        <div class="breadcrumb"><a href="../index.html#artifacts">Portfolio</a> / Course Advisor</div>
+        <header class="case-hero">
+          <p class="eyebrow">
+            <strong>Course Advisor</strong> &middot; Algorithms and data structures &middot; CS 300
+          </p>
+          <h1>Finding a course order and explaining what blocks it.</h1>
+          <p class="lede">
+            Prerequisites become a usable study order, with clear explanations for cycles, missing
+            requirements, and the courses blocked by them.
+          </p>
+          <p class="meta-line">C++20 · Qt Widgets · CMake · CTest · Graph algorithms</p>
+          <div class="actions">
+            <a class="button primary" href="#example">Explore example</a
+            ><a class="button" href="#narrative">Read narrative</a>
+          </div>
+        </header>
+        <figure class="figure case-lead">
+          <a
+            href="../assets/images/course-advisor-catalog-problems.png"
+            data-image-preview
+            aria-label="Enlarge screenshot: Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken."
+            ><img
+              src="../assets/images/course-advisor-catalog-problems.png"
+              alt="Course Advisor marks two courses in a circular requirement and two other courses that cannot be taken."
+              width="1912"
+              height="914"
+          /></a>
+          <figcaption>
+            Submitted desktop view: the main window makes prerequisite problems visible as soon as the catalog
+            loads.
+          </figcaption>
+        </figure>
+        <nav class="section-nav" aria-label="Sections of this case study">
+          <a href="#example">Example</a><a href="#overview">Problem</a><a href="#changes">Changes</a
+          ><a href="#evidence">Evidence</a><a href="#source">Source</a><a href="#learning">Learning</a
+          ><a href="#narrative">Narrative</a><a href="#resources">Resources</a>
+        </nav>
+        <section class="case-section" id="example">
+          <h2>One catalog, three different reasons</h2>
+          <p>
+            The submitted test catalog has seven courses and two deliberate mistakes. A plain check could only
+            say that the order is incomplete. The enhanced core says which courses can be taken, which two
+            form the circular requirement, and which are only waiting.
+          </p>
+          <div
+            class="graph-scroll"
+            role="group"
+            aria-label="Prerequisite diagram for the example catalog"
+            tabindex="0"
+          >
+            <svg class="graph" viewBox="0 0 908 256" role="img" aria-labelledby="graph-title graph-desc">
+              <title id="graph-title">Prerequisites in the example catalog</title>
+              <desc id="graph-desc">
+                CSCI100 leads to CSCI200, which leads to CSCI300. CSCI300 and CSCI350 each require the other.
+                CSCI400 requires CSCI350. CSCI450 requires CSCI999, which the catalog does not define. MATH201
+                has no prerequisites.
+              </desc>
+              <defs>
+                <marker
+                  id="graph-arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="8"
+                  markerHeight="8"
+                  orient="auto-start-reverse"
+                >
+                  <path class="graph-arrow" d="M0 0 10 5 0 10z" />
+                </marker>
+                <marker
+                  id="graph-arrow-cycle"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="graph-arrow cycle" d="M0 0 10 5 0 10z" />
+                </marker>
+              </defs>
+              <text class="graph-status" x="16" y="22">
+                An arrow points from a prerequisite to the course that requires it.
+              </text>
+              <path class="graph-edge" d="M156 72 H196" marker-end="url(#graph-arrow)" />
+              <path class="graph-edge" d="M340 72 H380" marker-end="url(#graph-arrow)" />
+              <path class="graph-edge cycle" d="M496 44 Q546 4 596 44" marker-end="url(#graph-arrow-cycle)" />
+              <path
+                class="graph-edge cycle"
+                d="M596 100 Q546 140 496 100"
+                marker-end="url(#graph-arrow-cycle)"
+              />
+              <path class="graph-edge" d="M708 72 H748" marker-end="url(#graph-arrow)" />
+              <path class="graph-edge" d="M524 200 H564" marker-end="url(#graph-arrow)" />
+              <a
+                class="graph-node ordered"
+                href="#why-CSCI100"
+                aria-label="CSCI100, Introduction to Computer Science: Can be taken. Go to the reported result."
+              >
+                <rect x="16" y="44" width="140" height="56" rx="12" />
+                <text class="graph-id" x="30" y="68">CSCI100</text>
+                <text class="graph-status" x="30" y="87">Order: 1</text>
+              </a>
+              <a
+                class="graph-node ordered"
+                href="#why-MATH201"
+                aria-label="MATH201, Discrete Mathematics: Can be taken. Go to the reported result."
+              >
+                <rect x="16" y="172" width="140" height="56" rx="12" />
+                <text class="graph-id" x="30" y="196">MATH201</text>
+                <text class="graph-status" x="30" y="215">Order: 2</text>
+              </a>
+              <a
+                class="graph-node ordered"
+                href="#why-CSCI200"
+                aria-label="CSCI200, Data Structures: Can be taken. Go to the reported result."
+              >
+                <rect x="200" y="44" width="140" height="56" rx="12" />
+                <text class="graph-id" x="214" y="68">CSCI200</text>
+                <text class="graph-status" x="214" y="87">Order: 3</text>
+              </a>
+              <a
+                class="graph-node cycle"
+                href="#why-CSCI300"
+                aria-label="CSCI300, Algorithms: In the circular requirement. Go to the reported result."
+              >
+                <rect x="384" y="44" width="140" height="56" rx="12" />
+                <text class="graph-id" x="398" y="68">CSCI300</text>
+                <text class="graph-status" x="398" y="87">In the cycle</text>
+              </a>
+              <a
+                class="graph-node cycle"
+                href="#why-CSCI350"
+                aria-label="CSCI350, Operating Systems: In the circular requirement. Go to the reported result."
+              >
+                <rect x="568" y="44" width="140" height="56" rx="12" />
+                <text class="graph-id" x="582" y="68">CSCI350</text>
+                <text class="graph-status" x="582" y="87">In the cycle</text>
+              </a>
+              <a
+                class="graph-node blocked"
+                href="#why-CSCI400"
+                aria-label="CSCI400, Capstone: Waiting on the circular requirement. Go to the reported result."
+              >
+                <rect x="752" y="44" width="140" height="56" rx="12" />
+                <text class="graph-id" x="766" y="68">CSCI400</text>
+                <text class="graph-status" x="766" y="87">Waits on the cycle</text>
+              </a>
+              <a
+                class="graph-node blocked"
+                href="#why-CSCI450"
+                aria-label="CSCI450, Security: Waiting on a missing prerequisite. Go to the reported result."
+              >
+                <rect x="568" y="172" width="140" height="56" rx="12" />
+                <text class="graph-id" x="582" y="196">CSCI450</text>
+                <text class="graph-status" x="582" y="215">Waits on CSCI999</text>
+              </a>
+              <g class="graph-node missing">
+                <rect x="384" y="172" width="140" height="56" rx="12" />
+                <text class="graph-id" x="398" y="196">CSCI999</text>
+                <text class="graph-status" x="398" y="215">Not in the catalog</text>
+              </g>
+            </svg>
+          </div>
+          <p class="minor">
+            Each box states its result in words. Red marks the two courses that require each other, dashed
+            amber marks courses that are only waiting, and the dotted box is a prerequisite the catalog never
+            defines. Select a course to go to its row below.
+          </p>
+          <table class="result-table">
+            <caption>
+              What the enhanced core reported for
+              <code>data/catalog-with-prerequisite-errors.csv</code
+              >. Reasons are the core’s own wording.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Course</th>
+                <th scope="col">Requires</th>
+                <th scope="col">Result</th>
+                <th scope="col">Reason reported</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="why-CSCI100">
+                <th scope="row">CSCI100<span>Introduction to Computer Science</span></th>
+                <td data-label="Requires"><span class="minor">None</span></td>
+                <td data-label="Result">Can be taken, position 1 of 3</td>
+                <td data-label="Reason reported"><span class="minor">None needed</span></td>
+              </tr>
+              <tr id="why-MATH201">
+                <th scope="row">MATH201<span>Discrete Mathematics</span></th>
+                <td data-label="Requires"><span class="minor">None</span></td>
+                <td data-label="Result">Can be taken, position 2 of 3</td>
+                <td data-label="Reason reported"><span class="minor">None needed</span></td>
+              </tr>
+              <tr id="why-CSCI200">
+                <th scope="row">CSCI200<span>Data Structures</span></th>
+                <td data-label="Requires">CSCI100</td>
+                <td data-label="Result">Can be taken, position 3 of 3</td>
+                <td data-label="Reason reported"><span class="minor">None needed</span></td>
+              </tr>
+              <tr id="why-CSCI300">
+                <th scope="row">CSCI300<span>Algorithms</span></th>
+                <td data-label="Requires">CSCI200, CSCI350</td>
+                <td data-label="Result">In the circular requirement</td>
+                <td data-label="Reason reported">
+                  it requires CSCI350, which in turn depends on CSCI300 (a circular requirement)
+                </td>
+              </tr>
+              <tr id="why-CSCI350">
+                <th scope="row">CSCI350<span>Operating Systems</span></th>
+                <td data-label="Requires">CSCI300</td>
+                <td data-label="Result">In the circular requirement</td>
+                <td data-label="Reason reported">
+                  it requires CSCI300, which in turn depends on CSCI350 (a circular requirement)
+                </td>
+              </tr>
+              <tr id="why-CSCI400">
+                <th scope="row">CSCI400<span>Capstone</span></th>
+                <td data-label="Requires">CSCI350</td>
+                <td data-label="Result">Waiting on the circular requirement</td>
+                <td data-label="Reason reported">it requires CSCI350, which can never be taken</td>
+              </tr>
+              <tr id="why-CSCI450">
+                <th scope="row">CSCI450<span>Security</span></th>
+                <td data-label="Requires">CSCI999</td>
+                <td data-label="Result">Waiting on a missing prerequisite</td>
+                <td data-label="Reason reported">it requires CSCI999, which is not in the catalog</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="minor">
+            Result of the enhanced C++ core, compiled and run natively for this portfolio on December 12,
+            2026. It is the same analysis the application displays, but it is not the Qt window and not a
+            browser run.
+          </p>
+        </section>
+        <section class="case-section" id="overview">
+          <div class="problem">
+            <div>
+              <h2>The problem</h2>
+              <p>
+                A C++ course-catalog application with a shared core used by a command-line menu and a Qt
+                Widgets dashboard.
+              </p>
+              <p>
+                A catalog can contain every referenced prerequisite and still have no valid study order. The
+                original existence checks did not detect circular requirements, and alphabetical display was
+                not a prerequisite schedule.
+              </p>
+            </div>
+            <div class="guarantee">
+              <p class="section-kicker">The intended guarantee</p>
+              <p>
+                A complete order contains every course exactly once, after all of its prerequisites; missing
+                prerequisites and circular requirements must remain visible as reasons an order is incomplete.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="case-section" id="changes">
+          <h2>What changed</h2>
+          <table class="change-table">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Original</th>
+                <th scope="col">Enhanced</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Course order</th>
+                <td data-label="Original">Alphabetical listing and prerequisite lookup.</td>
+                <td data-label="Enhanced">Kahn’s algorithm produces a deterministic prerequisite order.</td>
+              </tr>
+              <tr>
+                <th scope="row">Circular requirements</th>
+                <td data-label="Original">Existing prerequisite references could hide a cycle.</td>
+                <td data-label="Enhanced">Iterative Tarjan analysis identifies actual cycle members.</td>
+              </tr>
+              <tr>
+                <th scope="row">Blocked courses</th>
+                <td data-label="Original">No distinction between a cycle and a course affected by it.</td>
+                <td data-label="Enhanced">
+                  Separately identifies courses blocked by cycles, missing prerequisites, or both.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Presentation</th>
+                <td data-label="Original">
+                  Qt and console interfaces lacked the shared course-order result.
+                </td>
+                <td data-label="Enhanced">
+                  Both interfaces consume the same core result and plain-language reasons.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Design decisions</h3>
+          <ul>
+            <li>
+              Keep catalog storage, scheduling, and explanations in the shared C++ core so both interfaces use
+              the same analysis.
+            </li>
+            <li>
+              Represent prerequisite links with adjacency lists and in-degree counts; start the FIFO queue in
+              sorted ID order for repeatable results.
+            </li>
+            <li>
+              Run strongly connected component analysis only on unplaced courses to separate actual cycle
+              members from downstream blocked courses.
+            </li>
+            <li>
+              Use an explicit traversal stack to handle long prerequisite chains without recursive calls.
+            </li>
+            <li>
+              Keep catalogs browsable when dependencies are incomplete, and show loader warnings beside the
+              course-order result.
+            </li>
+          </ul>
+          <h3>Alternatives I considered</h3>
+          <ul class="alternatives">
+            <li>
+              <strong>Priority queue for courses that are ready</strong> <span class="minor">Not chosen</span
+              ><br />A FIFO queue started in sorted ID order gives the same repeatable order without the extra
+              log factor.
+            </li>
+            <li>
+              <strong>Recursive strongly connected component search</strong>
+              <span class="minor">Not chosen</span><br />An explicit stack avoids a stack overflow on a long
+              chain of prerequisites.
+            </li>
+            <li>
+              <strong>Reject a catalog that contains a cycle</strong> <span class="minor">Not chosen</span
+              ><br />The catalog still loads and can be browsed; the order view reports the problem.
+            </li>
+            <li>
+              <strong>Ignore prerequisites that are not in the catalog</strong>
+              <span class="minor">Not chosen</span><br />A missing prerequisite is treated as a requirement
+              that prevents scheduling, so the gap stays visible.
+            </li>
+          </ul>
+          <p>
+            The graph-building, Kahn, and Tarjan passes are O(V + E), with O(V + E) memory. The submitted
+            design document separately accounts for O(M log M) sorting of M missing-prerequisite messages;
+            these bounds describe the scheduling analysis rather than every operation in the application.
+          </p>
+          <figure class="figure">
+            <a
+              href="../assets/images/course-advisor-course-order-problems.png"
+              data-image-preview
+              aria-label="Enlarge screenshot: The Course Order window lists three available courses and explains why four other courses cannot be taken."
+              ><img
+                src="../assets/images/course-advisor-course-order-problems.png"
+                alt="The Course Order window lists three available courses and explains why four other courses cannot be taken."
+                width="1472"
+                height="1108"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Submitted desktop view: cycle members, downstream dependencies, and a missing prerequisite
+              receive different explanations.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <a
+              href="../assets/images/course-advisor-before-after.png"
+              data-image-preview
+              aria-label="Enlarge screenshot: Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order."
+              ><img
+                src="../assets/images/course-advisor-before-after.png"
+                alt="Original Course Advisor beside enhanced views showing cycles, blocked courses, and a valid eight-course order."
+                width="1610"
+                height="1238"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Submitted before-and-after comparison. Original application appearance is preserved; this is a
+              recorded image, not a browser application.
+            </figcaption>
+          </figure>
+          <p class="minor">
+            This is a desktop Qt application. A WebAssembly port is a separate follow-up; no browser runtime
+            is presented here.
+          </p>
+        </section>
+        <section class="case-section" id="evidence">
+          <h2>Evidence and its limits</h2>
+          <div class="evidence">
+            <div class="evidence-row">
+              <strong>Recorded CTest run</strong>
+              <div>
+                One test target passed; 16 examples, zero failed checks
+                <p>supplied historical execution log</p>
+              </div>
+            </div>
+            <div class="evidence-row">
+              <strong>Fresh native core check</strong>
+              <div>
+                C++20 compilation succeeded; 16 examples, zero failed checks
+                <p>fresh execution during portfolio audit</p>
+                <p>
+                  Direct native core build only. This does not establish Qt UI, CTest integration, or
+                  WebAssembly browser execution.
+                </p>
+              </div>
+            </div>
+            <div class="evidence-row">
+              <strong>Challenge testing</strong>
+              <div>
+                The narrative reports six intentionally incorrect changes were detected
+                <p>supplied narrative claim</p>
+              </div>
+            </div>
+          </div>
+          <h3>Limits</h3>
+          <ul>
+            <li>
+              Malformed prerequisite tokens are skipped with a warning rather than preserved as unresolved
+              graph requirements.
+            </li>
+            <li>The submitted interface does not display the exact path of a cycle.</li>
+            <li>
+              The submitted narrative records the absence of continuous integration at that revision. Later
+              repository changes are outside this case study.
+            </li>
+            <li>A native-core test pass does not prove that the Qt application loads inside a browser.</li>
+          </ul>
+        </section>
+        <section class="case-section" id="source">
+          <h2>Inspect the source</h2>
+          <p>
+            Open the selected files in their original and enhanced versions. The source package under
+            Resources holds both versions in full.
+          </p>
+          <div class="source-list">
+            <details class="source-details">
+              <summary>catalog.cpp <span>original</span></summary>
+              <p class="minor">original/src/catalog/catalog.cpp</p>
+              <pre
+                tabindex="0"
+                aria-label="original src/catalog/catalog.cpp"
+              ><code>#include &quot;catalog/catalog.hpp&quot;
 
 #include &lt;algorithm&gt;
 #include &lt;cctype&gt;
@@ -272,7 +714,15 @@ const Course* Catalog::get(const std::string&amp; id) const {
 std::vector&lt;std::string&gt; Catalog::ids() const {
     return sortedCourseIds;
 }
-</code></pre></details><details class="source-details"><summary>catalog.cpp <span>enhanced</span></summary><p class="minor">enhanced/src/catalog/catalog.cpp</p><pre tabindex="0" aria-label="enhanced src/catalog/catalog.cpp"><code>#include &quot;catalog/catalog.hpp&quot;
+</code></pre>
+            </details>
+            <details class="source-details">
+              <summary>catalog.cpp <span>enhanced</span></summary>
+              <p class="minor">enhanced/src/catalog/catalog.cpp</p>
+              <pre
+                tabindex="0"
+                aria-label="enhanced src/catalog/catalog.cpp"
+              ><code>#include &quot;catalog/catalog.hpp&quot;
 
 #include &lt;algorithm&gt;
 #include &lt;cctype&gt;
@@ -515,7 +965,21 @@ const Course* Catalog::get(const std::string&amp; id) const {
 std::vector&lt;std::string&gt; Catalog::ids() const {
     return sortedCourseIds;
 }
-</code></pre></details><details class="source-details"><summary>schedule.cpp <span>original</span></summary><p class="minor">This file was introduced by the enhancement and is not part of the original snapshot.</p></details><details class="source-details"><summary>schedule.cpp <span>enhanced</span></summary><p class="minor">enhanced/src/catalog/schedule.cpp</p><pre tabindex="0" aria-label="enhanced src/catalog/schedule.cpp"><code>#include &quot;catalog/schedule.hpp&quot;
+</code></pre>
+            </details>
+            <details class="source-details">
+              <summary>schedule.cpp <span>original</span></summary>
+              <p class="minor">
+                This file was introduced by the enhancement and is not part of the original snapshot.
+              </p>
+            </details>
+            <details class="source-details">
+              <summary>schedule.cpp <span>enhanced</span></summary>
+              <p class="minor">enhanced/src/catalog/schedule.cpp</p>
+              <pre
+                tabindex="0"
+                aria-label="enhanced src/catalog/schedule.cpp"
+              ><code>#include &quot;catalog/schedule.hpp&quot;
 
 #include &lt;algorithm&gt;
 #include &lt;cstddef&gt;
@@ -730,7 +1194,18 @@ CourseSchedule buildSchedule(const Catalog&amp; catalog) {
     }
     return schedule;
 }
-</code></pre></details><details class="source-details"><summary>schedule.hpp <span>original</span></summary><p class="minor">This file was introduced by the enhancement and is not part of the original snapshot.</p></details><details class="source-details"><summary>schedule.hpp <span>enhanced</span></summary><p class="minor">enhanced/include/catalog/schedule.hpp</p><pre tabindex="0" aria-label="enhanced include/catalog/schedule.hpp"><code>#pragma once
+</code></pre>
+            </details>
+            <details class="source-details">
+              <summary>schedule.hpp <span>original</span></summary>
+              <p class="minor">
+                This file was introduced by the enhancement and is not part of the original snapshot.
+              </p>
+            </details>
+            <details class="source-details">
+              <summary>schedule.hpp <span>enhanced</span></summary>
+              <p class="minor">enhanced/include/catalog/schedule.hpp</p>
+              <pre tabindex="0" aria-label="enhanced include/catalog/schedule.hpp"><code>#pragma once
 
 #include &quot;catalog/catalog.hpp&quot;
 
@@ -783,86 +1258,342 @@ CourseSchedule buildSchedule(const Catalog&amp; catalog);
  */
 std::vector&lt;std::string&gt; reasonsCannotBeTaken(const Catalog&amp; catalog, const CourseSchedule&amp; schedule,
                                               const std::string&amp; courseId);
-</code></pre></details><details class="disclosure"><summary>Source identities</summary>
-<p class="minor">Original: <code>7b2b0c4986e76adac8bb37fcdf45806c3fe30843</code><br>Enhanced: <code>e7db1e35c345e4a26afee40ac71b850f1c07f494</code></p></details></div></section>
-<section class="case-section" id="learning"><h2>What I learned</h2><p>Detecting that an order is incomplete did not explain which courses caused the problem. Review showed that the initial tests still accepted two incorrect cycle detectors, so I added cases that distinguish the results more carefully. I also moved the result into the main window and used plain-language reasons, because a correct analysis helps when the user can find and understand it.</p><h3>Course-outcome connections</h3><ul><li><strong>Outcome 3</strong>: Graph representation, topological ordering, strongly connected components, and explicit complexity trade-offs.</li><li><strong>Outcome 4</strong>: A reusable C++ library with CMake targets and CTest examples shared across two interfaces.</li><li><strong>Outcome 5</strong>: Missing prerequisites and loader warnings cannot silently become an apparently complete schedule.</li><li><strong>Outcome 2</strong>: Plain-language explanations, screenshots, a user guide, and an algorithm design document.</li></ul>
-<p class="minor">These links identify supporting evidence; they are not a claim that every outcome has been fully demonstrated. <a href="outcomes.html">See the complete mapping.</a></p></section>
-<section class="case-section" id="narrative"><p class="section-kicker">Submitted narrative, unchanged &middot; 2026-11-29</p><h2>The full narrative</h2>
-<p>Reviewed for public presentation and retained byte-for-byte from the submitted Word document.</p><details class="reader"><summary>Read the narrative <span>about 1,800 words</span></summary>
-<div class="narrative-body"><h2 id="course-advisor-source-p1">Milestone Three: Enhancement Two Narrative</h2>
-<p id="course-advisor-source-p2">Algorithms and Data Structures: CS 300 Course Advisor</p>
-<p id="course-advisor-source-p3">Justin Guida</p>
-<p id="course-advisor-source-p4">CS 499 Computer Science Capstone</p>
-<p id="course-advisor-source-p5">November 29, 2026</p>
-<h3 id="course-advisor-source-p6">The Artifact</h3>
-<p id="course-advisor-source-p7">The artifact is the Course Advisor, a C++ program I built in CS 300, Data Structures and Algorithms: Analysis and Design. </p>
-<p id="course-advisor-source-p8">The version I reviewed in Milestone One is from October 19, 2025. It reads a course catalog from a CSV file, where each line holds a course ID, a title, and its prerequisites, and lets an advisor list every course in order and look up any course&#x27;s prerequisites. </p>
-<p id="course-advisor-source-p9">A shared catalog library stores the courses in a std::unordered_map keyed by normalized course ID and keeps a sorted list of IDs for display. Two programs use that library: the original command-line menu and a Qt Widgets dashboard I added later.</p>
-<p id="course-advisor-source-p10">It is built with CMake as three targets: catalog_core, advisor_cli, and advisor_gui. The enhancement adds a fourth target, schedule_tests, which runs under CTest.</p>
-<h3 id="course-advisor-source-p11">Why I Selected It and How It Was Improved</h3>
-<p id="course-advisor-source-p12">I chose this project because it held prerequisite data but never used it as a graph. My Milestone One review showed that the program checked whether each prerequisite existed, but not whether a student could actually take the courses in some order. </p>
-<p id="course-advisor-source-p13">Those are different properties. In a catalog where two courses require each other, both references exist, so the loader reported zero warnings and zero missing prerequisites, yet neither course can ever be taken first. The program also only listed courses alphabetically, which is easy to mistake for a study order.</p>
-<p id="course-advisor-source-p14">Following the plan from my code review, I made these changes:</p>
-<ul>
-<li id="course-advisor-source-p15">Prerequisite order in the shared core: </li>
-<li id="course-advisor-source-p16">A new function, buildSchedule, orders the catalog so that every prerequisite comes before the courses that require it. It lives in catalog_core, so both front ends get the same answer.</li>
-<li id="course-advisor-source-p17">Kahn&#x27;s algorithm:</li>
-<li id="course-advisor-source-p18">It builds an adjacency list from each prerequisite to the courses that need it, counts how many prerequisites each course still waits on, and uses a FIFO queue of courses whose count has reached zero. </li>
-<li id="course-advisor-source-p19">The queue starts in sorted ID order, so the same catalog always produces the same order. This runs in O(V + E) time for V courses and E prerequisite links.</li>
-<li id="course-advisor-source-p20">Honest results when no order exists:  </li>
-<li id="course-advisor-source-p21">The result says whether the order is complete. A course whose prerequisite is not in the catalog is never placed, so missing data cannot turn into a schedule that looks complete.</li>
-<li id="course-advisor-source-p22">Cycle members versus blocked courses:</li>
-<li id="course-advisor-source-p23">When courses are left over, Tarjan&#x27;s strongly connected components algorithm runs over only those courses. A group of two or more courses, or a course that requires itself, is a cycle. Every other leftover course is reported as blocked, along with whether it waits on a cycle, on a missing prerequisite, or both. </li>
-<li id="course-advisor-source-p24">This keeps a course that merely sits downstream of a cycle from being blamed as part of it. The traversal is iterative, so a long prerequisite chain cannot overflow the call stack.</li>
-<li id="course-advisor-source-p25">Visible in the Qt dashboard:</li>
-<li id="course-advisor-source-p26">After every load, a line under the search box says whether every course can be taken, or how many can never be taken. </li>
-<li id="course-advisor-source-p27">Those courses are marked in the list: red for courses in a circular requirement, yellow for courses stopped by one of those or by a missing prerequisite. </li>
-<li id="course-advisor-source-p28">The Show Course Order button opens the full order when one exists; otherwise it lists the courses that can be taken, in order, and for each one that cannot, the course that stops it. Load warnings appear beside the order, so data the loader skipped is never hidden.</li>
-<li id="course-advisor-source-p29">The same answer in the console:</li>
-<li id="course-advisor-source-p30">A new menu option, 5, prints the same result. The plain-language reasons come from one function in the shared core, reasonsCannotBeTaken, so both programs explain a problem in the same words.</li>
-<li id="course-advisor-source-p31">Loading is unchanged: </li>
-<li id="course-advisor-source-p32">A catalog with a cycle still loads and can be browsed, as I decided in my plan. The order view reports the problem instead of rejecting the file.</li>
-<li id="course-advisor-source-p33">Tests:</li>
-<li id="course-advisor-source-p34">schedule_tests has 16 examples. It covers each example from my plan: a chain, a branching graph, independent courses, a self-cycle, a two-course cycle with courses downstream of it, and an unknown prerequisite.  </li>
-<li id="course-advisor-source-p35">It adds examples that decide which courses are on a cycle (a missing prerequisite upstream of a cycle, a course between two cycles, and a cycle with a cross link and its mirror image), a course blocked for both reasons, a malformed prerequisite, an empty file, the wording of the reasons, and the provided catalog. </li>
-<li id="course-advisor-source-p36">Every example that expects a complete order checks it against the property itself, so every course must appear exactly once and after all of its prerequisites.</li>
-<li id="course-advisor-source-p39">The components that best show my skills:</li>
-<li id="course-advisor-source-p40">Are the choice of graph representation (adjacency lists with in-degree counts instead of repeated scans of the catalog), the use of two classic algorithms where each fits (Kahn&#x27;s algorithm for ordering, strongly connected components for diagnosis), and the decision to keep the analysis in the shared core so the user interface only presents it. </li>
-</ul>
-<p id="course-advisor-source-p41">The work was done on GitHub its own branches, linked to issues, and reviewed through pull requests.</p>
-<h3 id="course-advisor-source-p42">Course Outcomes</h3>
-<p id="course-advisor-source-p43">In Module One I planned for this enhancement to show algorithmic reasoning and design trade-offs, appropriate engineering tools, and a security mindset about data, with professional communication through the documentation. I believe I met each of them.</p>
-<ul>
-<li id="course-advisor-source-p44">Algorithms and trade-offs:</li>
-<li id="course-advisor-source-p45">Kahn&#x27;s algorithm gives a linear-time order and detects that a cycle exists, but on its own it cannot say which leftover courses are on the cycle.</li>
-<li id="course-advisor-source-p46"> A simpler approach would label every leftover course a cycle member, which is wrong for courses that only depend on one. </li>
-<li id="course-advisor-source-p47">I added a strongly connected components pass over the leftover courses only, which keeps the whole analysis O(V + E). I also chose a FIFO queue seeded in sorted order over a priority queue: the order stays deterministic without the extra log factor.</li>
-<li id="course-advisor-source-p48">Engineering tools:</li>
-<li id="course-advisor-source-p49">I used CMake targets to keep the algorithm in a library separate from the interfaces, CTest for the examples, compiler warnings (-Wall -Wextra) with a clean build, and an out-of-tree build after removing generated build files from version control.</li>
-<li id="course-advisor-source-p50">Security mindset:</li>
-<li id="course-advisor-source-p51">I treated incomplete data as a risk to the user. </li>
-<li id="course-advisor-source-p52">A schedule built from a catalog with a missing or dropped prerequisite could tell a student to take a course they are not ready for. So a missing prerequisite always blocks its course, and load warnings are shown beside the order.</li>
-<li id="course-advisor-source-p53">Communication:</li>
-<li id="course-advisor-source-p54">The README shows the result with screenshots of both programs, a user guide explains how to use them, and a design document explains the data structures, the algorithm, its complexity, and its limits. Both programs state in plain words why a course can never be taken.</li>
-</ul>
-<p id="course-advisor-source-p56">My outcome plan has not changed. The outcome on collaborative environments is not the focus of this artifact. I plan to show it through my code review and the issue and pull request workflow in my ePortfolio.</p>
-<h3 id="course-advisor-source-p57">Reflection</h3>
-<p id="course-advisor-source-p58">The biggest lesson I learned was that detecting a problem and explaining it are two different things. Kahn&#x27;s algorithm can quickly determine that a complete course order is not possible, but it does not necessarily tell you why. One of my tests demonstrated this using a two-course cycle with other courses that depended on it. Those other courses were not actually part of the cycle; they simply could not move forward because of it. To make that distinction, I added a second algorithm that runs only on the remaining courses, while maintaining linear time complexity.</p>
-<p id="course-advisor-source-p59">I also took a test-first approach to developing this enhancement. I started by declaring buildSchedule with an empty body, writing my tests, and verifying that they failed for the expected reasons. Once I implemented the algorithm, I ran those same tests without modifying them. I then intentionally introduced six realistic defects into the implementation to see whether my tests could detect them. These included ignoring a missing prerequisite, incorrectly identifying every remaining course as part of a cycle, overlooking a course that requires itself, and releasing a course before all its prerequisites were satisfied. The tests successfully caught each of these defects.</p>
-<p id="course-advisor-source-p60">An independent review of my pull request helped me identify two additional problems. The first was that opening a catalog through the command line discarded warnings from the loader. This meant that a catalog with skipped prerequisites could appear to have a valid course order without notifying the user. I fixed this by having every way of opening a catalog use the same loading function. The review also revealed that some of my original tests could not distinguish a correct cycle detector from two incorrect implementations. I added three more tests to address this. Both experiences reinforced an important lesson for me: passing tests does not necessarily mean the implementation is correct. The tests themselves need to be capable of detecting incorrect behavior.</p>
-<p id="course-advisor-source-p61">Another lesson I learned was that even a technically correct result is not particularly useful if the user cannot easily find or understand it. In my initial demonstration, the course order was hidden behind a menu, and the dialog used technical terms such as &quot;cycle members&quot; and &quot;blocked.&quot; Someone opening a catalog with prerequisite problems would not immediately notice anything different from the original program. I moved the results into the main window, rewrote the messages in plain language, identified the specific courses preventing others from moving forward, and made the same functionality available through the console menu.</p>
-<p id="course-advisor-source-p62">There were also several challenges throughout development. Tarjan&#x27;s algorithm is typically implemented recursively, but I used an explicit stack to prevent a long chain of prerequisites from causing a stack overflow. I also had to decide how to handle missing prerequisites and chose to treat them as requirements that prevent a course from being scheduled rather than simply ignoring them. Before implementing the enhancement, I removed hundreds of generated build files that were being tracked in the repository, making the actual code changes easier to review.</p>
-<p id="course-advisor-source-p63">Although the enhancement is functional, there are still areas that could be improved. The loader currently skips malformed prerequisite tokens and generates a warning rather than preserving them as unresolved requirements. The interface does not yet display the exact path of a cycle, and the repository does not have continuous integration in place.</p>
-<p id="course-advisor-source-p64">Overall, this enhancement helped me better understand the importance of algorithm design, test effectiveness, independent review, and usability. It also reinforced that developing reliable software involves more than getting an implementation to work. It requires verifying that it behaves correctly, communicating its results clearly, and recognizing its limitations.</p>
-<p id="course-advisor-source-p65">My next step is to incorporate your feedback and if needed, refine the enhancement before publishing it in my ePortfolio.</p>
-</div></details></section>
-<section class="case-section" id="resources"><h2>Resources</h2><ul class="resource-list"><li><div><strong>Source package</strong><span class="minor">ZIP, 777 KB. Original and enhanced source, change record, and export notes.</span></div><a class="button" href="../downloads/source/course-advisor-source.zip" download aria-label="Download source: Course Advisor (ZIP)">Download source</a></li><li><div><strong>Narrative</strong><span class="minor">Word, 21 KB. Submitted narrative, unchanged.</span></div><a class="button" href="../downloads/documents/course-advisor-narrative.docx" download aria-label="Download Word: Course Advisor narrative">Download Word</a></li></ul>
-<p class="minor"><a href="downloads.html">All course materials</a></p></section></main>
-<footer class="footer">
-<a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
-<nav aria-label="Footer"><a href="aboutme.html">About</a><a href="contact.html">Contact</a>
-<a href="downloads.html">Downloads</a>
-<a class="github-link" href="https://github.com/jguida941" aria-label="GitHub profile" title="GitHub profile"><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
+</code></pre>
+            </details>
+            <details class="disclosure">
+              <summary>Source identities</summary>
+              <p class="minor">
+                Original: <code>7b2b0c4986e76adac8bb37fcdf45806c3fe30843</code><br />Enhanced:
+                <code>e7db1e35c345e4a26afee40ac71b850f1c07f494</code>
+              </p>
+            </details>
+          </div>
+        </section>
+        <section class="case-section" id="learning">
+          <h2>What I learned</h2>
+          <p>
+            Detecting that an order is incomplete did not explain which courses caused the problem. Review
+            showed that the initial tests still accepted two incorrect cycle detectors, so I added cases that
+            distinguish the results more carefully. I also moved the result into the main window and used
+            plain-language reasons, because a correct analysis helps when the user can find and understand it.
+          </p>
+          <h3>Course-outcome connections</h3>
+          <ul>
+            <li>
+              <strong>Outcome 3</strong>: Graph representation, topological ordering, strongly connected
+              components, and explicit complexity trade-offs.
+            </li>
+            <li>
+              <strong>Outcome 4</strong>: A reusable C++ library with CMake targets and CTest examples shared
+              across two interfaces.
+            </li>
+            <li>
+              <strong>Outcome 5</strong>: Missing prerequisites and loader warnings cannot silently become an
+              apparently complete schedule.
+            </li>
+            <li>
+              <strong>Outcome 2</strong>: Plain-language explanations, screenshots, a user guide, and an
+              algorithm design document.
+            </li>
+          </ul>
+          <p class="minor">
+            These links identify supporting evidence; they are not a claim that every outcome has been fully
+            demonstrated. <a href="outcomes.html">See the complete mapping.</a>
+          </p>
+        </section>
+        <section class="case-section" id="narrative">
+          <p class="section-kicker">Submitted narrative, unchanged &middot; 2026-11-29</p>
+          <h2>The full narrative</h2>
+          <p>Reviewed for public presentation and retained byte-for-byte from the submitted Word document.</p>
+          <details class="reader">
+            <summary>Read the narrative <span>about 1,800 words</span></summary>
+            <div class="narrative-body">
+              <h2 id="course-advisor-source-p1">Milestone Three: Enhancement Two Narrative</h2>
+              <p id="course-advisor-source-p2">Algorithms and Data Structures: CS 300 Course Advisor</p>
+              <p id="course-advisor-source-p3">Justin Guida</p>
+              <p id="course-advisor-source-p4">CS 499 Computer Science Capstone</p>
+              <p id="course-advisor-source-p5">November 29, 2026</p>
+              <h3 id="course-advisor-source-p6">The Artifact</h3>
+              <p id="course-advisor-source-p7">
+                The artifact is the Course Advisor, a C++ program I built in CS 300, Data Structures and
+                Algorithms: Analysis and Design.
+              </p>
+              <p id="course-advisor-source-p8">
+                The version I reviewed in Milestone One is from October 19, 2025. It reads a course catalog
+                from a CSV file, where each line holds a course ID, a title, and its prerequisites, and lets
+                an advisor list every course in order and look up any course&#x27;s prerequisites.
+              </p>
+              <p id="course-advisor-source-p9">
+                A shared catalog library stores the courses in a std::unordered_map keyed by normalized course
+                ID and keeps a sorted list of IDs for display. Two programs use that library: the original
+                command-line menu and a Qt Widgets dashboard I added later.
+              </p>
+              <p id="course-advisor-source-p10">
+                It is built with CMake as three targets: catalog_core, advisor_cli, and advisor_gui. The
+                enhancement adds a fourth target, schedule_tests, which runs under CTest.
+              </p>
+              <h3 id="course-advisor-source-p11">Why I Selected It and How It Was Improved</h3>
+              <p id="course-advisor-source-p12">
+                I chose this project because it held prerequisite data but never used it as a graph. My
+                Milestone One review showed that the program checked whether each prerequisite existed, but
+                not whether a student could actually take the courses in some order.
+              </p>
+              <p id="course-advisor-source-p13">
+                Those are different properties. In a catalog where two courses require each other, both
+                references exist, so the loader reported zero warnings and zero missing prerequisites, yet
+                neither course can ever be taken first. The program also only listed courses alphabetically,
+                which is easy to mistake for a study order.
+              </p>
+              <p id="course-advisor-source-p14">
+                Following the plan from my code review, I made these changes:
+              </p>
+              <ul>
+                <li id="course-advisor-source-p15">Prerequisite order in the shared core:</li>
+                <li id="course-advisor-source-p16">
+                  A new function, buildSchedule, orders the catalog so that every prerequisite comes before
+                  the courses that require it. It lives in catalog_core, so both front ends get the same
+                  answer.
+                </li>
+                <li id="course-advisor-source-p17">Kahn&#x27;s algorithm:</li>
+                <li id="course-advisor-source-p18">
+                  It builds an adjacency list from each prerequisite to the courses that need it, counts how
+                  many prerequisites each course still waits on, and uses a FIFO queue of courses whose count
+                  has reached zero.
+                </li>
+                <li id="course-advisor-source-p19">
+                  The queue starts in sorted ID order, so the same catalog always produces the same order.
+                  This runs in O(V + E) time for V courses and E prerequisite links.
+                </li>
+                <li id="course-advisor-source-p20">Honest results when no order exists:</li>
+                <li id="course-advisor-source-p21">
+                  The result says whether the order is complete. A course whose prerequisite is not in the
+                  catalog is never placed, so missing data cannot turn into a schedule that looks complete.
+                </li>
+                <li id="course-advisor-source-p22">Cycle members versus blocked courses:</li>
+                <li id="course-advisor-source-p23">
+                  When courses are left over, Tarjan&#x27;s strongly connected components algorithm runs over
+                  only those courses. A group of two or more courses, or a course that requires itself, is a
+                  cycle. Every other leftover course is reported as blocked, along with whether it waits on a
+                  cycle, on a missing prerequisite, or both.
+                </li>
+                <li id="course-advisor-source-p24">
+                  This keeps a course that merely sits downstream of a cycle from being blamed as part of it.
+                  The traversal is iterative, so a long prerequisite chain cannot overflow the call stack.
+                </li>
+                <li id="course-advisor-source-p25">Visible in the Qt dashboard:</li>
+                <li id="course-advisor-source-p26">
+                  After every load, a line under the search box says whether every course can be taken, or how
+                  many can never be taken.
+                </li>
+                <li id="course-advisor-source-p27">
+                  Those courses are marked in the list: red for courses in a circular requirement, yellow for
+                  courses stopped by one of those or by a missing prerequisite.
+                </li>
+                <li id="course-advisor-source-p28">
+                  The Show Course Order button opens the full order when one exists; otherwise it lists the
+                  courses that can be taken, in order, and for each one that cannot, the course that stops it.
+                  Load warnings appear beside the order, so data the loader skipped is never hidden.
+                </li>
+                <li id="course-advisor-source-p29">The same answer in the console:</li>
+                <li id="course-advisor-source-p30">
+                  A new menu option, 5, prints the same result. The plain-language reasons come from one
+                  function in the shared core, reasonsCannotBeTaken, so both programs explain a problem in the
+                  same words.
+                </li>
+                <li id="course-advisor-source-p31">Loading is unchanged:</li>
+                <li id="course-advisor-source-p32">
+                  A catalog with a cycle still loads and can be browsed, as I decided in my plan. The order
+                  view reports the problem instead of rejecting the file.
+                </li>
+                <li id="course-advisor-source-p33">Tests:</li>
+                <li id="course-advisor-source-p34">
+                  schedule_tests has 16 examples. It covers each example from my plan: a chain, a branching
+                  graph, independent courses, a self-cycle, a two-course cycle with courses downstream of it,
+                  and an unknown prerequisite.
+                </li>
+                <li id="course-advisor-source-p35">
+                  It adds examples that decide which courses are on a cycle (a missing prerequisite upstream
+                  of a cycle, a course between two cycles, and a cycle with a cross link and its mirror
+                  image), a course blocked for both reasons, a malformed prerequisite, an empty file, the
+                  wording of the reasons, and the provided catalog.
+                </li>
+                <li id="course-advisor-source-p36">
+                  Every example that expects a complete order checks it against the property itself, so every
+                  course must appear exactly once and after all of its prerequisites.
+                </li>
+                <li id="course-advisor-source-p39">The components that best show my skills:</li>
+                <li id="course-advisor-source-p40">
+                  Are the choice of graph representation (adjacency lists with in-degree counts instead of
+                  repeated scans of the catalog), the use of two classic algorithms where each fits
+                  (Kahn&#x27;s algorithm for ordering, strongly connected components for diagnosis), and the
+                  decision to keep the analysis in the shared core so the user interface only presents it.
+                </li>
+              </ul>
+              <p id="course-advisor-source-p41">
+                The work was done on GitHub its own branches, linked to issues, and reviewed through pull
+                requests.
+              </p>
+              <h3 id="course-advisor-source-p42">Course Outcomes</h3>
+              <p id="course-advisor-source-p43">
+                In Module One I planned for this enhancement to show algorithmic reasoning and design
+                trade-offs, appropriate engineering tools, and a security mindset about data, with
+                professional communication through the documentation. I believe I met each of them.
+              </p>
+              <ul>
+                <li id="course-advisor-source-p44">Algorithms and trade-offs:</li>
+                <li id="course-advisor-source-p45">
+                  Kahn&#x27;s algorithm gives a linear-time order and detects that a cycle exists, but on its
+                  own it cannot say which leftover courses are on the cycle.
+                </li>
+                <li id="course-advisor-source-p46">
+                  A simpler approach would label every leftover course a cycle member, which is wrong for
+                  courses that only depend on one.
+                </li>
+                <li id="course-advisor-source-p47">
+                  I added a strongly connected components pass over the leftover courses only, which keeps the
+                  whole analysis O(V + E). I also chose a FIFO queue seeded in sorted order over a priority
+                  queue: the order stays deterministic without the extra log factor.
+                </li>
+                <li id="course-advisor-source-p48">Engineering tools:</li>
+                <li id="course-advisor-source-p49">
+                  I used CMake targets to keep the algorithm in a library separate from the interfaces, CTest
+                  for the examples, compiler warnings (-Wall -Wextra) with a clean build, and an out-of-tree
+                  build after removing generated build files from version control.
+                </li>
+                <li id="course-advisor-source-p50">Security mindset:</li>
+                <li id="course-advisor-source-p51">I treated incomplete data as a risk to the user.</li>
+                <li id="course-advisor-source-p52">
+                  A schedule built from a catalog with a missing or dropped prerequisite could tell a student
+                  to take a course they are not ready for. So a missing prerequisite always blocks its course,
+                  and load warnings are shown beside the order.
+                </li>
+                <li id="course-advisor-source-p53">Communication:</li>
+                <li id="course-advisor-source-p54">
+                  The README shows the result with screenshots of both programs, a user guide explains how to
+                  use them, and a design document explains the data structures, the algorithm, its complexity,
+                  and its limits. Both programs state in plain words why a course can never be taken.
+                </li>
+              </ul>
+              <p id="course-advisor-source-p56">
+                My outcome plan has not changed. The outcome on collaborative environments is not the focus of
+                this artifact. I plan to show it through my code review and the issue and pull request
+                workflow in my ePortfolio.
+              </p>
+              <h3 id="course-advisor-source-p57">Reflection</h3>
+              <p id="course-advisor-source-p58">
+                The biggest lesson I learned was that detecting a problem and explaining it are two different
+                things. Kahn&#x27;s algorithm can quickly determine that a complete course order is not
+                possible, but it does not necessarily tell you why. One of my tests demonstrated this using a
+                two-course cycle with other courses that depended on it. Those other courses were not actually
+                part of the cycle; they simply could not move forward because of it. To make that distinction,
+                I added a second algorithm that runs only on the remaining courses, while maintaining linear
+                time complexity.
+              </p>
+              <p id="course-advisor-source-p59">
+                I also took a test-first approach to developing this enhancement. I started by declaring
+                buildSchedule with an empty body, writing my tests, and verifying that they failed for the
+                expected reasons. Once I implemented the algorithm, I ran those same tests without modifying
+                them. I then intentionally introduced six realistic defects into the implementation to see
+                whether my tests could detect them. These included ignoring a missing prerequisite,
+                incorrectly identifying every remaining course as part of a cycle, overlooking a course that
+                requires itself, and releasing a course before all its prerequisites were satisfied. The tests
+                successfully caught each of these defects.
+              </p>
+              <p id="course-advisor-source-p60">
+                An independent review of my pull request helped me identify two additional problems. The first
+                was that opening a catalog through the command line discarded warnings from the loader. This
+                meant that a catalog with skipped prerequisites could appear to have a valid course order
+                without notifying the user. I fixed this by having every way of opening a catalog use the same
+                loading function. The review also revealed that some of my original tests could not
+                distinguish a correct cycle detector from two incorrect implementations. I added three more
+                tests to address this. Both experiences reinforced an important lesson for me: passing tests
+                does not necessarily mean the implementation is correct. The tests themselves need to be
+                capable of detecting incorrect behavior.
+              </p>
+              <p id="course-advisor-source-p61">
+                Another lesson I learned was that even a technically correct result is not particularly useful
+                if the user cannot easily find or understand it. In my initial demonstration, the course order
+                was hidden behind a menu, and the dialog used technical terms such as &quot;cycle
+                members&quot; and &quot;blocked.&quot; Someone opening a catalog with prerequisite problems
+                would not immediately notice anything different from the original program. I moved the results
+                into the main window, rewrote the messages in plain language, identified the specific courses
+                preventing others from moving forward, and made the same functionality available through the
+                console menu.
+              </p>
+              <p id="course-advisor-source-p62">
+                There were also several challenges throughout development. Tarjan&#x27;s algorithm is
+                typically implemented recursively, but I used an explicit stack to prevent a long chain of
+                prerequisites from causing a stack overflow. I also had to decide how to handle missing
+                prerequisites and chose to treat them as requirements that prevent a course from being
+                scheduled rather than simply ignoring them. Before implementing the enhancement, I removed
+                hundreds of generated build files that were being tracked in the repository, making the actual
+                code changes easier to review.
+              </p>
+              <p id="course-advisor-source-p63">
+                Although the enhancement is functional, there are still areas that could be improved. The
+                loader currently skips malformed prerequisite tokens and generates a warning rather than
+                preserving them as unresolved requirements. The interface does not yet display the exact path
+                of a cycle, and the repository does not have continuous integration in place.
+              </p>
+              <p id="course-advisor-source-p64">
+                Overall, this enhancement helped me better understand the importance of algorithm design, test
+                effectiveness, independent review, and usability. It also reinforced that developing reliable
+                software involves more than getting an implementation to work. It requires verifying that it
+                behaves correctly, communicating its results clearly, and recognizing its limitations.
+              </p>
+              <p id="course-advisor-source-p65">
+                My next step is to incorporate your feedback and if needed, refine the enhancement before
+                publishing it in my ePortfolio.
+              </p>
+            </div>
+          </details>
+        </section>
+        <section class="case-section" id="resources">
+          <h2>Resources</h2>
+          <ul class="resource-list">
+            <li>
+              <div>
+                <strong>Source package</strong
+                ><span class="minor"
+                  >ZIP, 777 KB. Original and enhanced source, change record, and export notes.</span
+                >
+              </div>
+              <a
+                class="button"
+                href="../downloads/source/course-advisor-source.zip"
+                download
+                aria-label="Download source: Course Advisor (ZIP)"
+                >Download source</a
+              >
+            </li>
+            <li>
+              <div>
+                <strong>Narrative</strong
+                ><span class="minor">Word, 21 KB. Submitted narrative, unchanged.</span>
+              </div>
+              <a
+                class="button"
+                href="../downloads/documents/course-advisor-narrative.docx"
+                download
+                aria-label="Download Word: Course Advisor narrative"
+                >Download Word</a
+              >
+            </li>
+          </ul>
+          <p class="minor"><a href="downloads.html">All course materials</a></p>
+        </section>
+      </main>
+      <footer class="footer">
+        <a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
+        <nav aria-label="Footer">
+          <a href="aboutme.html">About</a><a href="contact.html">Contact</a>
+          <a href="downloads.html">Downloads</a>
+          <a
+            class="github-link"
+            href="https://github.com/jguida941"
+            aria-label="GitHub profile"
+            title="GitHub profile"
+            ><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
 MIT License
 
 Copyright (c) 2026 GitHub Inc.
@@ -884,6 +1615,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><svg fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a></nav>
-</footer>
-</div></body></html>
+--><svg
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+              /></svg
+          ></a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

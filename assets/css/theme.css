@@ -13,7 +13,7 @@
   --status-danger: #ff453a;
   --radius-panel: 14px;
   --radius-tile: 12px;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
   --pad-panel: 32px;
   --space-xs: 4px;

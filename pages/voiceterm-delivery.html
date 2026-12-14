@@ -1,109 +1,474 @@
 <!doctype html>
 <html lang="en" data-theme="apple-dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision reported “responding” after an insert that submitted nothing. The repair is one condition, and the existing test could not see the difference."><meta name="color-scheme" content="dark">
-<title>Should typing a prompt say the assistant is responding? | Justin Guida</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=27a5aab0b786"><link rel="stylesheet" href="../assets/css/portfolio.css?v=202b7b8f51b9">
-<script src="../assets/js/portfolio.js?v=b0af0084d711" defer></script><link rel="stylesheet" href="../assets/css/investigation.css?v=fd635a1f3a6b"><link rel="stylesheet" href="../assets/css/delivery-trace.css?v=ec030fce76b0"><script src="../assets/js/delivery-trace.js?v=17ace00559ad" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><div class="shell">
-<header class="topbar"><a class="wordmark" href="../index.html">Justin Guida</a><nav class="primary-nav" aria-label="Primary navigation"><a href="../index.html">Portfolio</a><a href="code-review.html">Code review</a><a href="outcomes.html">Outcomes</a><a href="downloads.html">Downloads</a><a href="projects.html">More work</a></nav></header><main id="main"><div class="breadcrumb"><a href="code-review.html#investigations">Engineering workbench</a> / VoiceTerm</div>
-<header class="case-hero"><p class="eyebrow"><strong>VoiceTerm</strong> &middot; Engineering investigation &middot; Recorded from native tests</p>
-<h1>Should typing a prompt say the assistant is responding?</h1><p class="lede">VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision reported “responding” after an insert that submitted nothing. The repair is one condition, and the existing test could not see the difference.</p><p class="meta-line">Rust · Local speech recognition · Terminal UI</p>
-<div class="actions"><a class="button primary" href="#trace">Follow the trace</a><a class="button" href="https://github.com/jguida941/voiceterm" aria-label="View project: VoiceTerm on GitHub">View project</a></div></header>
-<nav class="section-nav" aria-label="Sections of this investigation"><a href="#trace">Trace</a><a href="#decision">Repair</a><a href="#verification">Tests</a><a href="#limits">History and limits</a></nav>
-<div class="investigation vd-story" data-investigation="voiceterm-delivery">
-<section class="case-section" id="trace">
-  <p class="section-kicker">Recorded from a native test fixture</p>
-  <h2>One dictated word, two send modes</h2>
-  <p>In Insert mode VoiceTerm types the words and waits for Enter. The parent revision set the state to Responding after every successful delivery, so the status line said “responding” when nothing had been submitted. What the interface said no longer matched what the operation did.</p>
-  <div class="vd-trace" role="group" aria-label="Recorded delivery of one dictated word">
-    <div class="vd-switch" role="group" aria-label="Choose a send mode" hidden>
-      <span>Send mode</span>
-      <button type="button" data-vd-mode="insert">Insert<span>Type it and wait</span></button>
-      <button type="button" data-vd-mode="auto">Auto<span>Type it and press Enter</span></button>
-    </div>
-    <div class="vd-modes">
-      <div class="vd-mode" data-vd-panel="insert"><h4>Insert mode</h4><div class="vd-columns"><span>What the operation did</span><span>What the interface reported</span></div><div class="vd-lane" data-vd-run="before" data-vd-outcome="fail">
-<div class="vd-name"><strong>Before repair</strong><small>Revision 8819d23</small><span data-vd-verdict>Report and action disagree</span></div>
-<span class="vd-cap">What the operation did</span>
-<div class="vd-node" data-vd-step="route"><svg aria-hidden="true" class="wb-icon wb-brackets" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong>Typed into the prompt</strong><small><code>send_text("hello")</code></small></span></div>
-<div class="vd-node" data-vd-step="newline"><svg aria-hidden="true" class="wb-icon wb-run" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg><span><strong>No Enter sent</strong><small>Left for editing</small></span></div>
-<span class="vd-cap">What the interface reported</span>
-<div class="vd-node" data-vd-step="state"><svg aria-hidden="true" class="wb-icon wb-fail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6"/></svg><span><strong>Responding</strong><small>Recording state</small></span></div>
-<div class="vd-banner" data-vd-step="banner"><span>Status line drawn</span><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code></div>
-</div><div class="vd-lane" data-vd-run="after" data-vd-outcome="pass">
-<div class="vd-name"><strong>After repair</strong><small>Revision d7738f2</small><span data-vd-verdict>Report matches the action</span></div>
-<span class="vd-cap">What the operation did</span>
-<div class="vd-node" data-vd-step="route"><svg aria-hidden="true" class="wb-icon wb-brackets" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong>Typed into the prompt</strong><small><code>send_text("hello")</code></small></span></div>
-<div class="vd-node" data-vd-step="newline"><svg aria-hidden="true" class="wb-icon wb-run" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg><span><strong>No Enter sent</strong><small>Left for editing</small></span></div>
-<span class="vd-cap">What the interface reported</span>
-<div class="vd-node" data-vd-step="state"><svg aria-hidden="true" class="wb-icon wb-pass" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span><strong>Idle</strong><small>Recording state</small></span></div>
-<div class="vd-banner" data-vd-step="banner"><span>Status line drawn</span><code><span>○ IDLE · [▁▁▁▁▁▁] · Ready</span><span>[back]</span></code></div>
-</div></div>
-      <div class="vd-mode" data-vd-panel="auto"><h4>Auto mode</h4><div class="vd-columns"><span>What the operation did</span><span>What the interface reported</span></div><div class="vd-lane" data-vd-run="before" data-vd-outcome="pass">
-<div class="vd-name"><strong>Before repair</strong><small>Revision 8819d23</small><span data-vd-verdict>Report matches the action</span></div>
-<span class="vd-cap">What the operation did</span>
-<div class="vd-node" data-vd-step="route"><svg aria-hidden="true" class="wb-icon wb-brackets" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong>Typed, then Enter</strong><small><code>send_text_with_newline("hello")</code></small></span></div>
-<div class="vd-node" data-vd-step="newline"><svg aria-hidden="true" class="wb-icon wb-run" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg><span><strong>Enter sent</strong><small>Submission requested</small></span></div>
-<span class="vd-cap">What the interface reported</span>
-<div class="vd-node" data-vd-step="state"><svg aria-hidden="true" class="wb-icon wb-pass" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span><strong>Responding</strong><small>Recording state</small></span></div>
-<div class="vd-banner" data-vd-step="banner"><span>Status line drawn</span><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code></div>
-</div><div class="vd-lane" data-vd-run="after" data-vd-outcome="pass">
-<div class="vd-name"><strong>After repair</strong><small>Revision d7738f2</small><span data-vd-verdict>Report matches the action</span></div>
-<span class="vd-cap">What the operation did</span>
-<div class="vd-node" data-vd-step="route"><svg aria-hidden="true" class="wb-icon wb-brackets" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><strong>Typed, then Enter</strong><small><code>send_text_with_newline("hello")</code></small></span></div>
-<div class="vd-node" data-vd-step="newline"><svg aria-hidden="true" class="wb-icon wb-run" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg><span><strong>Enter sent</strong><small>Submission requested</small></span></div>
-<span class="vd-cap">What the interface reported</span>
-<div class="vd-node" data-vd-step="state"><svg aria-hidden="true" class="wb-icon wb-pass" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span><strong>Responding</strong><small>Recording state</small></span></div>
-<div class="vd-banner" data-vd-step="banner"><span>Status line drawn</span><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code></div>
-</div></div>
-    </div>
-    <div class="vd-explain" aria-live="polite" aria-atomic="true">
-      <p data-vd-note="insert"><strong>Insert never pressed Enter.</strong> On both revisions the stub session received “hello” with no newline. Before the repair the state still became Responding and the formatter drew “responding”. After it the state stays Idle and the line reads “IDLE · Ready”.</p>
-      <p data-vd-note="auto"><strong>Auto is unchanged.</strong> On both revisions the stub session received “hello” with a newline and the state became Responding. The repair narrowed one case and left the path that submits alone.</p>
-    </div>
-  </div>
-</section>
-<section class="case-section" id="decision">
-  <h2>The repair, and the test that can see it</h2>
-  <div class="vd-decision">
-    <div><h3>What changed</h3>
-      <p>The delivery function already knew whether a newline was sent. The repair uses that value before changing the state.</p>
-      <pre class="vd-diff" tabindex="0" aria-label="Production change in delivery.rs"><code><span>Ok(sent_newline) =&gt; {</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision reported “responding” after an insert that submitted nothing. The repair is one condition, and the existing test could not see the difference."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Should typing a prompt say the assistant is responding? | Justin Guida</title>
+    <link rel="stylesheet" href="../assets/css/theme.css?v=738f62763af0" />
+    <link rel="stylesheet" href="../assets/css/portfolio.css?v=a0d3c297e242" />
+    <script src="../assets/js/portfolio.js?v=6b31bd3a5a86" defer></script>
+    <link rel="stylesheet" href="../assets/css/investigation.css?v=fd2d7644f612" />
+    <link rel="stylesheet" href="../assets/css/delivery-trace.css?v=2b02e01d7e6d" />
+    <script src="../assets/js/delivery-trace.js?v=a37503f916bb" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="../index.html">Justin Guida</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../index.html">Portfolio</a>
+          <a href="code-review.html">Code review</a>
+          <a href="outcomes.html">Outcomes</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="projects.html">More work</a>
+        </nav>
+      </header>
+      <main id="main">
+        <div class="breadcrumb">
+          <a href="code-review.html#investigations">Engineering workbench</a> / VoiceTerm
+        </div>
+        <header class="case-hero">
+          <p class="eyebrow">
+            <strong>VoiceTerm</strong> &middot; Engineering investigation &middot; Recorded from native tests
+          </p>
+          <h1>Should typing a prompt say the assistant is responding?</h1>
+          <p class="lede">
+            VoiceTerm turns speech into an editable prompt for a terminal coding assistant. One revision
+            reported “responding” after an insert that submitted nothing. The repair is one condition, and the
+            existing test could not see the difference.
+          </p>
+          <p class="meta-line">Rust · Local speech recognition · Terminal UI</p>
+          <div class="actions">
+            <a class="button primary" href="#trace">Follow the trace</a
+            ><a
+              class="button"
+              href="https://github.com/jguida941/voiceterm"
+              aria-label="View project: VoiceTerm on GitHub"
+              >View project</a
+            >
+          </div>
+        </header>
+        <nav class="section-nav" aria-label="Sections of this investigation">
+          <a href="#trace">Trace</a><a href="#decision">Repair</a><a href="#verification">Tests</a
+          ><a href="#limits">History and limits</a>
+        </nav>
+        <div class="investigation vd-story" data-investigation="voiceterm-delivery">
+          <section class="case-section" id="trace">
+            <p class="section-kicker">Recorded from a native test fixture</p>
+            <h2>One dictated word, two send modes</h2>
+            <p>
+              In Insert mode VoiceTerm types the words and waits for Enter. The parent revision set the state
+              to Responding after every successful delivery, so the status line said “responding” when nothing
+              had been submitted. What the interface said no longer matched what the operation did.
+            </p>
+            <div class="vd-trace" role="group" aria-label="Recorded delivery of one dictated word">
+              <div class="vd-switch" role="group" aria-label="Choose a send mode" hidden>
+                <span>Send mode</span>
+                <button type="button" data-vd-mode="insert">Insert<span>Type it and wait</span></button>
+                <button type="button" data-vd-mode="auto">Auto<span>Type it and press Enter</span></button>
+              </div>
+              <div class="vd-modes">
+                <div class="vd-mode" data-vd-panel="insert">
+                  <h4>Insert mode</h4>
+                  <div class="vd-columns">
+                    <span>What the operation did</span><span>What the interface reported</span>
+                  </div>
+                  <div class="vd-lane" data-vd-run="before" data-vd-outcome="fail">
+                    <div class="vd-name">
+                      <strong>Before repair</strong><small>Revision 8819d23</small
+                      ><span data-vd-verdict>Report and action disagree</span>
+                    </div>
+                    <span class="vd-cap">What the operation did</span>
+                    <div class="vd-node" data-vd-step="route">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-brackets"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg
+                      ><span
+                        ><strong>Typed into the prompt</strong
+                        ><small><code>send_text("hello")</code></small></span
+                      >
+                    </div>
+                    <div class="vd-node" data-vd-step="newline">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-run"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 4v16l13-8Z" /></svg
+                      ><span><strong>No Enter sent</strong><small>Left for editing</small></span>
+                    </div>
+                    <span class="vd-cap">What the interface reported</span>
+                    <div class="vd-node" data-vd-step="state">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-fail"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9l6 6m0-6-6 6" /></svg
+                      ><span><strong>Responding</strong><small>Recording state</small></span>
+                    </div>
+                    <div class="vd-banner" data-vd-step="banner">
+                      <span>Status line drawn</span
+                      ><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code>
+                    </div>
+                  </div>
+                  <div class="vd-lane" data-vd-run="after" data-vd-outcome="pass">
+                    <div class="vd-name">
+                      <strong>After repair</strong><small>Revision d7738f2</small
+                      ><span data-vd-verdict>Report matches the action</span>
+                    </div>
+                    <span class="vd-cap">What the operation did</span>
+                    <div class="vd-node" data-vd-step="route">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-brackets"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg
+                      ><span
+                        ><strong>Typed into the prompt</strong
+                        ><small><code>send_text("hello")</code></small></span
+                      >
+                    </div>
+                    <div class="vd-node" data-vd-step="newline">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-run"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 4v16l13-8Z" /></svg
+                      ><span><strong>No Enter sent</strong><small>Left for editing</small></span>
+                    </div>
+                    <span class="vd-cap">What the interface reported</span>
+                    <div class="vd-node" data-vd-step="state">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-pass"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6" /></svg
+                      ><span><strong>Idle</strong><small>Recording state</small></span>
+                    </div>
+                    <div class="vd-banner" data-vd-step="banner">
+                      <span>Status line drawn</span
+                      ><code><span>○ IDLE · [▁▁▁▁▁▁] · Ready</span><span>[back]</span></code>
+                    </div>
+                  </div>
+                </div>
+                <div class="vd-mode" data-vd-panel="auto">
+                  <h4>Auto mode</h4>
+                  <div class="vd-columns">
+                    <span>What the operation did</span><span>What the interface reported</span>
+                  </div>
+                  <div class="vd-lane" data-vd-run="before" data-vd-outcome="pass">
+                    <div class="vd-name">
+                      <strong>Before repair</strong><small>Revision 8819d23</small
+                      ><span data-vd-verdict>Report matches the action</span>
+                    </div>
+                    <span class="vd-cap">What the operation did</span>
+                    <div class="vd-node" data-vd-step="route">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-brackets"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg
+                      ><span
+                        ><strong>Typed, then Enter</strong
+                        ><small><code>send_text_with_newline("hello")</code></small></span
+                      >
+                    </div>
+                    <div class="vd-node" data-vd-step="newline">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-run"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 4v16l13-8Z" /></svg
+                      ><span><strong>Enter sent</strong><small>Submission requested</small></span>
+                    </div>
+                    <span class="vd-cap">What the interface reported</span>
+                    <div class="vd-node" data-vd-step="state">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-pass"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6" /></svg
+                      ><span><strong>Responding</strong><small>Recording state</small></span>
+                    </div>
+                    <div class="vd-banner" data-vd-step="banner">
+                      <span>Status line drawn</span
+                      ><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code>
+                    </div>
+                  </div>
+                  <div class="vd-lane" data-vd-run="after" data-vd-outcome="pass">
+                    <div class="vd-name">
+                      <strong>After repair</strong><small>Revision d7738f2</small
+                      ><span data-vd-verdict>Report matches the action</span>
+                    </div>
+                    <span class="vd-cap">What the operation did</span>
+                    <div class="vd-node" data-vd-step="route">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-brackets"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg
+                      ><span
+                        ><strong>Typed, then Enter</strong
+                        ><small><code>send_text_with_newline("hello")</code></small></span
+                      >
+                    </div>
+                    <div class="vd-node" data-vd-step="newline">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-run"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 4v16l13-8Z" /></svg
+                      ><span><strong>Enter sent</strong><small>Submission requested</small></span>
+                    </div>
+                    <span class="vd-cap">What the interface reported</span>
+                    <div class="vd-node" data-vd-step="state">
+                      <svg
+                        aria-hidden="true"
+                        class="wb-icon wb-pass"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6" /></svg
+                      ><span><strong>Responding</strong><small>Recording state</small></span>
+                    </div>
+                    <div class="vd-banner" data-vd-step="banner">
+                      <span>Status line drawn</span
+                      ><code><span>↺ responding · [▁▁▁▁▁▁]</span><span>[back]</span></code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="vd-explain" aria-live="polite" aria-atomic="true">
+                <p data-vd-note="insert">
+                  <strong>Insert never pressed Enter.</strong> On both revisions the stub session received
+                  “hello” with no newline. Before the repair the state still became Responding and the
+                  formatter drew “responding”. After it the state stays Idle and the line reads “IDLE ·
+                  Ready”.
+                </p>
+                <p data-vd-note="auto">
+                  <strong>Auto is unchanged.</strong> On both revisions the stub session received “hello” with
+                  a newline and the state became Responding. The repair narrowed one case and left the path
+                  that submits alone.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="case-section" id="decision">
+            <h2>The repair, and the test that can see it</h2>
+            <div class="vd-decision">
+              <div>
+                <h3>What changed</h3>
+                <p>
+                  The delivery function already knew whether a newline was sent. The repair uses that value
+                  before changing the state.
+                </p>
+                <pre
+                  class="vd-diff"
+                  tabindex="0"
+                  aria-label="Production change in delivery.rs"
+                ><code><span>Ok(sent_newline) =&gt; {</span>
 <span class="vd-del">-    io.status_state.recording_state = RecordingState::Responding;</span>
 <span class="vd-add">+    if sent_newline {</span>
 <span class="vd-add">+        io.status_state.recording_state = RecordingState::Responding;</span>
 <span class="vd-add">+    }</span>
 <span>    sent_newline</span>
 <span>}</span></code></pre>
-      <p><a href="https://github.com/jguida941/voiceterm/commit/d7738f2658b337f96b012e24919ce17316033ccc">Commit d7738f2 on GitHub ↗</a></p></div>
-    <div id="verification"><h3>Why the existing test passed</h3>
-      <p>The earlier test checks the helper that routes and trims the text. The state is set one level up, in the function that calls it. That test passes on both revisions.</p>
-      <dl class="vd-tests">
-        <div><dt>Parent 8819d23 with the two new tests</dt><dd><span data-vd-tests="before">5 passed, 1 failed</span></dd></div>
-        <div><dt>Repair d7738f2</dt><dd><span data-vd-tests="after">6 passed, none failed</span></dd></div>
-      </dl>
-      <p class="vd-failure">The failing test was <code>deliver_transcript_keeps_idle_when_insert_does_not_send_newline</code>. It expected <code>Idle</code> and found <code>Responding</code>.</p></div>
-  </div>
-</section>
-<section class="case-section" id="limits">
-  <h2>History and limits</h2>
-  <h3>Read from the public history</h3>
-  <p>The parent commit <a href="https://github.com/jguida941/voiceterm/commit/8819d23debfd686050b7e8e58bea5e5a3f57c404">8819d23</a> introduced the unconditional state change on February 16, 2026. The repair is the commit that directly follows it, made the same night. The tag v1.0.68 was cut after both commits, so the tagged source contains the repair. These statements come from the commit history. No test run supports them, and the timing says nothing about how the defect was found.</p>
-  <h3>Later revision</h3>
-  <p>The same six tests ran on the later revision 05c28d8 on <time datetime="2026-12-13">2026-12-13</time>: <span data-vd-tests="recheck">6 passed, none failed</span>. That revision has further changes, and its status line was not observed.</p>
-  <h3>What this does not show</h3>
-  <p>The two lanes come from focused native tests with a stub session and from the status formatter at 80 columns. The status line is shown with its padding removed. This is not a live terminal, a microphone or a real assistant. No lost work or unintended submission was demonstrated. Insert never sent a newline on either revision. The browser selects which recorded result to show and runs nothing from the project.</p>
-</section>
-<section class="case-section" id="continue"><h2>Keep exploring</h2><ul class="resource-list">
-<li><div><strong>VoiceTerm</strong><span class="minor">A Rust terminal companion that turns local speech into editable prompts for Codex and Claude Code.</span></div><a class="button" href="projects.html#project-voiceterm">See it in More work</a></li>
-<li><div><strong>Engineering workbench</strong><span class="minor">Source, comparison and a rejected update in Contact Service</span></div><a class="button" href="code-review.html">Open the workbench</a></li></ul></section>
-</div></main>
-<footer class="footer">
-<a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
-<nav aria-label="Footer"><a href="aboutme.html">About</a><a href="contact.html">Contact</a>
-<a href="downloads.html">Downloads</a>
-<a class="github-link" href="https://github.com/jguida941" aria-label="GitHub profile" title="GitHub profile"><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
+                <p>
+                  <a
+                    href="https://github.com/jguida941/voiceterm/commit/d7738f2658b337f96b012e24919ce17316033ccc"
+                    >Commit d7738f2 on GitHub ↗</a
+                  >
+                </p>
+              </div>
+              <div id="verification">
+                <h3>Why the existing test passed</h3>
+                <p>
+                  The earlier test checks the helper that routes and trims the text. The state is set one
+                  level up, in the function that calls it. That test passes on both revisions.
+                </p>
+                <dl class="vd-tests">
+                  <div>
+                    <dt>Parent 8819d23 with the two new tests</dt>
+                    <dd><span data-vd-tests="before">5 passed, 1 failed</span></dd>
+                  </div>
+                  <div>
+                    <dt>Repair d7738f2</dt>
+                    <dd><span data-vd-tests="after">6 passed, none failed</span></dd>
+                  </div>
+                </dl>
+                <p class="vd-failure">
+                  The failing test was
+                  <code>deliver_transcript_keeps_idle_when_insert_does_not_send_newline</code>. It expected
+                  <code>Idle</code> and found <code>Responding</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="case-section" id="limits">
+            <h2>History and limits</h2>
+            <h3>Read from the public history</h3>
+            <p>
+              The parent commit
+              <a href="https://github.com/jguida941/voiceterm/commit/8819d23debfd686050b7e8e58bea5e5a3f57c404"
+                >8819d23</a
+              >
+              introduced the unconditional state change on February 16, 2026. The repair is the commit that
+              directly follows it, made the same night. The tag v1.0.68 was cut after both commits, so the
+              tagged source contains the repair. These statements come from the commit history. No test run
+              supports them, and the timing says nothing about how the defect was found.
+            </p>
+            <h3>Later revision</h3>
+            <p>
+              The same six tests ran on the later revision 05c28d8 on
+              <time datetime="2026-12-13">2026-12-13</time>:
+              <span data-vd-tests="recheck">6 passed, none failed</span>. That revision has further changes,
+              and its status line was not observed.
+            </p>
+            <h3>What this does not show</h3>
+            <p>
+              The two lanes come from focused native tests with a stub session and from the status formatter
+              at 80 columns. The status line is shown with its padding removed. This is not a live terminal, a
+              microphone or a real assistant. No lost work or unintended submission was demonstrated. Insert
+              never sent a newline on either revision. The browser selects which recorded result to show and
+              runs nothing from the project.
+            </p>
+          </section>
+          <section class="case-section" id="continue">
+            <h2>Keep exploring</h2>
+            <ul class="resource-list">
+              <li>
+                <div>
+                  <strong>VoiceTerm</strong
+                  ><span class="minor"
+                    >A Rust terminal companion that turns local speech into editable prompts for Codex and
+                    Claude Code.</span
+                  >
+                </div>
+                <a class="button" href="projects.html#project-voiceterm">See it in More work</a>
+              </li>
+              <li>
+                <div>
+                  <strong>Engineering workbench</strong
+                  ><span class="minor">Source, comparison and a rejected update in Contact Service</span>
+                </div>
+                <a class="button" href="code-review.html">Open the workbench</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+      <footer class="footer">
+        <a class="footer-name" href="../index.html"><strong>Justin Guida</strong> Portfolio</a>
+        <nav aria-label="Footer">
+          <a href="aboutme.html">About</a><a href="contact.html">Contact</a>
+          <a href="downloads.html">Downloads</a>
+          <a
+            class="github-link"
+            href="https://github.com/jguida941"
+            aria-label="GitHub profile"
+            title="GitHub profile"
+            ><!-- GitHub Primer Octicons mark-github-24 at 3f36397ea8dc694ec2e5f10440a8a1baa19acaa7
 MIT License
 
 Copyright (c) 2026 GitHub Inc.
@@ -125,6 +490,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
---><svg fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a></nav>
-</footer>
-</div></body></html>
+--><svg
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"
+              /></svg
+          ></a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

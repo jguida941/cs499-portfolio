@@ -3,25 +3,27 @@
  * Validation follows the reviewed Contact.java and Validation.java behavior.
  */
 (() => {
-  'use strict';
+  "use strict";
 
-  const fields = Object.freeze(['firstName', 'lastName', 'phone', 'address']);
+  const fields = Object.freeze(["firstName", "lastName", "phone", "address"]);
 
   class ValidationFailure extends Error {
     constructor(field, message) {
       super(message);
-      this.name = 'ValidationFailure';
+      this.name = "ValidationFailure";
       this.field = field;
     }
   }
 
   function requireRecord(value, label) {
-    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
       throw new TypeError(`${label} must be a record with the four Contact fields`);
     }
     for (const field of fields) {
-      if (!Object.prototype.hasOwnProperty.call(value, field)
-          || (value[field] !== null && typeof value[field] !== 'string')) {
+      if (
+        !Object.prototype.hasOwnProperty.call(value, field) ||
+        (value[field] !== null && typeof value[field] !== "string")
+      ) {
         throw new TypeError(`${label}.${field} must be a string or null`);
       }
     }
@@ -38,25 +40,27 @@
 
   // Character.isWhitespace / String.isBlank behavior of the checked Java 21 source.
   function javaIsBlank(value) {
-    return !/[^\u0009-\u000D\u001C-\u0020\u1680\u2000-\u2006\u2008-\u200A\u2028\u2029\u205F\u3000]/u.test(value);
+    return !/[^\u0009-\u000D\u001C-\u0020\u1680\u2000-\u2006\u2008-\u200A\u2028\u2029\u205F\u3000]/u.test(
+      value
+    );
   }
 
   function validate(value, field) {
     if (value === null || javaIsBlank(value)) {
       throw new ValidationFailure(field, `${field} must not be null or blank`);
     }
-    if (field === 'phone') {
+    if (field === "phone") {
       // Checking every character avoids JS $ accepting a position before a newline.
       if (/[^0-9]/u.test(value)) {
-        throw new ValidationFailure(field, 'phone must only contain digits 0-9');
+        throw new ValidationFailure(field, "phone must only contain digits 0-9");
       }
       if (value.length !== 10) {
-        throw new ValidationFailure(field, 'phone must be exactly 10 digits');
+        throw new ValidationFailure(field, "phone must be exactly 10 digits");
       }
       return value;
     }
     const trimmed = javaTrim(value);
-    const maximum = field === 'address' ? 30 : 10;
+    const maximum = field === "address" ? 30 : 10;
     // Both Java String.length() and JS length count UTF-16 code units.
     if (trimmed.length < 1 || trimmed.length > maximum) {
       throw new ValidationFailure(field, `${field} length must be between 1 and ${maximum}`);
@@ -73,11 +77,11 @@
    * Results and inputs share no mutable record objects.
    */
   function runUpdate(initial, proposed, variant) {
-    if (variant !== 'correct' && variant !== 'incorrect') {
+    if (variant !== "correct" && variant !== "incorrect") {
       throw new RangeError('variant must be "correct" or "incorrect"');
     }
-    requireRecord(initial, 'initial');
-    requireRecord(proposed, 'proposed');
+    requireRecord(initial, "initial");
+    requireRecord(proposed, "proposed");
 
     const stored = {};
     try {
@@ -91,22 +95,25 @@
     try {
       for (const field of fields) {
         const value = validate(proposed[field], field);
-        if (variant === 'incorrect') stored[field] = value;
+        if (variant === "incorrect") stored[field] = value;
         else validated[field] = value;
       }
-      if (variant === 'correct') {
+      if (variant === "correct") {
         for (const field of fields) stored[field] = validated[field];
       }
-      return {status: 'accepted', rejectedField: null, message: null, stored};
+      return { status: "accepted", rejectedField: null, message: null, stored };
     } catch (error) {
       if (!(error instanceof ValidationFailure)) throw error;
-      return {status: 'rejected', rejectedField: error.field, message: error.message, stored};
+      return { status: "rejected", rejectedField: error.field, message: error.message, stored };
     }
   }
 
-  const model = Object.freeze({runUpdate});
-  Object.defineProperty(globalThis, 'ContactUpdateModel', {
-    value: model, enumerable: true, writable: false, configurable: false,
+  const model = Object.freeze({ runUpdate });
+  Object.defineProperty(globalThis, "ContactUpdateModel", {
+    value: model,
+    enumerable: true,
+    writable: false,
+    configurable: false
   });
-  if (typeof module !== 'undefined' && module.exports) module.exports = model;
+  if (typeof module !== "undefined" && module.exports) module.exports = model;
 })();
