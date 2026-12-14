@@ -2,10 +2,9 @@
 
 # CS 499 Computer Science ePortfolio
 
-This portfolio brings together previous academic projects, independently developed software, open-source contributions, and engineering case studies.
+This repo brings together previous academic projects, independently developed software, open-source contributions, and engineering case studies.
 
-Code reviews, architectural analysis, interactive demos, and testing to help understand how I explore real engineering problems, their underlying causes, and the reasoning behind my solutions. 
-Each case study presents the relevant implementation, technical challenges, engineering decisions, and supporting evidence, while acknowledging remaining limitations and trade-offs.
+Includes code reviews, architectural analysis, interactive demonstrations, and testing and showcases how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs.
 
 The portfolio reflects my broader approach to software engineering. Understanding systems at their source, investigating how failures affect other components, and developing solutions that improve correctness, reliability, performance, and maintainability.
 
