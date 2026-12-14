@@ -1,7 +1,8 @@
-// Each recording starts as a normal local link. Only a requested clip gets a decoder.
+// Hover uses a single-pass image. Only explicit playback requests a video decoder.
 (() => {
     const clips = document.querySelectorAll(".has-recording");
-    if (!clips.length || !document.createElement("video").canPlayType('video/webm')) return;
+    if (!clips.length) return;
+    const videoSupported = Boolean(document.createElement("video").canPlayType("video/webm"));
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const cards = new Map();
@@ -53,6 +54,13 @@
     }
     document.addEventListener("pointerover", point);
     document.addEventListener("pointermove", point);
+    // A trackpad may scroll before Safari sends its first mouse movement.
+    document.addEventListener("wheel", event => {
+        if (event.ctrlKey || !matchMedia("(any-hover: hover)").matches) return;
+        pointer = {x: event.clientX, y: event.clientY};
+        cancelHover();
+        schedule();
+    }, {passive: true});
     document.addEventListener("pointerleave", forgetPointer);
     document.addEventListener("pointercancel", forgetPointer);
     document.addEventListener("scroll", () => {
@@ -106,16 +114,48 @@
             button.setAttribute("aria-label", text + " · " + name);
         }
         status("Play demo");
-        screen.setAttribute("aria-haspopup", "dialog");
+        if (videoSupported) screen.setAttribute("aria-haspopup", "dialog");
         visibility.observe(box);
         let attempted = false;
+        // Starting an animated image requires no permission to autoplay video.
+        // Leave the original screenshot in place until the first frame is ready.
+        function preview() {
+            attempted = true;
+            const image = new Image();
+            image.className = "hover-preview";
+            image.alt = "";
+            let end;
+            const session = {
+                box, auto: true,
+                dispose() {
+                    clearTimeout(end);
+                    image.onload = image.onerror = null;
+                    image.remove();
+                    box.classList.remove("is-playing", "has-player");
+                    box.style.removeProperty("--clip-duration");
+                    status("Play demo");
+                }
+            };
+            active = session;
+            image.onload = () => {
+                if (active !== session) return;
+                const duration = Number(screen.dataset.seconds);
+                box.style.setProperty("--clip-duration", duration + "s");
+                box.classList.add("is-playing", "has-player");
+                status("Stop demo");
+                end = setTimeout(() => { if (active === session) stop(); }, duration * 1000);
+            };
+            image.onerror = () => { if (active === session) stop(); };
+            screen.append(image);
+            image.src = screen.dataset.hoverSrc;
+        }
         function start(mode) {
             stop();
             attempted = true;
             const video = document.createElement("video");
             const expanded = mode === "expand";
             const session = {
-                box, expanded, auto: mode === "hover",
+                box, expanded, auto: false,
                 dispose() {
                     if (expanded && player.open) player.close();
                     box.classList.remove("is-playing", "has-player");
@@ -153,7 +193,6 @@
             function failed() {
                 if (active !== session) return;
                 stop();
-                if (session.auto) return;
                 status("Retry demo");
                 button.focus({preventScroll: true});
             }
@@ -163,7 +202,7 @@
         }
 
         cards.set(card, () => {
-            if (!attempted) start("hover");
+            if (!attempted) preview();
         });
         card.addEventListener("pointerleave", () => {
             cancelHover();
@@ -172,10 +211,11 @@
         });
         button.onclick = () => {
             if (active?.box === box) stop();
-            else start("inline");
+            else if (videoSupported) start("inline");
+            else location.assign(screen.href);
         };
         screen.addEventListener("click", event => {
-            if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+            if (!videoSupported || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.button !== 0) return;
             event.preventDefault();
             start("expand");
         });

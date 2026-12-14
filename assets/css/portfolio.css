@@ -287,8 +287,15 @@ summary .minor { font-weight: 400; }
 .outcome { padding: 32px 0; border-top: 1px solid var(--hairline); }
 .outcome h2 { font-size: 1.5rem; letter-spacing: -.018em; margin-bottom: 14px; }
 .outcome a { display: inline-flex; align-items: center; min-height: var(--control); }
-.footer { display: flex; justify-content: space-between; gap: 24px; margin-top: var(--section-space); padding: 32px 0 56px; border-top: 1px solid var(--hairline); color: var(--ink-dim); font-size: var(--type-label); }
-.footer p { margin: 0; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: var(--section-space); padding: 24px 0 36px; border-top: 1px solid var(--hairline); color: var(--ink-dim); font-size: .9375rem; }
+.footer nav { display: flex; align-items: center; gap: clamp(10px, 2.6vw, 28px); flex-wrap: wrap; }
+.footer a { color: var(--ink); text-decoration: none; }
+.footer .footer-name { gap: .35em; color: var(--ink-dim); }
+.footer-name strong { color: var(--ink-strong); font-weight: 600; }
+.footer .github-link { width: 44px; justify-content: center; border-radius: 50%; }
+.footer a:hover, .footer a:focus-visible { color: var(--ink-strong); text-decoration: underline; text-underline-offset: .22em; }
+.footer .github-link:hover { background: var(--surface-raised); }
+.footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .footer a { display: inline-flex; align-items: center; min-height: var(--control); }
 
 /* Existing project-gallery/about/contact consumers share the same semantic tokens. */
@@ -456,7 +463,7 @@ a.graph-node:focus-visible rect { stroke: var(--accent); stroke-width: 3; stroke
   .topbar { flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 4px; }
   .primary-nav { width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); gap: 4px 22px; overflow-x: auto; scrollbar-width: none; }
   .primary-nav::-webkit-scrollbar { display: none; }
-  .footer { flex-direction: column; gap: 12px; }
+  .footer { flex-direction: column; align-items: flex-start; font-size: .875rem; }
   .panel { padding: 24px; }
 }
 @media (max-width: 560px) {

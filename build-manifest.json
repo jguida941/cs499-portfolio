@@ -15,18 +15,18 @@
     },
     {
       "path": "assets/css/home.css",
-      "bytes": 16326,
-      "sha256": "159a84ad201258cb4b96494d6a026cfb5397875808dbec89cf84eb735451fbc7"
+      "bytes": 15944,
+      "sha256": "98b437127390a94d8cee740e64e47c16e970f1c00bb5c1ec1298acd3a722ea74"
     },
     {
       "path": "assets/css/portfolio.css",
-      "bytes": 38516,
-      "sha256": "bece77ac822b5fe35a9ceca3a7fcea95c18bdec506f0c5fd9846f97a7c13c7bf"
+      "bytes": 39203,
+      "sha256": "202b7b8f51b912d6c79e609c6b489b3a72fa0cf7b72edafb90e09e0a6ffd9cfd"
     },
     {
       "path": "assets/css/previews.css",
-      "bytes": 5854,
-      "sha256": "9614473f111d12a3a944dbdc725a1eabb87d37672c681975cc3610f14b2c6632"
+      "bytes": 6157,
+      "sha256": "8cca606adfe3a869bf497aad21cc42088e565bedc04f2b8ca3a48eea6112b3ac"
     },
     {
       "path": "assets/css/styles.css",
@@ -220,8 +220,8 @@
     },
     {
       "path": "assets/js/project-previews.js",
-      "bytes": 7606,
-      "sha256": "8c84f2b5371a4c15ef0af774db3fcec5dc23a38693c76279faff4b424fd849e2"
+      "bytes": 9426,
+      "sha256": "801c67aad2d27cf62d246a1ae9593275f0c10ee0cb02bc3e914196015b0950e6"
     },
     {
       "path": "assets/js/projects.js",
@@ -239,9 +239,19 @@
       "sha256": "c76cf0028a5cf395d79f6b3ffd5043eb31fff4929c8f01b6fc01cf8f868489f6"
     },
     {
+      "path": "assets/previews/csv-map-parser.webp",
+      "bytes": 520418,
+      "sha256": "d5fc1978bbf3c7102ec89f2e380ebcc3e0eca6f6691123ba4d20963aaa500dd2"
+    },
+    {
       "path": "assets/previews/dijkstra-dashboard.webm",
       "bytes": 440862,
       "sha256": "4dfac8324695ccf55b7de76128262ec0fc7de0b864a4a78e405beb58df5b07e4"
+    },
+    {
+      "path": "assets/previews/dijkstra-dashboard.webp",
+      "bytes": 574072,
+      "sha256": "8a71623b1e3498c094e5759877c743c8318166314b56410740b01d6396d9fc82"
     },
     {
       "path": "assets/previews/linked-list.webm",
@@ -249,9 +259,19 @@
       "sha256": "dadf4f7de55745d89c030f7fa82010b7d4ec0a7d03071320703665e995b9d295"
     },
     {
+      "path": "assets/previews/linked-list.webp",
+      "bytes": 498074,
+      "sha256": "c5b6c53bd9f7fbf7886eb87dad0dfef690b13c6104eb85c797e9aa978d69f55e"
+    },
+    {
       "path": "assets/previews/nodepad.webm",
       "bytes": 645858,
       "sha256": "a3020f606bdb94f22dce516d98e698e702f5f86ca6665094b11d051ba0dcddaa"
+    },
+    {
+      "path": "assets/previews/nodepad.webp",
+      "bytes": 410092,
+      "sha256": "19215e9ad47679177a3caa5a849a0257a1931bb9cb4a9c4dbef980d98ac63e70"
     },
     {
       "path": "assets/previews/pycaesar.webm",
@@ -259,9 +279,19 @@
       "sha256": "038cf847df3b513f424c097c2d43cc4ea2a5db2e757de838a0f0d84138c462ef"
     },
     {
+      "path": "assets/previews/pycaesar.webp",
+      "bytes": 195220,
+      "sha256": "eac27d3a51764224b1e32cb47f374d0b752986d330267212e6691b838b97066b"
+    },
+    {
       "path": "assets/previews/pysort-visualizer.webm",
       "bytes": 394707,
       "sha256": "4e67217d35dc77656d7b0d39d49310c8d7ae28595d27a02e72dafa73c3374498"
+    },
+    {
+      "path": "assets/previews/pysort-visualizer.webp",
+      "bytes": 389812,
+      "sha256": "4b63efdfc313b54e06e1929254fd2e882da34e8b0264ee9a8859dd6acc75b4c7"
     },
     {
       "path": "assets/previews/vector-sort.webm",
@@ -269,9 +299,19 @@
       "sha256": "9da3dd14f32e57675c5278456d262def85b71bb6794ea20a3382af8f92cf11dd"
     },
     {
+      "path": "assets/previews/vector-sort.webp",
+      "bytes": 193986,
+      "sha256": "7954d278a972c4550a3066573ae23d7ca180f3e148a534d0d51b765f574845e7"
+    },
+    {
       "path": "assets/previews/voiceterm.webm",
       "bytes": 230001,
       "sha256": "0371b155ee1e7ed91e49eefe6a4947834a5ba7ddeb259e5efb40379a1eef0055"
+    },
+    {
+      "path": "assets/previews/voiceterm.webp",
+      "bytes": 235194,
+      "sha256": "c86054bfb506c926e83f6a7b9cc56cb6b9b8b0966a6714fc783c988b8a416158"
     },
     {
       "path": "downloads/documents/code-review-journal.docx",
@@ -320,53 +360,53 @@
     },
     {
       "path": "index.html",
-      "bytes": 21866,
-      "sha256": "9ca14eb117111fab29b1d10eb48aeed40f27690392bb3a781a8f610ad5e8a482"
+      "bytes": 24081,
+      "sha256": "815641981b40bd7ff1c9f95776c1358cb04bf917c111eb70f648440809ce9f56"
     },
     {
       "path": "pages/aboutme.html",
-      "bytes": 6485,
-      "sha256": "101d7561201a43aecf26b59c21b8cac2caa927fff39a7378f96cb3e92a5190fc"
+      "bytes": 8573,
+      "sha256": "0fa560f842f84273d41fce8b1f37cad9ed9aaf82c8612706ae24d59801afb758"
     },
     {
       "path": "pages/code-review.html",
-      "bytes": 67876,
-      "sha256": "4343e388e0cd944d1d0409ad6cf0f96385e24e2a68005faad24d1ec78d70ff76"
+      "bytes": 69964,
+      "sha256": "596993b59e2d8dea147bb8de6f6ad87b3a518346f3e829c57305d1c844f63737"
     },
     {
       "path": "pages/contact-service.html",
-      "bytes": 63547,
-      "sha256": "e699b4df13b8f1cefa26666ca69307612dfac6579ffc03d347d55e7ed18468ee"
+      "bytes": 65635,
+      "sha256": "8f9c324571f3da423b8efa00a88f9dfd6b9b96025e4144d6f2aae3cd4df970e4"
     },
     {
       "path": "pages/contact.html",
-      "bytes": 5117,
-      "sha256": "c253def640c3d787fca77b49a32f132260cfee7cf2d1c8c25080042a43da34b7"
+      "bytes": 7205,
+      "sha256": "d1107def5cab317d34f4a5f92d6f00350908c2623f7c799263e0bd77b16af19b"
     },
     {
       "path": "pages/course-advisor.html",
-      "bytes": 62302,
-      "sha256": "20474b629426b860a6f2c44f668a71c8d42b7a6562f9c7d9991f1831a16f46ec"
+      "bytes": 64390,
+      "sha256": "9dc5ed4322c1a026997edc8de0055bdd014c7d55bb861d9ef276c4323800cdc3"
     },
     {
       "path": "pages/downloads.html",
-      "bytes": 5432,
-      "sha256": "4cd7869c5a5fac4b88f6e14d422c0318224c47b28c3feba6572d96d2b5c7fd7b"
+      "bytes": 7520,
+      "sha256": "c98981d0367409d93d4f79585a29417d5c72f0419a72f8ea4365f69e265a74ba"
     },
     {
       "path": "pages/mongodb-dashboard.html",
-      "bytes": 46780,
-      "sha256": "1aa9b501ac5c6851791a8e02d82065236251d4b93342acae338e61b69f7a2935"
+      "bytes": 48868,
+      "sha256": "3629dfc6b0ac957a7431ce3fd6b5cda0eb2373d732670c268a4204036c802e2b"
     },
     {
       "path": "pages/outcomes.html",
-      "bytes": 4942,
-      "sha256": "45612e2ccf6629bb3322d177686cfa211b70e92861b37a2bd62d6419a4048cfc"
+      "bytes": 7030,
+      "sha256": "89b276fe136ca2bd55bb1aa3e923e964b6c448b0c168ce490519df0c502f4510"
     },
     {
       "path": "pages/projects.html",
-      "bytes": 28212,
-      "sha256": "ec3c16612215b85b8a4d6ae71c8490f7e86deeaf8bcdc44ec14d12a13f4c96c6"
+      "bytes": 30873,
+      "sha256": "37ef0de64decfd35c1617eba32ffaf44cbfa73eb6687c20fba6e44abaa4e503b"
     }
   ]
 }
