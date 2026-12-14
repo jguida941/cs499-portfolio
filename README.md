@@ -6,8 +6,6 @@
 ![Software Assurance](https://img.shields.io/badge/Focus-Software_Assurance-475569?style=flat-square)
 ![Private Source](https://img.shields.io/badge/Source-Private-30363d?style=flat-square&logo=github)
 
-Link: https://jguida941.github.io/portfolio/
-
 This repo brings together previous academic projects, independently developed software, open-source contributions, and engineering case studies.
 
 Includes code reviews, architectural analysis, interactive demonstrations, and testing to showcase how I investigate engineering problems, trace their underlying causes, and evaluate potential solutions. Each case study presents the relevant implementation, technical challenges, architectural decisions, supporting evidence, and remaining limitations and trade-offs. 
